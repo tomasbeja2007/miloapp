@@ -65,7 +65,7 @@ struct TaskDetailSheet: View {
         .miloSheet([.large])
         .onAppear {
             date = task.day.date(in: calendar.calendar)
-            let rule = task.series?.rule ?? .none
+            let rule: RecurrenceRule = task.series?.rule ?? RecurrenceRule.none
             repeatKind = rule.kind
             customDays = rule.weekdaySet ?? []
         }

@@ -42,7 +42,10 @@ NUMERIC_HINTS = re.compile(r"(count|minutes|Minutes|hours|days|streak|value|rema
 SKIP = re.compile(r"^(sf:|milo|com\.|group\.|https?:|[A-Za-z0-9_.]+$)")
 
 
-def to_key(literal: str) -> str | None:
+STRONG = ("Text", "Button", "Label", "Toggle", "Picker", "DatePicker", "TextField", "Stepper", "String", "confirmationDialog", "IntentDescription", "LocalizedStringResource", "\\.(?:config")
+
+
+def to_key(literal: str, strong: bool = False) -> str | None:
     """Convert a Swift literal (with \\(…) interpolations) into an Xcode-style key."""
     out, i = [], 0
     while i < len(literal):
@@ -68,7 +71,7 @@ def to_key(literal: str) -> str | None:
     key = "".join(out)
     if not key.strip() or not re.search(r"[A-Za-z]", key):
         return None
-    if SKIP.match(key) and " " not in key:
+    if not strong and " " not in key and (SKIP.match(key) and key == key.lower() or "." in key):
         return None
     return key
 
@@ -85,7 +88,7 @@ def main() -> None:
                         for lit in re.findall(r'"((?:[^"\\]|\\.)*)"', group):
                             if (k := to_key(lit)):
                                 keys.add(k)
-                    elif (k := to_key(group)):
+                    elif (k := to_key(group, strong=pattern.startswith(STRONG) or pattern.startswith(r"\\.(?:config"))):
                         keys.add(k)
     # Keep the catalog in sync with an existing one (preserve manual translations).
     existing = {}
