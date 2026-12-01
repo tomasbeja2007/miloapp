@@ -38,8 +38,10 @@ public struct SharedState: Codable, Equatable, Sendable {
         public var clock: SessionClock
         public var hardMode: Bool
         public var blocksApps: Bool
+        /// "Touch Grass": shield every app except Always allowed.
+        public var blocksEverything: Bool
 
-        public init(id: UUID = UUID(), modeName: String, modeEmoji: String, linkedTaskTitle: String?, clock: SessionClock, hardMode: Bool, blocksApps: Bool) {
+        public init(id: UUID = UUID(), modeName: String, modeEmoji: String, linkedTaskTitle: String?, clock: SessionClock, hardMode: Bool, blocksApps: Bool, blocksEverything: Bool = false) {
             self.id = id
             self.modeName = modeName
             self.modeEmoji = modeEmoji
@@ -47,6 +49,7 @@ public struct SharedState: Codable, Equatable, Sendable {
             self.clock = clock
             self.hardMode = hardMode
             self.blocksApps = blocksApps
+            self.blocksEverything = blocksEverything
         }
 
         public var endsAt: Date { clock.plannedEnd }

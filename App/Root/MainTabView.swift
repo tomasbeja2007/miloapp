@@ -5,6 +5,8 @@ import MiloCore
 struct MainTabView: View {
     @Environment(AppRouter.self) private var router
     @Environment(FocusSessionEngine.self) private var engine
+    @Environment(AppSettings.self) private var settings
+    @Environment(\.modelContext) private var context
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -43,6 +45,10 @@ struct MainTabView: View {
         }
         .sheet(isPresented: $router.showMonthlyReview) {
             MonthlyReviewFlow()
+        }
+        .task {
+            try? await Task.sleep(for: .milliseconds(800))
+            ReviewScheduler.check(settings: settings, router: router, context: context)
         }
     }
 }

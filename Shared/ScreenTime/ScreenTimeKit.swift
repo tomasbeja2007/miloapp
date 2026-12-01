@@ -42,6 +42,15 @@ nonisolated enum ShieldController {
         s.shield.webDomains = selection.webDomainTokens.isEmpty ? nil : selection.webDomainTokens
     }
 
+    /// Shields every app (except Always allowed) — "Touch Grass".
+    static func applyAll(storeName: String) {
+        let allowed = SelectionVault.load(ScreenTimeNames.allowedSelection)?.applicationTokens ?? []
+        let s = store(storeName)
+        s.shield.applications = nil
+        s.shield.applicationCategories = .all(except: allowed)
+        s.shield.webDomainCategories = .all()
+    }
+
     static func clear(storeName: String) {
         store(storeName).clearAllSettings()
     }
@@ -58,7 +67,9 @@ nonisolated enum ShieldController {
 
     /// Re-applies whatever should be shielded right now (session + active blocks).
     static func reapply(state: SharedState, now: Date = Date(), calendar: Calendar = .current) {
-        if let session = state.activeSession(at: now), session.blocksApps,
+        if let session = state.activeSession(at: now), session.blocksApps, session.blocksEverything {
+            applyAll(storeName: ScreenTimeNames.sessionStore)
+        } else if let session = state.activeSession(at: now), session.blocksApps,
            let selection = SelectionVault.load(ScreenTimeNames.sessionSelection) {
             apply(selection, storeName: ScreenTimeNames.sessionStore)
         } else {

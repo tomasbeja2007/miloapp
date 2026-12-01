@@ -12,7 +12,7 @@ protocol BlockingService: AnyObject {
     func refreshAuthorization()
     func requestAuthorization() async -> Bool
     /// Starts a session's shield (selection nil = no blocking) and the DeviceActivity safety net.
-    func startSession(selection: FamilyActivitySelection?, end: Date, hardMode: Bool)
+    func startSession(selection: FamilyActivitySelection?, blockEverything: Bool, end: Date, hardMode: Bool)
     func updateSessionEnd(_ end: Date)
     func endSession()
     func syncBlocks(_ blocks: [BlockSchedule])
@@ -110,18 +110,22 @@ final class RealBlockingService: BlockingService {
         return isAuthorized
     }
 
-    func startSession(selection: FamilyActivitySelection?, end: Date, hardMode: Bool) {
+    func startSession(selection: FamilyActivitySelection?, blockEverything: Bool, end: Date, hardMode: Bool) {
         guard isAuthorized else { return }
-        if let selection, SelectionVault.count(selection) > 0 {
+        if blockEverything {
+            ShieldController.applyAll(storeName: ScreenTimeNames.sessionStore)
+        } else if let selection, SelectionVault.count(selection) > 0 {
             SelectionVault.save(selection, for: ScreenTimeNames.sessionSelection)
             ShieldController.apply(selection, storeName: ScreenTimeNames.sessionStore)
-            try? ActivityScheduler.scheduleSession(end: end)
-            if hardMode { ShieldController.setHardMode(true) }
+        } else {
+            return
         }
+        try? ActivityScheduler.scheduleSession(end: end)
+        if hardMode { ShieldController.setHardMode(true) }
     }
 
     func updateSessionEnd(_ end: Date) {
-        guard isAuthorized, SelectionVault.load(ScreenTimeNames.sessionSelection) != nil else { return }
+        guard isAuthorized, AppGroup.store.loadState().session?.blocksApps == true else { return }
         try? ActivityScheduler.scheduleSession(end: end)
     }
 
@@ -172,7 +176,7 @@ final class MockBlockingService: BlockingService {
         return true
     }
 
-    func startSession(selection: FamilyActivitySelection?, end: Date, hardMode: Bool) { shielding = selection != nil }
+    func startSession(selection: FamilyActivitySelection?, blockEverything: Bool, end: Date, hardMode: Bool) { shielding = selection != nil || blockEverything }
     func updateSessionEnd(_ end: Date) {}
     func endSession() { shielding = false }
 

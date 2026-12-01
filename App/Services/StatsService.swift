@@ -16,7 +16,7 @@ enum StatsService {
         var focusMinutesThisWeek: Int
         var tasksDoneThisWeek: Int
         /// Focus minutes per day, ordered from the first weekday.
-        var minutesPerDay: [(day: DayKey, minutes: Int)]
+        var minutesPerDay: [DayMinutes]
         var activeDays: Set<DayKey>
     }
 
@@ -61,7 +61,7 @@ enum StatsService {
                     longestStreak: Streaks.longest(activeDays: active, calendar: calendar.calendar),
                     focusMinutesThisWeek: perDay.map(\.1).reduce(0, +),
                     tasksDoneThisWeek: tasks.filter(\.isDone).count,
-                    minutesPerDay: perDay.map { (day: $0.0, minutes: $0.1) },
+                    minutesPerDay: perDay.map { DayMinutes(day: $0.0, minutes: $0.1) },
                     activeDays: active)
     }
 
@@ -98,6 +98,12 @@ enum StatsService {
             hadCleanSweepDay: sweep,
             hadComeback: Streaks.isComeback(activeDays: active, today: today, calendar: calendar.calendar))
     }
+}
+
+struct DayMinutes: Identifiable, Hashable {
+    var day: DayKey
+    var minutes: Int
+    var id: DayKey { day }
 }
 
 /// Unlocks gems and queues the full-screen reveal.

@@ -12,6 +12,7 @@ struct FocusConfig {
     var minutes: Int
     var hardMode: Bool
     var blocksApps: Bool
+    var blocksEverything: Bool = false
     var selection: FamilyActivitySelection?
     var linkedTaskID: UUID?
     var linkedTaskTitle: String?
@@ -78,7 +79,8 @@ final class FocusSessionEngine {
         let minutes = FocusRules.clampForBlocking(config.minutes, blocking: config.blocksApps)
         let clock = SessionClock(start: now, minutes: minutes)
         let new = SharedState.Session(modeName: config.modeName, modeEmoji: config.modeEmoji, linkedTaskTitle: config.linkedTaskTitle,
-                                      clock: clock, hardMode: config.hardMode && config.blocksApps, blocksApps: config.blocksApps)
+                                      clock: clock, hardMode: config.hardMode && config.blocksApps, blocksApps: config.blocksApps,
+                                      blocksEverything: config.blocksApps && config.blocksEverything)
         session = new
         lastConfig = config
         endedEarlyMinutes = nil
@@ -93,7 +95,8 @@ final class FocusSessionEngine {
         try? MiloStore.context.save()
 
         if config.blocksApps {
-            ScreenTime.shared.service.startSession(selection: config.selection, end: clock.plannedEnd, hardMode: new.hardMode)
+            ScreenTime.shared.service.startSession(selection: config.selection, blockEverything: new.blocksEverything,
+                                                   end: clock.plannedEnd, hardMode: new.hardMode)
         }
         NotificationService.shared.scheduleSessionEnd(at: clock.plannedEnd, modeName: config.modeName, minutes: minutes)
         SoundEngine.shared.play(config.sound, volume: AppSettings.shared.soundVolume)
