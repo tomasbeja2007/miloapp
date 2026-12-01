@@ -1,0 +1,16 @@
+# Xcode / XcodeGen output
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+DerivedData/
+build/
+.build/
+.swiftpm/
+MiloCore/.build/
+# Generated Info.plists / entitlements are produced by `xcodegen generate` from project.yml
+App/Info.plist
+Extensions/*/Info.plist
+# Third-party reference screenshots (kept locally, not redistributed)
+design-refs/
+.DS_Store
+node_modules/

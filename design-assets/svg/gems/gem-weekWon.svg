@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="240" height="240">
+  <defs>
+    <linearGradient id="gweekWon" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0" stop-color="#FFF5CF"/><stop offset=".45" stop-color="#F6D77A"/><stop offset="1" stop-color="#D9A93E"/></linearGradient>
+    <radialGradient id="iweekWon" cx="72%" cy="70%" r="45%"><stop offset="0" stop-color="#FBE6C2" stop-opacity=".95"/><stop offset="1" stop-color="#FBE6C2" stop-opacity="0"/></radialGradient>
+    
+    <clipPath id="cweekWon"><path d="M50 14 L82 32 L82 72 L50 90 L18 72 L18 32 Z"/></clipPath>
+    <filter id="bweekWon" filterUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><feGaussianBlur stdDeviation="1.6"/></filter>
+  </defs>
+  <path d="M50 14 L82 32 L82 72 L50 90 L18 72 L18 32 Z" fill="url(#gweekWon)" stroke="#D9A93E" stroke-opacity=".55" stroke-width="1.4" stroke-linejoin="round"/>
+  <g clip-path="url(#cweekWon)">
+    <rect width="100" height="100" fill="url(#iweekWon)"/>
+    
+    <path d="M50 14 L50.0 28.2 M82 32 L66.6 37.6 M82 72 L66.6 58.4 M50 90 L50.0 67.8 M18 72 L33.4 58.4 M18 32 L33.4 37.6" stroke="#fff" stroke-opacity=".45" stroke-width=".9"/>
+    <path d="M50 28.24 L66.64 37.6 L66.64 58.4 L50 67.76 L33.36 58.4 L33.36 37.6 Z" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".6" stroke-width=".9" stroke-linejoin="round"/>
+    <ellipse cx="38" cy="36" rx="10" ry="5" transform="rotate(-30 38 36)" fill="#fff" opacity=".85" filter="url(#bweekWon)"/>
+    <circle cx="35" cy="34" r="1.8" fill="#fff"/>
+  </g>
+</svg>

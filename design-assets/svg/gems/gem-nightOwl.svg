@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="240" height="240">
+  <defs>
+    <linearGradient id="gnightOwl" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0" stop-color="#DCDDFB"/><stop offset=".45" stop-color="#8E92E3"/><stop offset="1" stop-color="#4A4FA8"/></linearGradient>
+    <radialGradient id="inightOwl" cx="72%" cy="70%" r="45%"><stop offset="0" stop-color="#C9B2F2" stop-opacity=".95"/><stop offset="1" stop-color="#C9B2F2" stop-opacity="0"/></radialGradient>
+    
+    <clipPath id="cnightOwl"><path d="M84 52 L81.41 65.01 L74.04 76.04 L63.01 83.41 L50 86 L36.99 83.41 L25.96 76.04 L18.59 65.01 L16 52 L18.59 38.99 L25.96 27.96 L36.99 20.59 L50 18 L63.01 20.59 L74.04 27.96 L81.41 38.99 Z"/></clipPath>
+    <filter id="bnightOwl" filterUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><feGaussianBlur stdDeviation="1.6"/></filter>
+  </defs>
+  <path d="M84 52 L81.41 65.01 L74.04 76.04 L63.01 83.41 L50 86 L36.99 83.41 L25.96 76.04 L18.59 65.01 L16 52 L18.59 38.99 L25.96 27.96 L36.99 20.59 L50 18 L63.01 20.59 L74.04 27.96 L81.41 38.99 Z" fill="url(#gnightOwl)" stroke="#4A4FA8" stroke-opacity=".55" stroke-width="1.4" stroke-linejoin="round"/>
+  <g clip-path="url(#cnightOwl)">
+    <rect width="100" height="100" fill="url(#inightOwl)"/>
+    
+    <path d="M84 52 L67.7 48.0 M81.41 65.01 L66.3 54.8 M74.04 76.04 L62.5 60.5 M63.01 83.41 L56.8 64.3 M50 86 L50.0 65.7 M36.99 83.41 L43.2 64.3 M25.96 76.04 L37.5 60.5 M18.59 65.01 L33.7 54.8 M16 52 L32.3 48.0 M18.59 38.99 L33.7 41.2 M25.96 27.96 L37.5 35.5 M36.99 20.59 L43.2 31.7 M50 18 L50.0 30.3 M63.01 20.59 L56.8 31.7 M74.04 27.96 L62.5 35.5 M81.41 38.99 L66.3 41.2" stroke="#fff" stroke-opacity=".45" stroke-width=".9"/>
+    <path d="M67.67999999999999 48 L66.33319999999999 54.76520000000001 L62.5008 60.500800000000005 L56.76519999999999 64.3332 L49.99999999999999 65.68 L43.23479999999999 64.3332 L37.499199999999995 60.500800000000005 L33.666799999999995 54.76520000000001 L32.31999999999999 48 L33.666799999999995 41.23480000000001 L37.499199999999995 35.4992 L43.23479999999999 31.666800000000002 L49.99999999999999 30.320000000000004 L56.76519999999999 31.666800000000002 L62.5008 35.4992 L66.33319999999999 41.23480000000001 Z" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".6" stroke-width=".9" stroke-linejoin="round"/>
+    <ellipse cx="37.999999999999986" cy="36.00000000000001" rx="10" ry="5" transform="rotate(-30 37.999999999999986 36.00000000000001)" fill="#fff" opacity=".85" filter="url(#bnightOwl)"/>
+    <circle cx="34.999999999999986" cy="34.00000000000001" r="1.8" fill="#fff"/>
+  </g>
+</svg>

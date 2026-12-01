@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="240" height="240">
+  <defs>
+    <linearGradient id="gcomeback" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0" stop-color="#FFE9D6"/><stop offset=".45" stop-color="#F9B88A"/><stop offset="1" stop-color="#E5775A"/></linearGradient>
+    <radialGradient id="icomeback" cx="72%" cy="70%" r="45%"><stop offset="0" stop-color="#F7D78E" stop-opacity=".95"/><stop offset="1" stop-color="#F7D78E" stop-opacity="0"/></radialGradient>
+    
+    <clipPath id="ccomeback"><path d="M50 10 L78 40 L64 88 L36 88 L22 40 Z"/></clipPath>
+    <filter id="bcomeback" filterUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><feGaussianBlur stdDeviation="1.6"/></filter>
+  </defs>
+  <path d="M50 10 L78 40 L64 88 L36 88 L22 40 Z" fill="url(#gcomeback)" stroke="#E5775A" stroke-opacity=".55" stroke-width="1.4" stroke-linejoin="round"/>
+  <g clip-path="url(#ccomeback)">
+    <rect width="100" height="100" fill="url(#icomeback)"/>
+    
+    <path d="M50 10 L50.0 26.7 M78 40 L64.6 42.3 M64 88 L57.3 67.3 M36 88 L42.7 67.3 M22 40 L35.4 42.3" stroke="#fff" stroke-opacity=".45" stroke-width=".9"/>
+    <path d="M50 26.736 L64.56 42.336 L57.28 67.296 L42.72 67.296 L35.44 42.336 Z" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".6" stroke-width=".9" stroke-linejoin="round"/>
+    <ellipse cx="38" cy="37.2" rx="10" ry="5" transform="rotate(-30 38 37.2)" fill="#fff" opacity=".85" filter="url(#bcomeback)"/>
+    <circle cx="35" cy="35.2" r="1.8" fill="#fff"/>
+  </g>
+</svg>
