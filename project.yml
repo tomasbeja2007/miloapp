@@ -1,0 +1,264 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Milo: XcodeGen project.   Run:  xcodegen generate
+#
+#  ✏️  EDIT THESE TWO VALUES (the only place they live):
+#      DEVELOPMENT_TEAM    – your 10-character Apple Team ID
+#      MILO_BUNDLE_PREFIX  – your reverse-DNS bundle prefix
+#  Every bundle ID, the App Group (group.$(MILO_BUNDLE_PREFIX)) and entitlements derive from them.
+# ─────────────────────────────────────────────────────────────────────────────
+name: Milo
+
+settings:
+  base:
+    DEVELOPMENT_TEAM: ""
+    MILO_BUNDLE_PREFIX: com.yourname.milo
+    # ───────────────────────────────────────────────────────────────────────
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    STRING_CATALOG_GENERATE_SYMBOLS: NO
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
+    DEAD_CODE_STRIPPING: YES
+    ENABLE_PREVIEWS: YES
+    DEVELOPMENT_LANGUAGE: en
+
+options:
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+  groupSortPosition: top
+
+packages:
+  MiloCore:
+    path: MiloCore
+
+fileGroups:
+  - App/Resources/Milo.storekit
+  - CLAUDE.md
+  - DESIGN.md
+  - FIRST_BUILD.md
+  - KNOWN_RISKS.md
+
+targets:
+  # ── App ──────────────────────────────────────────────────────────────────
+  Milo:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes:
+          - "Resources/Milo.storekit"
+          - "Resources/Sounds/README.md"
+          - "Resources/Fonts/*.txt"
+      - path: Shared
+    dependencies:
+      - package: MiloCore
+      - target: MiloMonitor
+      - target: MiloShield
+      - target: MiloShieldAction
+      - target: MiloReport
+      - target: MiloWidgets
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Milo
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.productivity
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIAppFonts:
+          - InstrumentSerif-Regular.ttf
+          - InstrumentSerif-Italic.ttf
+        UIBackgroundModes:
+          - audio
+        NSSupportsLiveActivities: true
+        NSSupportsLiveActivitiesFrequentUpdates: false
+        MiloAppGroup: group.$(MILO_BUNDLE_PREFIX)
+    entitlements:
+      path: App/Milo.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups:
+          - group.$(MILO_BUNDLE_PREFIX)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(MILO_BUNDLE_PREFIX)
+        PRODUCT_NAME: Milo
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: NO
+        INFOPLIST_KEY_CFBundleDisplayName: Milo
+    scheme:
+      storeKitConfiguration: App/Resources/Milo.storekit
+      commandLineArguments:
+        "-MiloSkipPaywall": false
+        "-MiloSeedData": false
+
+  # ── Screen Time: DeviceActivity monitor ──────────────────────────────────
+  MiloMonitor:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extensions/MiloMonitor
+      - path: Shared/Core
+      - path: Shared/ScreenTime
+    dependencies:
+      - package: MiloCore
+    info:
+      path: Extensions/MiloMonitor/Info.plist
+      properties:
+        CFBundleDisplayName: Milo Monitor
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        MiloAppGroup: group.$(MILO_BUNDLE_PREFIX)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.deviceactivity.monitor-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).MonitorExtension
+    entitlements:
+      path: Extensions/MiloMonitor/MiloMonitor.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups:
+          - group.$(MILO_BUNDLE_PREFIX)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(MILO_BUNDLE_PREFIX).monitor
+        SKIP_INSTALL: YES
+
+  # ── Screen Time: shield appearance ───────────────────────────────────────
+  MiloShield:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extensions/MiloShield
+      - path: Shared/Core
+    dependencies:
+      - package: MiloCore
+    info:
+      path: Extensions/MiloShield/Info.plist
+      properties:
+        CFBundleDisplayName: Milo Shield
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        MiloAppGroup: group.$(MILO_BUNDLE_PREFIX)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.ManagedSettingsUI.shield-configuration-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShieldConfigurationExtension
+    entitlements:
+      path: Extensions/MiloShield/MiloShield.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups:
+          - group.$(MILO_BUNDLE_PREFIX)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(MILO_BUNDLE_PREFIX).shield
+        SKIP_INSTALL: YES
+
+  # ── Screen Time: shield buttons ──────────────────────────────────────────
+  MiloShieldAction:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extensions/MiloShieldAction
+      - path: Shared/Core
+      - path: Shared/ScreenTime
+    dependencies:
+      - package: MiloCore
+    info:
+      path: Extensions/MiloShieldAction/Info.plist
+      properties:
+        CFBundleDisplayName: Milo Shield Action
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        MiloAppGroup: group.$(MILO_BUNDLE_PREFIX)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.ManagedSettings.shield-action-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShieldActionExtension
+    entitlements:
+      path: Extensions/MiloShieldAction/MiloShieldAction.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups:
+          - group.$(MILO_BUNDLE_PREFIX)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(MILO_BUNDLE_PREFIX).shieldaction
+        SKIP_INSTALL: YES
+
+  # ── Screen Time: report (screen time today) ─────────────────────────────
+  MiloReport:
+    type: extensionkit-extension
+    platform: iOS
+    sources:
+      - path: Extensions/MiloReport
+      - path: Shared/Core
+      - path: Shared/Design
+      - path: Shared/Report
+    dependencies:
+      - package: MiloCore
+    info:
+      path: Extensions/MiloReport/Info.plist
+      properties:
+        CFBundleDisplayName: Milo Report
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        MiloAppGroup: group.$(MILO_BUNDLE_PREFIX)
+        EXAppExtensionAttributes:
+          EXExtensionPointIdentifier: com.apple.deviceactivityui.report-extension
+    entitlements:
+      path: Extensions/MiloReport/MiloReport.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups:
+          - group.$(MILO_BUNDLE_PREFIX)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(MILO_BUNDLE_PREFIX).report
+        SKIP_INSTALL: YES
+
+  # ── Widgets, Live Activity, Control ──────────────────────────────────────
+  MiloWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extensions/MiloWidgets
+      - path: Shared/Core
+      - path: Shared/Design
+      - path: Shared/Intents
+      - path: App/Resources/Localizable.xcstrings
+    dependencies:
+      - package: MiloCore
+    info:
+      path: Extensions/MiloWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Milo
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        MiloAppGroup: group.$(MILO_BUNDLE_PREFIX)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Extensions/MiloWidgets/MiloWidgets.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.$(MILO_BUNDLE_PREFIX)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(MILO_BUNDLE_PREFIX).widgets
+        SKIP_INSTALL: YES
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) MILO_WIDGET_EXTENSION

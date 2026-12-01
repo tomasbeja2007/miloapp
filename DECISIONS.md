@@ -20,3 +20,7 @@
 - Paywall: the billed price (€29.99/year) is the most prominent price, with "≈ €2.50/month" secondary (App Review 3.1.2). Plans and CTA are anchored to the bottom.
 - Gem reveal uses a soft lime light-pool instead of a white pedestal; the Milo tab grid keeps small glass pedestals.
 - 12 gems use distinct original silhouettes and palettes; outlines are generated into `Shared/Design/GemOutlines.swift`.
+- Verified on Swift 6.2: under default MainActor isolation, `struct X: Shape` is a hard ConformanceIsolation error (Shape is Sendable with a nonisolated `path(in:)`), but `nonisolated struct X: Shape` compiles → every custom Shape, TimelineProvider/Entry, ActivityAttributes and AppIntent is declared `nonisolated`.
+- Audio render blocks are created inside `nonisolated static` factories so Swift 6 doesn't infer MainActor isolation (which would trap on the audio thread).
+- Downsell product `milo.pro.annual.offer` = €29.99/yr with a pay-up-front introductory offer of €17.99 for the first year (StoreKit has no other way to express "€17.99 first year, then €29.99").
+- Streak "active day" = a completed focus session ≥ 5 min OR at least one task checked off that day.
