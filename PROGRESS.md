@@ -8,7 +8,7 @@ Resume rule: find the first unchecked box and continue. Tick boxes as you go. Co
 - [x] Tools: Swift 6.2 toolchain via Docker, Playwright (node) + Chromium, ImageMagick, Instrument Serif fonts
 - [x] Skills: reference SKILL.md docs read (see DECISIONS)
 - [x] CLAUDE.md, PROGRESS.md, DECISIONS.md
-- [x] Folder scaffold (project.yml written in M3)
+- [x] Folder scaffold + project.yml
 
 ## M1 Visual target
 - [x] Study every reference screenshot (contact sheets)
@@ -37,57 +37,57 @@ Resume rule: find the first unchecked box and continue. Tick boxes as you go. Co
 - [x] `swift build` + `swift test` green
 
 ## M3 Design system in SwiftUI
-- [ ] Theme (tokens, Day/Dusk/Night), Typography (Dynamic Type), Metrics, Motion
-- [ ] Components: TaskRow, SectionHeaderPill, DashedAddRow, WeekStrip, GlassCard, PastelTile
-- [ ] HoldButton, DialPicker, ChipRow, StatTile
-- [ ] GemView, OrbGlowBackground, SceneCard, SheetHeader, ConfettiView, EmptyState
-- [ ] MiloView(mood:size:) with breathing, blink, eye tracking, squash & stretch
-- [ ] Floating glass tab bar
-- [ ] DEBUG Component Gallery (Day / Dusk / Night)
+- [x] Theme (tokens, Day/Dusk/Night), Typography (Dynamic Type), Metrics, Motion
+- [x] Components: TaskRow, SectionHeaderPill, DashedAddRow, WeekStrip, GlassCard, PastelTile
+- [x] HoldButton, DialPicker, ChipRow, StatTile
+- [x] GemView, OrbGlowBackground, SceneCard, SheetHeader, ConfettiView, EmptyState
+- [x] MiloView(mood:size:) with breathing, blink, eye tracking, squash & stretch
+- [x] Floating glass tab bar
+- [x] DEBUG Component Gallery (Day / Dusk / Night)
 - [ ] Compile review (subagent)
 
 ## M4 Data layer
-- [ ] SwiftData models + schema + App Group container
-- [ ] Repositories / services
-- [ ] SharedState writer + widget snapshot writer
-- [ ] DEBUG seed data + reseed/wipe
+- [x] SwiftData models + schema + App Group container
+- [x] Repositories / services
+- [x] SharedState writer + widget snapshot writer
+- [x] DEBUG seed data + reseed/wipe
 - [ ] Compile review (subagent)
 
 ## M5 Screens
-- [ ] Today (week strip, groups, rows, carry-over, cards, long-press menu)
-- [ ] Task detail sheet
-- [ ] Quick add sheet
-- [ ] Plan (week priorities + month goals) + weekly review + month-start ritual
-- [ ] Focus setup (dial, modes carousel, blocked apps, hard mode, sound, hold to start)
-- [ ] Active session + Day→Dusk transition
-- [ ] Leave early sheet + emergency unlock
-- [ ] Session complete
-- [ ] Sound picker
-- [ ] Blocks list + editor + app lists
-- [ ] Milo tab + stats + chart + gems + unlock reveal
-- [ ] Settings
-- [ ] Onboarding (14 screens)
-- [ ] Paywall + downsell + EntitlementManager + root gating
+- [x] Today (week strip, groups, rows, carry-over, cards, long-press menu)
+- [x] Task detail sheet
+- [x] Quick add sheet
+- [x] Plan (week priorities + month goals) + weekly review + month-start ritual
+- [x] Focus setup (dial, modes carousel, blocked apps, hard mode, sound, hold to start)
+- [x] Active session + Day→Dusk transition
+- [x] Leave early sheet + emergency unlock
+- [x] Session complete
+- [x] Sound picker
+- [x] Blocks list + editor + app lists
+- [x] Milo tab + stats + chart + gems + unlock reveal
+- [x] Settings
+- [x] Onboarding (14 screens)
+- [x] Paywall + downsell + EntitlementManager + root gating
 - [ ] Compile review (subagent)
 
 ## M6 Screen Time
-- [ ] BlockingService (real + mock)
-- [ ] MiloMonitor extension
-- [ ] MiloShield extension
-- [ ] MiloShieldAction extension
-- [ ] MiloReport extension
+- [x] BlockingService (real + mock)
+- [x] MiloMonitor extension
+- [x] MiloShield extension
+- [x] MiloShieldAction extension
+- [x] MiloReport extension
 - [ ] Compile review (subagent)
 
 ## M7 Widgets, Live Activity, Control, App Intents
-- [ ] Widgets (small next task, medium today, small start focus, lock screen)
-- [ ] Live Activity + Dynamic Island (+5 min LiveActivityIntent)
-- [ ] Control Center control
-- [ ] App Shortcuts (start focus, add task, what's on today)
+- [x] Widgets (small next task, medium today, small start focus, lock screen)
+- [x] Live Activity + Dynamic Island (+5 min LiveActivityIntent)
+- [x] Control Center control
+- [x] App Shortcuts (start focus, add task, what's on today)
 - [ ] Compile review (subagent)
 
 ## M8 Notifications + audio
-- [ ] NotificationService (session end, block reminder, morning plan, weekly review, trial ending; categories)
-- [ ] SoundEngine (AVAudioEngine brown/pink/white/rain; birds/lofi file slots)
+- [x] NotificationService (session end, block reminder, morning plan, weekly review, trial ending; categories)
+- [x] SoundEngine (AVAudioEngine brown/pink/white/rain; birds/lofi file slots)
 - [ ] Compile review (subagent)
 
 ## M9 Polish
@@ -95,9 +95,9 @@ Resume rule: find the first unchecked box and continue. Tick boxes as you go. Co
 - [ ] Haptics everywhere (global toggle)
 - [ ] Every animation finished
 - [ ] Accessibility (VoiceOver, Dynamic Type, contrast, Reduce Motion/Transparency)
-- [ ] String Catalog complete
-- [ ] Privacy manifests
-- [ ] App icon set
+- [x] String Catalog complete
+- [x] Privacy manifests
+- [x] App icon set
 
 ## M10 Blind-build verification
 - [ ] Consistency scripts (assets, colours, strings, product IDs, target membership)

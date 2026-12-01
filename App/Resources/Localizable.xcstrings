@@ -1,0 +1,1344 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ block until %@.": {
+      "extractionState": "manual"
+    },
+    "%@ for the first year, then %@. Auto-renews until cancelled.": {
+      "extractionState": "manual"
+    },
+    "%@ starts in 10 minutes. Wrap up what you're on.": {
+      "extractionState": "manual"
+    },
+    "%@ the first year, then %@": {
+      "extractionState": "manual"
+    },
+    "%@ – %@ · what would make it good": {
+      "extractionState": "manual"
+    },
+    "%@. Auto-renews until cancelled in Settings › Apple Account › Subscriptions.": {
+      "extractionState": "manual"
+    },
+    "%@. Auto-renews until cancelled.": {
+      "extractionState": "manual"
+    },
+    "%@/day": {
+      "extractionState": "manual"
+    },
+    "%@/month": {
+      "extractionState": "manual"
+    },
+    "%@/week": {
+      "extractionState": "manual"
+    },
+    "%@/year": {
+      "extractionState": "manual"
+    },
+    "%lld day streak": {
+      "extractionState": "manual"
+    },
+    "%lld hours": {
+      "extractionState": "manual"
+    },
+    "%lld left today: %@.": {
+      "extractionState": "manual"
+    },
+    "%lld minutes": {
+      "extractionState": "manual"
+    },
+    "%lld minutes left": {
+      "extractionState": "manual"
+    },
+    "%lld of %lld": {
+      "extractionState": "manual"
+    },
+    "%lld of %lld steps done": {
+      "extractionState": "manual"
+    },
+    "%lld tasks": {
+      "extractionState": "manual"
+    },
+    "%lld · %lld–%lld": {
+      "extractionState": "manual"
+    },
+    "%lld/%@": {
+      "extractionState": "manual"
+    },
+    "%lld/%lld": {
+      "extractionState": "manual"
+    },
+    "%lldh": {
+      "extractionState": "manual"
+    },
+    "%lldh × 365 = %lld hours ÷ 24 ≈ %lld days. Based on your own estimate and 16 waking hours a day, not a study.": {
+      "extractionState": "manual"
+    },
+    "+5 min": {
+      "extractionState": "manual"
+    },
+    "10 Hours": {
+      "extractionState": "manual"
+    },
+    "40% off": {
+      "extractionState": "manual"
+    },
+    "5 minutes less": {
+      "extractionState": "manual"
+    },
+    "5 minutes more": {
+      "extractionState": "manual"
+    },
+    "50 Hours": {
+      "extractionState": "manual"
+    },
+    "7 days free": {
+      "extractionState": "manual"
+    },
+    "7-day free trial, then %@. Auto-renews until cancelled in Settings › Apple Account › Subscriptions.": {
+      "extractionState": "manual"
+    },
+    "8h+": {
+      "extractionState": "manual"
+    },
+    "A calm weekly review together": {
+      "extractionState": "manual"
+    },
+    "A clear day.": {
+      "extractionState": "manual"
+    },
+    "A clear day. What's one thing that would make it count?": {
+      "extractionState": "manual"
+    },
+    "A few goals for the month?": {
+      "extractionState": "manual"
+    },
+    "A few goals that matter this month.": {
+      "extractionState": "manual"
+    },
+    "A fresh start. No catching up needed.": {
+      "extractionState": "manual"
+    },
+    "A gentle morning nudge": {
+      "extractionState": "manual"
+    },
+    "A good week, %@": {
+      "extractionState": "manual"
+    },
+    "A late, calm session. Don't forget to rest.": {
+      "extractionState": "manual"
+    },
+    "A new month. What matters most?": {
+      "extractionState": "manual"
+    },
+    "A one-time offer, just this once.": {
+      "extractionState": "manual"
+    },
+    "A quiet week so far": {
+      "extractionState": "manual"
+    },
+    "A streak, and your first gem": {
+      "extractionState": "manual"
+    },
+    "A whole month's goal, finished.": {
+      "extractionState": "manual"
+    },
+    "About %lld days": {
+      "extractionState": "manual"
+    },
+    "Active now · ends %@": {
+      "extractionState": "manual"
+    },
+    "Add 5 minutes": {
+      "extractionState": "manual"
+    },
+    "Add a goal": {
+      "extractionState": "manual"
+    },
+    "Add a priority": {
+      "extractionState": "manual"
+    },
+    "Add a step": {
+      "extractionState": "manual"
+    },
+    "Add a task": {
+      "extractionState": "manual"
+    },
+    "Add as": {
+      "extractionState": "manual"
+    },
+    "Add goal": {
+      "extractionState": "manual"
+    },
+    "Add one thing": {
+      "extractionState": "manual"
+    },
+    "Add to %@": {
+      "extractionState": "manual"
+    },
+    "Add to your afternoon": {
+      "extractionState": "manual"
+    },
+    "Add to your evening": {
+      "extractionState": "manual"
+    },
+    "Add to your morning": {
+      "extractionState": "manual"
+    },
+    "Added “%@”": {
+      "extractionState": "manual"
+    },
+    "Adds a task to today in Milo.": {
+      "extractionState": "manual"
+    },
+    "Afternoon, handled.": {
+      "extractionState": "manual"
+    },
+    "All but essentials": {
+      "extractionState": "manual"
+    },
+    "All done. Lovely.": {
+      "extractionState": "manual"
+    },
+    "Allow nudges": {
+      "extractionState": "manual"
+    },
+    "Always allowed": {
+      "extractionState": "manual"
+    },
+    "An estimate: 1 hour × 365 days.": {
+      "extractionState": "manual"
+    },
+    "An honest look": {
+      "extractionState": "manual"
+    },
+    "And your afternoons?": {
+      "extractionState": "manual"
+    },
+    "Annual · first year": {
+      "extractionState": "manual"
+    },
+    "Another round": {
+      "extractionState": "manual"
+    },
+    "Anything to remember…": {
+      "extractionState": "manual"
+    },
+    "Anytime today works": {
+      "extractionState": "manual"
+    },
+    "App lists": {
+      "extractionState": "manual"
+    },
+    "Apps & sites": {
+      "extractionState": "manual"
+    },
+    "Apps for this mode": {
+      "extractionState": "manual"
+    },
+    "Are you okay?": {
+      "extractionState": "manual"
+    },
+    "At %lld hours a day, that's about": {
+      "extractionState": "manual"
+    },
+    "Auto-renews until cancelled.": {
+      "extractionState": "manual"
+    },
+    "Back to focus": {
+      "extractionState": "manual"
+    },
+    "Bed on time": {
+      "extractionState": "manual"
+    },
+    "Best guess is fine. Settings › Screen Time has the exact number.": {
+      "extractionState": "manual"
+    },
+    "Best value": {
+      "extractionState": "manual"
+    },
+    "Billing starts. Cancel anytime before.": {
+      "extractionState": "manual"
+    },
+    "Block apps": {
+      "extractionState": "manual"
+    },
+    "Block reminders": {
+      "extractionState": "manual"
+    },
+    "Blocked apps": {
+      "extractionState": "manual"
+    },
+    "Blocks and shields are paused until you reconnect.": {
+      "extractionState": "manual"
+    },
+    "Blocks need at least 15 minutes.": {
+      "extractionState": "manual"
+    },
+    "Bring them": {
+      "extractionState": "manual"
+    },
+    "Brown noise": {
+      "extractionState": "manual"
+    },
+    "Bypass paywall": {
+      "extractionState": "manual"
+    },
+    "Call home on Sunday": {
+      "extractionState": "manual"
+    },
+    "Can I nudge you when a session ends or a block is about to start? You can turn this off anytime.": {
+      "extractionState": "manual"
+    },
+    "Carry over from last week": {
+      "extractionState": "manual"
+    },
+    "Chapter 4 notes": {
+      "extractionState": "manual"
+    },
+    "Check emails once": {
+      "extractionState": "manual"
+    },
+    "Check off every task in a day.": {
+      "extractionState": "manual"
+    },
+    "Choose a day": {
+      "extractionState": "manual"
+    },
+    "Choose apps": {
+      "extractionState": "manual"
+    },
+    "Claim offer": {
+      "extractionState": "manual"
+    },
+    "Clean Sweep": {
+      "extractionState": "manual"
+    },
+    "Coffee break": {
+      "extractionState": "manual"
+    },
+    "Collapses the group": {
+      "extractionState": "manual"
+    },
+    "Come back after a few days away.": {
+      "extractionState": "manual"
+    },
+    "Complete a monthly goal.": {
+      "extractionState": "manual"
+    },
+    "Complete task": {
+      "extractionState": "manual"
+    },
+    "Component gallery": {
+      "extractionState": "manual"
+    },
+    "Connect Screen Time": {
+      "extractionState": "manual"
+    },
+    "Continue with %lld": {
+      "extractionState": "manual"
+    },
+    "Cook dinner": {
+      "extractionState": "manual"
+    },
+    "Couldn't reach the App Store. Check your connection and try again.": {
+      "extractionState": "manual"
+    },
+    "Custom days": {
+      "extractionState": "manual"
+    },
+    "Day 3": {
+      "extractionState": "manual"
+    },
+    "Day 5": {
+      "extractionState": "manual"
+    },
+    "Day 7": {
+      "extractionState": "manual"
+    },
+    "Debug menu": {
+      "extractionState": "manual"
+    },
+    "Deep Diver": {
+      "extractionState": "manual"
+    },
+    "Deep Study": {
+      "extractionState": "manual"
+    },
+    "Deep work": {
+      "extractionState": "manual"
+    },
+    "Delete block": {
+      "extractionState": "manual"
+    },
+    "Delete goal": {
+      "extractionState": "manual"
+    },
+    "Delete priority": {
+      "extractionState": "manual"
+    },
+    "Delete task": {
+      "extractionState": "manual"
+    },
+    "Delete this and future repeats": {
+      "extractionState": "manual"
+    },
+    "Delete this block?": {
+      "extractionState": "manual"
+    },
+    "Delete this goal?": {
+      "extractionState": "manual"
+    },
+    "Delete this priority?": {
+      "extractionState": "manual"
+    },
+    "Delete this task?": {
+      "extractionState": "manual"
+    },
+    "Display L": {
+      "extractionState": "manual"
+    },
+    "Distracting apps": {
+      "extractionState": "manual"
+    },
+    "Double-tap to confirm": {
+      "extractionState": "manual"
+    },
+    "Drink water": {
+      "extractionState": "manual"
+    },
+    "Early Bird": {
+      "extractionState": "manual"
+    },
+    "Edit block": {
+      "extractionState": "manual"
+    },
+    "Edit mode": {
+      "extractionState": "manual"
+    },
+    "Edit task": {
+      "extractionState": "manual"
+    },
+    "Emergency unlock": {
+      "extractionState": "manual"
+    },
+    "End session": {
+      "extractionState": "manual"
+    },
+    "End this session now?": {
+      "extractionState": "manual"
+    },
+    "Ends at %@": {
+      "extractionState": "manual"
+    },
+    "Evening done. Time to rest.": {
+      "extractionState": "manual"
+    },
+    "Evening run": {
+      "extractionState": "manual"
+    },
+    "Every day": {
+      "extractionState": "manual"
+    },
+    "Every priority, done. What a week.": {
+      "extractionState": "manual"
+    },
+    "Every task, checked. Go enjoy the evening.": {
+      "extractionState": "manual"
+    },
+    "Every week": {
+      "extractionState": "manual"
+    },
+    "Everything's done. Go enjoy the rest of today.": {
+      "extractionState": "manual"
+    },
+    "Expands the group": {
+      "extractionState": "manual"
+    },
+    "Fed by %lld weeks": {
+      "extractionState": "manual"
+    },
+    "Fifty hours. You've built something here.": {
+      "extractionState": "manual"
+    },
+    "Finish essay draft": {
+      "extractionState": "manual"
+    },
+    "Finish every priority in a week.": {
+      "extractionState": "manual"
+    },
+    "Finish five Hard Mode sessions.": {
+      "extractionState": "manual"
+    },
+    "Finish your first focus session.": {
+      "extractionState": "manual"
+    },
+    "First Step": {
+      "extractionState": "manual"
+    },
+    "First, last week's wins.": {
+      "extractionState": "manual"
+    },
+    "Five Hard Mode sessions, seen through.": {
+      "extractionState": "manual"
+    },
+    "Five priorities is plenty for one week.": {
+      "extractionState": "manual"
+    },
+    "Focus before nine. The quiet hours suit you.": {
+      "extractionState": "manual"
+    },
+    "Focus defaults": {
+      "extractionState": "manual"
+    },
+    "Focus length": {
+      "extractionState": "manual"
+    },
+    "Focus minutes": {
+      "extractionState": "manual"
+    },
+    "Focus minutes per day this week": {
+      "extractionState": "manual"
+    },
+    "Focusing on": {
+      "extractionState": "manual"
+    },
+    "Focusing on %@": {
+      "extractionState": "manual"
+    },
+    "Full access: planner, focus, blocks and gems.": {
+      "extractionState": "manual"
+    },
+    "Future you is rooting for you.": {
+      "extractionState": "manual"
+    },
+    "Glass of water": {
+      "extractionState": "manual"
+    },
+    "Glow button": {
+      "extractionState": "manual"
+    },
+    "Goal Getter": {
+      "extractionState": "manual"
+    },
+    "Good morning": {
+      "extractionState": "manual"
+    },
+    "Got it.": {
+      "extractionState": "manual"
+    },
+    "Hand in the thesis chapter": {
+      "extractionState": "manual"
+    },
+    "Hard Mode": {
+      "extractionState": "manual"
+    },
+    "Hard Mode by default": {
+      "extractionState": "manual"
+    },
+    "Hard Mode is on.": {
+      "extractionState": "manual"
+    },
+    "Headline · body · caption": {
+      "extractionState": "manual"
+    },
+    "Hello, Milo": {
+      "extractionState": "manual"
+    },
+    "Herbal tea": {
+      "extractionState": "manual"
+    },
+    "Here's the magic part.": {
+      "extractionState": "manual"
+    },
+    "Hi, %@": {
+      "extractionState": "manual"
+    },
+    "Hi, I'm Milo.": {
+      "extractionState": "manual"
+    },
+    "Hides steps": {
+      "extractionState": "manual"
+    },
+    "Hold for 30 seconds": {
+      "extractionState": "manual"
+    },
+    "Hold to Start": {
+      "extractionState": "manual"
+    },
+    "Hold to leave": {
+      "extractionState": "manual"
+    },
+    "How do you like to wind down?": {
+      "extractionState": "manual"
+    },
+    "I can rest your distracting apps while you focus. For that I need Screen Time access.": {
+      "extractionState": "manual"
+    },
+    "I need a minute": {
+      "extractionState": "manual"
+    },
+    "I really need to stop": {
+      "extractionState": "manual"
+    },
+    "I'll help you plan gently and protect your focus.": {
+      "extractionState": "manual"
+    },
+    "I'll remind you before your trial ends.": {
+      "extractionState": "manual"
+    },
+    "I'm right here. One small thing today?": {
+      "extractionState": "manual"
+    },
+    "If you hand just one hour a day back to focus:": {
+      "extractionState": "manual"
+    },
+    "Ink pill": {
+      "extractionState": "manual"
+    },
+    "Iron Will": {
+      "extractionState": "manual"
+    },
+    "It's fine to stop. Hold for 30 seconds to end the session and lift the blocks. You get one of these a week.": {
+      "extractionState": "manual"
+    },
+    "Jump to today": {
+      "extractionState": "manual"
+    },
+    "Just one thing…": {
+      "extractionState": "manual"
+    },
+    "Keep going": {
+      "extractionState": "manual"
+    },
+    "Last month": {
+      "extractionState": "manual"
+    },
+    "Last thing.": {
+      "extractionState": "manual"
+    },
+    "Last week": {
+      "extractionState": "manual"
+    },
+    "Let Milo hold the door": {
+      "extractionState": "manual"
+    },
+    "Let them go": {
+      "extractionState": "manual"
+    },
+    "Let's begin": {
+      "extractionState": "manual"
+    },
+    "Let's do it": {
+      "extractionState": "manual"
+    },
+    "Let's win some back": {
+      "extractionState": "manual"
+    },
+    "Let's win some of that back.": {
+      "extractionState": "manual"
+    },
+    "Like Study Time · Mon–Fri · 09:00–12:00": {
+      "extractionState": "manual"
+    },
+    "Link them to this month?": {
+      "extractionState": "manual"
+    },
+    "Link to weekly priority": {
+      "extractionState": "manual"
+    },
+    "Linked tasks": {
+      "extractionState": "manual"
+    },
+    "Lo-fi": {
+      "extractionState": "manual"
+    },
+    "Look back, then pick this week's three.": {
+      "extractionState": "manual"
+    },
+    "Looking back": {
+      "extractionState": "manual"
+    },
+    "Lunch away from screens": {
+      "extractionState": "manual"
+    },
+    "Make a copy": {
+      "extractionState": "manual"
+    },
+    "Make the bed": {
+      "extractionState": "manual"
+    },
+    "Mark as done": {
+      "extractionState": "manual"
+    },
+    "Mark as not done": {
+      "extractionState": "manual"
+    },
+    "Mark it done yourself": {
+      "extractionState": "manual"
+    },
+    "Mark step as done": {
+      "extractionState": "manual"
+    },
+    "Mark step as not done": {
+      "extractionState": "manual"
+    },
+    "Mark the goal complete": {
+      "extractionState": "manual"
+    },
+    "Maybe later": {
+      "extractionState": "manual"
+    },
+    "Milo Pro": {
+      "extractionState": "manual"
+    },
+    "Milo Pro · Annual": {
+      "extractionState": "manual"
+    },
+    "Milo Pro · Debug": {
+      "extractionState": "manual"
+    },
+    "Milo Pro · Monthly": {
+      "extractionState": "manual"
+    },
+    "Milo tells you what's left today.": {
+      "extractionState": "manual"
+    },
+    "Milo · ready when you are": {
+      "extractionState": "manual"
+    },
+    "Milo's gems": {
+      "extractionState": "manual"
+    },
+    "Month check-in": {
+      "extractionState": "manual"
+    },
+    "Month goal": {
+      "extractionState": "manual"
+    },
+    "Monthly goal": {
+      "extractionState": "manual"
+    },
+    "Mon–Fri": {
+      "extractionState": "manual"
+    },
+    "Morning done. Nicely paced.": {
+      "extractionState": "manual"
+    },
+    "Morning time": {
+      "extractionState": "manual"
+    },
+    "Most popular": {
+      "extractionState": "manual"
+    },
+    "Move to tomorrow": {
+      "extractionState": "manual"
+    },
+    "Never blocked, even in Touch Grass": {
+      "extractionState": "manual"
+    },
+    "Never mind": {
+      "extractionState": "manual"
+    },
+    "New block": {
+      "extractionState": "manual"
+    },
+    "New gem": {
+      "extractionState": "manual"
+    },
+    "New gem: %@": {
+      "extractionState": "manual"
+    },
+    "New goal": {
+      "extractionState": "manual"
+    },
+    "New mode": {
+      "extractionState": "manual"
+    },
+    "New priority": {
+      "extractionState": "manual"
+    },
+    "New streak, fresh start": {
+      "extractionState": "manual"
+    },
+    "New week": {
+      "extractionState": "manual"
+    },
+    "New week. What would make it a good one?": {
+      "extractionState": "manual"
+    },
+    "Next block": {
+      "extractionState": "manual"
+    },
+    "Next block · %@": {
+      "extractionState": "manual"
+    },
+    "Next task": {
+      "extractionState": "manual"
+    },
+    "Next week": {
+      "extractionState": "manual"
+    },
+    "Nice and steady": {
+      "extractionState": "manual"
+    },
+    "Nice to meet you, %@.": {
+      "extractionState": "manual"
+    },
+    "Nicely done.": {
+      "extractionState": "manual"
+    },
+    "Night Owl": {
+      "extractionState": "manual"
+    },
+    "Ninety unbroken minutes. That's rare, and it's yours.": {
+      "extractionState": "manual"
+    },
+    "No duration": {
+      "extractionState": "manual"
+    },
+    "No judgement. Phones are designed to be hard to put down.": {
+      "extractionState": "manual"
+    },
+    "No monthly goals yet. You can add them on the Plan tab.": {
+      "extractionState": "manual"
+    },
+    "No payment due now": {
+      "extractionState": "manual"
+    },
+    "No phone first hour": {
+      "extractionState": "manual"
+    },
+    "No priorities this week yet": {
+      "extractionState": "manual"
+    },
+    "No rush. One small thing is plenty.": {
+      "extractionState": "manual"
+    },
+    "No surprises: you can manage or cancel anytime in Settings.": {
+      "extractionState": "manual"
+    },
+    "No trial": {
+      "extractionState": "manual"
+    },
+    "No “I need a minute”": {
+      "extractionState": "manual"
+    },
+    "Not now": {
+      "extractionState": "manual"
+    },
+    "Not ready for a year?": {
+      "extractionState": "manual"
+    },
+    "Not subscribed": {
+      "extractionState": "manual"
+    },
+    "Nothing new to link. That's fine too.": {
+      "extractionState": "manual"
+    },
+    "Nothing specific": {
+      "extractionState": "manual"
+    },
+    "Nothing to restore yet.": {
+      "extractionState": "manual"
+    },
+    "Nothing yet today. A calm start.": {
+      "extractionState": "manual"
+    },
+    "One honest question.": {
+      "extractionState": "manual"
+    },
+    "One per week, for Hard Mode": {
+      "extractionState": "manual"
+    },
+    "One tap into focus, plus your next block.": {
+      "extractionState": "manual"
+    },
+    "One to three goals": {
+      "extractionState": "manual"
+    },
+    "One to three is plenty. Weekly priorities can roll up into them.": {
+      "extractionState": "manual"
+    },
+    "Open Milo for the first time": {
+      "extractionState": "manual"
+    },
+    "Opens Milo, ready to focus.": {
+      "extractionState": "manual"
+    },
+    "Paused. Take a breath.": {
+      "extractionState": "manual"
+    },
+    "Phone off at 10": {
+      "extractionState": "manual"
+    },
+    "Pick a day": {
+      "extractionState": "manual"
+    },
+    "Pick a day…": {
+      "extractionState": "manual"
+    },
+    "Pick a few. They'll become gentle daily tasks.": {
+      "extractionState": "manual"
+    },
+    "Pick three. Five at most.": {
+      "extractionState": "manual"
+    },
+    "Pink noise": {
+      "extractionState": "manual"
+    },
+    "Plan my day": {
+      "extractionState": "manual"
+    },
+    "Plan the day": {
+      "extractionState": "manual"
+    },
+    "Plan your day": {
+      "extractionState": "manual"
+    },
+    "Planning ahead": {
+      "extractionState": "manual"
+    },
+    "Press and hold to start a %lld minute session": {
+      "extractionState": "manual"
+    },
+    "Previous week": {
+      "extractionState": "manual"
+    },
+    "Protect a time of day": {
+      "extractionState": "manual"
+    },
+    "Quick Sprint": {
+      "extractionState": "manual"
+    },
+    "Quick tidy": {
+      "extractionState": "manual"
+    },
+    "Rain, brown and pink noise are generated on your phone. They keep playing in the background.": {
+      "extractionState": "manual"
+    },
+    "Reach 10 hours of focus.": {
+      "extractionState": "manual"
+    },
+    "Reach 50 hours of focus.": {
+      "extractionState": "manual"
+    },
+    "Read a book": {
+      "extractionState": "manual"
+    },
+    "Ready when you are": {
+      "extractionState": "manual"
+    },
+    "Region default": {
+      "extractionState": "manual"
+    },
+    "Remind me 10 min before": {
+      "extractionState": "manual"
+    },
+    "Remove step": {
+      "extractionState": "manual"
+    },
+    "Renews %@": {
+      "extractionState": "manual"
+    },
+    "Replay onboarding": {
+      "extractionState": "manual"
+    },
+    "Replay onboarding?": {
+      "extractionState": "manual"
+    },
+    "Reschedule…": {
+      "extractionState": "manual"
+    },
+    "Reseed sample data": {
+      "extractionState": "manual"
+    },
+    "Reset one-time downsell": {
+      "extractionState": "manual"
+    },
+    "Restart onboarding": {
+      "extractionState": "manual"
+    },
+    "Resting for now": {
+      "extractionState": "manual"
+    },
+    "Roughly how much time do you spend on your phone a day?": {
+      "extractionState": "manual"
+    },
+    "Run 40 km this month": {
+      "extractionState": "manual"
+    },
+    "Run three times": {
+      "extractionState": "manual"
+    },
+    "Runs past midnight into the next day.": {
+      "extractionState": "manual"
+    },
+    "Screen Time": {
+      "extractionState": "manual"
+    },
+    "Screen Time was disconnected": {
+      "extractionState": "manual"
+    },
+    "Screen time today": {
+      "extractionState": "manual"
+    },
+    "See all": {
+      "extractionState": "manual"
+    },
+    "Session complete": {
+      "extractionState": "manual"
+    },
+    "Session end": {
+      "extractionState": "manual"
+    },
+    "Sessions that block apps run for at least 15 minutes.": {
+      "extractionState": "manual"
+    },
+    "Seven days in a row. Milo is keeping this one somewhere safe.": {
+      "extractionState": "manual"
+    },
+    "Short walk": {
+      "extractionState": "manual"
+    },
+    "Show a gem reveal": {
+      "extractionState": "manual"
+    },
+    "Show session complete": {
+      "extractionState": "manual"
+    },
+    "Show up seven days in a row.": {
+      "extractionState": "manual"
+    },
+    "Shows on a real iPhone with Screen Time connected (not available in the Simulator).": {
+      "extractionState": "manual"
+    },
+    "Shows steps": {
+      "extractionState": "manual"
+    },
+    "Skip for now": {
+      "extractionState": "manual"
+    },
+    "Small caps": {
+      "extractionState": "manual"
+    },
+    "Something new…": {
+      "extractionState": "manual"
+    },
+    "Something went wrong with the App Store. Please try again.": {
+      "extractionState": "manual"
+    },
+    "Sound: %@": {
+      "extractionState": "manual"
+    },
+    "Start Focus": {
+      "extractionState": "manual"
+    },
+    "Start a focus session": {
+      "extractionState": "manual"
+    },
+    "Start a session after 10pm.": {
+      "extractionState": "manual"
+    },
+    "Start a session before 9am.": {
+      "extractionState": "manual"
+    },
+    "Start focus": {
+      "extractionState": "manual"
+    },
+    "Start focus on this": {
+      "extractionState": "manual"
+    },
+    "Start focusing now?": {
+      "extractionState": "manual"
+    },
+    "Start my free week": {
+      "extractionState": "manual"
+    },
+    "Start now": {
+      "extractionState": "manual"
+    },
+    "Start the week": {
+      "extractionState": "manual"
+    },
+    "Starts in %lldd": {
+      "extractionState": "manual"
+    },
+    "Starts in %lldh": {
+      "extractionState": "manual"
+    },
+    "Starts in %lldm": {
+      "extractionState": "manual"
+    },
+    "Stay with one session for 90 minutes.": {
+      "extractionState": "manual"
+    },
+    "Step %lld of %lld": {
+      "extractionState": "manual"
+    },
+    "Steps · %lld/%lld": {
+      "extractionState": "manual"
+    },
+    "Still ^[%lld minute](inflect: true) to go.": {
+      "extractionState": "manual"
+    },
+    "Study Time": {
+      "extractionState": "manual"
+    },
+    "Task ID": {
+      "extractionState": "manual"
+    },
+    "Task name": {
+      "extractionState": "manual"
+    },
+    "Ten blocks is the most Milo can watch at once.": {
+      "extractionState": "manual"
+    },
+    "Ten hours of real focus, one session at a time.": {
+      "extractionState": "manual"
+    },
+    "That's %lld minutes of real focus. Nicely done.": {
+      "extractionState": "manual"
+    },
+    "That's ^[%lld minute](inflect: true) of real focus.": {
+      "extractionState": "manual"
+    },
+    "That's a lot for one month. Maybe pick the ones that matter most?": {
+      "extractionState": "manual"
+    },
+    "That's about ^[%lld full day](inflect: true) of reading, building, resting or being with people.": {
+      "extractionState": "manual"
+    },
+    "That's the list done. Lovely.": {
+      "extractionState": "manual"
+    },
+    "The first one is the hardest. Milo is keeping this one close.": {
+      "extractionState": "manual"
+    },
+    "The purchase couldn't be verified.": {
+      "extractionState": "manual"
+    },
+    "This app is resting while you focus.": {
+      "extractionState": "manual"
+    },
+    "This month, I want to…": {
+      "extractionState": "manual"
+    },
+    "This one runs to the end: ^[%lld minute](inflect: true) left. You've got this.": {
+      "extractionState": "manual"
+    },
+    "This week": {
+      "extractionState": "manual"
+    },
+    "This week's emergency unlock has been used.": {
+      "extractionState": "manual"
+    },
+    "Three things, maybe five.": {
+      "extractionState": "manual"
+    },
+    "Time of day": {
+      "extractionState": "manual"
+    },
+    "Tip: link tasks to this priority from a task's menu. Progress fills in as you check them off.": {
+      "extractionState": "manual"
+    },
+    "Today's tasks, checkable from your Home Screen.": {
+      "extractionState": "manual"
+    },
+    "Touch Grass": {
+      "extractionState": "manual"
+    },
+    "Trial ends %@": {
+      "extractionState": "manual"
+    },
+    "Try “tomorrow”, “tonight”, “mon”, “25m”, “1h” or “every day”.": {
+      "extractionState": "manual"
+    },
+    "Unlocked %@": {
+      "extractionState": "manual"
+    },
+    "Up next": {
+      "extractionState": "manual"
+    },
+    "Use default": {
+      "extractionState": "manual"
+    },
+    "Use my distracting apps": {
+      "extractionState": "manual"
+    },
+    "Use this week's emergency unlock?": {
+      "extractionState": "manual"
+    },
+    "Used by Quick Sprint, blocks and more": {
+      "extractionState": "manual"
+    },
+    "Used this week": {
+      "extractionState": "manual"
+    },
+    "W%lld": {
+      "extractionState": "manual"
+    },
+    "Wake up gently": {
+      "extractionState": "manual"
+    },
+    "Week Won": {
+      "extractionState": "manual"
+    },
+    "Week priority": {
+      "extractionState": "manual"
+    },
+    "Week starts on": {
+      "extractionState": "manual"
+    },
+    "Weekly priorities feeding this goal": {
+      "extractionState": "manual"
+    },
+    "Weekly priority": {
+      "extractionState": "manual"
+    },
+    "Weekly review": {
+      "extractionState": "manual"
+    },
+    "Welcome back. No catching up needed.": {
+      "extractionState": "manual"
+    },
+    "What best describes you?": {
+      "extractionState": "manual"
+    },
+    "What do you want help with?": {
+      "extractionState": "manual"
+    },
+    "What matters this week?": {
+      "extractionState": "manual"
+    },
+    "What should I call you?": {
+      "extractionState": "manual"
+    },
+    "What would make it a good one? Milo saved last week's wins for you.": {
+      "extractionState": "manual"
+    },
+    "What would make this week a good one?": {
+      "extractionState": "manual"
+    },
+    "What's on today": {
+      "extractionState": "manual"
+    },
+    "What's one thing that would make it count?": {
+      "extractionState": "manual"
+    },
+    "Which apps pull you away the most?": {
+      "extractionState": "manual"
+    },
+    "Why (optional)": {
+      "extractionState": "manual"
+    },
+    "Why it matters (optional)": {
+      "extractionState": "manual"
+    },
+    "Why: %@": {
+      "extractionState": "manual"
+    },
+    "Wipe all data": {
+      "extractionState": "manual"
+    },
+    "With Screen Time access, Milo can rest your distracting apps while you focus. Your data never leaves your phone.": {
+      "extractionState": "manual"
+    },
+    "You can't end early": {
+      "extractionState": "manual"
+    },
+    "You showed up ^[%lld day](inflect: true) in a row.": {
+      "extractionState": "manual"
+    },
+    "You're in %@ until %@ · Up next: %@": {
+      "extractionState": "manual"
+    },
+    "You're in %@ until %@.": {
+      "extractionState": "manual"
+    },
+    "Your current session or next block.": {
+      "extractionState": "manual"
+    },
+    "Your data never leaves your phone. Apple keeps app names and usage private, even from me.": {
+      "extractionState": "manual"
+    },
+    "Your first focus session": {
+      "extractionState": "manual"
+    },
+    "Your free week ends in 2 days": {
+      "extractionState": "manual"
+    },
+    "Your mode": {
+      "extractionState": "manual"
+    },
+    "Your name": {
+      "extractionState": "manual"
+    },
+    "Your next thing, with a check you can tap.": {
+      "extractionState": "manual"
+    },
+    "Your plan is ready, %@.": {
+      "extractionState": "manual"
+    },
+    "Your plan is ready.\nLet's begin, %@.": {
+      "extractionState": "manual"
+    },
+    "Your productivity buddy": {
+      "extractionState": "manual"
+    },
+    "Your selection stays on this device.": {
+      "extractionState": "manual"
+    },
+    "Your tasks and settings stay as they are.": {
+      "extractionState": "manual"
+    },
+    "^[%@ app](inflect: true)": {
+      "extractionState": "manual"
+    },
+    "^[%@ day](inflect: true)": {
+      "extractionState": "manual"
+    },
+    "^[%lld app](inflect: true)": {
+      "extractionState": "manual"
+    },
+    "^[%lld app](inflect: true) chosen": {
+      "extractionState": "manual"
+    },
+    "^[%lld day](inflect: true)": {
+      "extractionState": "manual"
+    },
+    "^[%lld routine](inflect: true) added to your days.": {
+      "extractionState": "manual"
+    },
+    "^[%lld task](inflect: true) done this week.": {
+      "extractionState": "manual"
+    },
+    "^[%lld thing](inflect: true) from yesterday. Bring them along?": {
+      "extractionState": "manual"
+    },
+    "ends %@": {
+      "extractionState": "manual"
+    },
+    "hours a year": {
+      "extractionState": "manual"
+    },
+    "in %lldd": {
+      "extractionState": "manual"
+    },
+    "in %lldh": {
+      "extractionState": "manual"
+    },
+    "in %lldm": {
+      "extractionState": "manual"
+    },
+    "this year on your phone.": {
+      "extractionState": "manual"
+    },
+    "≈ %@/month": {
+      "extractionState": "manual"
+    },
+    "● Active now · ends %@": {
+      "extractionState": "manual"
+    }
+  },
+  "version": "1.0"
+}

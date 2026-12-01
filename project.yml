@@ -89,6 +89,10 @@ targets:
         NSSupportsLiveActivities: true
         NSSupportsLiveActivitiesFrequentUpdates: false
         MiloAppGroup: group.$(MILO_BUNDLE_PREFIX)
+        CFBundleURLTypes:
+          - CFBundleURLName: $(MILO_BUNDLE_PREFIX)
+            CFBundleURLSchemes:
+              - milo
     entitlements:
       path: App/Milo.entitlements
       properties:
@@ -146,6 +150,7 @@ targets:
     sources:
       - path: Extensions/MiloShield
       - path: Shared/Core
+      - path: App/Resources/Localizable.xcstrings
     dependencies:
       - package: MiloCore
     info:
@@ -209,6 +214,7 @@ targets:
       - path: Shared/Core
       - path: Shared/Design
       - path: Shared/Report
+      - path: App/Resources/Localizable.xcstrings
     dependencies:
       - package: MiloCore
     info:
