@@ -8,33 +8,33 @@ Resume rule: find the first unchecked box and continue. Tick boxes as you go. Co
 - [x] Tools: Swift 6.2 toolchain via Docker, Playwright (node) + Chromium, ImageMagick, Instrument Serif fonts
 - [x] Skills: reference SKILL.md docs read (see DECISIONS)
 - [x] CLAUDE.md, PROGRESS.md, DECISIONS.md
-- [ ] Folder scaffold + project.yml
+- [x] Folder scaffold (project.yml written in M3)
 
 ## M1 Visual target
-- [ ] Study every reference screenshot (contact sheets)
-- [ ] DESIGN.md (tokens, type scale, spacing, radii, shadows, motion, components)
-- [ ] Milo SVG → PNG, iterate until adorable at 24pt and 200pt
-- [ ] Gems SVG (12 milestones) → PNG
-- [ ] App icon SVG → light / dark / tinted 1024 PNG
-- [ ] design-prototype/index.html: every key screen, Day / Dusk / Night
-- [ ] Critique round 1
-- [ ] Critique round 2 (independent design-critic subagent)
-- [ ] Critique round 3
-- [ ] Screenshots saved in design-prototype/screenshots/
+- [x] Study every reference screenshot (contact sheets)
+- [x] DESIGN.md (tokens, type scale, spacing, radii, shadows, motion, components)
+- [x] Milo SVG → PNG, iterate until adorable at 24pt and 200pt
+- [x] Gems SVG (12 milestones) → PNG
+- [x] App icon SVG → light / dark / tinted 1024 PNG
+- [x] design-prototype/index.html: every key screen, Day / Dusk / Night
+- [x] Critique round 1
+- [x] Critique round 2 (independent design-critic subagent)
+- [x] Critique round 3
+- [x] Screenshots saved in design-prototype/screenshots/
 
 ## M2 MiloCore (pure logic + tests, compiled on Linux)
-- [ ] Date/week math (locale week start)
-- [ ] Carry-over rules
-- [ ] Recurrence expansion
-- [ ] Streaks (DST + month boundaries)
-- [ ] Weekly/monthly rollups
-- [ ] Schedule maths ("starts in" / "active until", crossing midnight)
-- [ ] Milestone evaluation
-- [ ] Quick-add natural-language parsing
-- [ ] Screen-time reveal maths
-- [ ] Session clock (pause/extend from Dates)
-- [ ] SharedState + WidgetSnapshot (Codable)
-- [ ] `swift build` + `swift test` green
+- [x] Date/week math (locale week start)
+- [x] Carry-over rules
+- [x] Recurrence expansion
+- [x] Streaks (DST + month boundaries)
+- [x] Weekly/monthly rollups
+- [x] Schedule maths ("starts in" / "active until", crossing midnight)
+- [x] Milestone evaluation
+- [x] Quick-add natural-language parsing
+- [x] Screen-time reveal maths
+- [x] Session clock (pause/extend from Dates)
+- [x] SharedState + WidgetSnapshot (Codable)
+- [x] `swift build` + `swift test` green
 
 ## M3 Design system in SwiftUI
 - [ ] Theme (tokens, Day/Dusk/Night), Typography (Dynamic Type), Metrics, Motion

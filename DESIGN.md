@@ -13,7 +13,7 @@ SwiftUI source of truth: `Shared/Design/Palette.swift`, `App/Theme/*`.
 
 | | **Day** (default light) | **Dusk** (focus session, shield, complete) | **Night** (system dark) |
 |---|---|---|---|
-| Background | `canvas #F6F7F3` + radial blooms: sage `#CFE3C9` (top), mint `#C4E6DC` (top-right), lavender `#E9E3FA` + peach `#FBE6D6` (low, faint), drifting slowly | vertical gradient `#0E1511 → #142219 → #1B3024`, glow rising from the bottom: moss `#2E5240`, teal `#2B4A47` | `#0B0F0D`, green-teal glow from the top: `#2D4033` / `#1F3A33` |
+| Background | `canvas #F6F7F3` + radial blooms: sage `#CFE3C9` (top), mint `#C4E6DC` (top-right), lavender `#E9E3FA` + peach `#FBE6D6` (low, faint), drifting slowly | vertical gradient `#13201A → #152519 → #1B3024` + moss bloom `#2E5240` 35% behind the ring, glow rising from the bottom: moss `#2E5240`, teal `#2B4A47` | `#0B0F0D`, green-teal glow from the top: `#2D4033` / `#1F3A33` |
 | Glass card | white 70% + `.ultraThinMaterial` blur, 1pt inner hairline white 90%, shadow `rgba(40,62,46,.08) y12 r36` | white 9%, hairline white 12% | `#141A16 → #17201A` at 86%, hairline white 8% |
 | Text | ink `#1D2420`, secondary `#59625C`, tertiary `#8A928C` | white / 65% / 40% | white / 62% / 36% |
 
@@ -36,7 +36,7 @@ The **signature moment**: pressing *Hold to Start* makes Day dissolve into Dusk.
 | `hairline` | `#1D2420 8%` | `#FFFFFF 8%` | separators |
 | `glassFill` | `#FFFFFF 70%` | `#151B17 86%` | cards |
 | `glassStroke` | `#FFFFFF 90%` | `#FFFFFF 8%` | card hairline |
-| `primaryA→B→C` | `#4E6E57 → #6F9478 → #55795F` | `#3F4A40 → #5B7056 → #404439` | Hold to Start, primary CTAs |
+| `primaryA→B→C` | `#3F5E48 → #5A7F63 → #466A50` | `#2C4636 → #4A6A51 → #34503E` | Hold to Start, primary CTAs (white label ≥ 4.5:1) |
 | `primarySheen` | `#FFFFFF 35%` | `#D3FF9C 25%` | moving sheen on hold fill |
 | `inkPill` | `#1D2420` (white text) | `#F2F4F0` (ink text) | secondary CTA |
 | `progress` | `#9E85FF` | `#B3A0FF` | rings, bars |
@@ -46,13 +46,18 @@ The **signature moment**: pressing *Hold to Start* makes Day dissolve into Dusk.
 | `danger` | `#B8445A` | `#FF8FA0` | delete |
 | `wine` | `#70343E → #1D1D1D` | same | "Leave early?" sheet tint |
 
-**Dusk**: `duskTop #0E1511`, `duskMid #142219`, `duskBottom #1B3024`, `duskGlowMoss #2E5240`, `duskGlowTeal #2B4A47`,
+**Dusk**: `duskTop #13201A`, `duskMid #142219`, `duskBottom #1B3024`, `duskGlowMoss #2E5240`, `duskGlowTeal #2B4A47`,
 `duskGlass #FFFFFF 9%`, `duskStroke #FFFFFF 12%`, text white / 65% / 40%, accent `#D3FF9C`.
 
 ### Task pastels (bg Day · glyph · bg Night)
 lavender `#ECE7FF · #7A63E0 · #2B2742` — peach `#FFE7D6 · #C86C3E · #3A2B22` — lime `#EAF4C8 · #627F1F · #2C331E` —
 mint `#D9F2E8 · #2F8A68 · #1E3530` — sky `#DCEEFC · #3B7FBF · #1D2D3B` — rose `#FCE3E9 · #C24A69 · #3A2329` —
 butter `#FFF3C9 · #9A7614 · #38321D` — lilac `#F3E4F8 · #9450B2 · #33253A`.
+
+**Text on pastel** (AA): lavender `#5B46C9`, peach `#A4532A`, lime `#4C6614`, mint `#246C51`, sky `#2C6399`, rose `#A23756`,
+butter `#7A5C0C`, lilac `#7A3C96` (Night: lighter tints, e.g. lavender `#C9BCFF`). Glyph colours above are for icons only.
+
+**Faded conversation lines** (onboarding): `#7C847E` (≥3:1 at 22pt+ serif).
 
 ## 3. Typography
 
@@ -111,6 +116,8 @@ Global haptics toggle in Settings gates every `sensoryFeedback`.
 - **WeekStrip**: 7 columns, day initial (micro) over number (Instrument Serif 26); today in a soft glass capsule; selected
   day ink capsule; dots under days with tasks.
 - **HoldButton**: capsule 60pt, primary gradient, label centred; fill layer masks L→R; sheen = moving white gradient band.
+- **OptionRow**: 60pt row, 28pt pastel circle with a `.medium` SF Symbol, label, value in a capsule (ink 6%, 13pt rounded) or a toggle; hairlines inset 60pt. Replaces any List/Form look.
+- **StatTile**: fixed 88pt, serif numeral top-aligned, one-word micro label.
 - **SceneCard**: 28 radius, MeshGradient scene (each mode has a 3×3 palette), title in Instrument Serif 30 white,
   duration with clock glyph, glass "Start" capsule.
 - **GemView**: silhouette (GemOutline) filled with MeshGradient, `.hueRotation` shimmer, facet lines, specular highlight.

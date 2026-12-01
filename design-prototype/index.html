@@ -17,25 +17,27 @@ h2.row { font: 600 15px var(--sf); color: #3a443d; letter-spacing: .4px; text-tr
 /* ---------- moods ---------- */
 .phone { width: 393px; height: 852px; border-radius: 54px; overflow: hidden; position: relative; box-shadow: 0 30px 60px rgba(30,45,35,.18), 0 0 0 10px #1b1f1c, 0 0 0 11px #3a403c; }
 .day   { --canvas:#F6F7F3; --g1:#CFE3C9; --g2:#C4E6DC; --g3:#E9E3FA; --g4:#FBE6D6; --ink:#1D2420; --ink2:#59625C; --ink3:#8A928C; --hair:rgba(29,36,32,.08);
-         --glass:rgba(255,255,255,.70); --gstroke:rgba(255,255,255,.95); --shadow:0 12px 36px rgba(40,62,46,.08); --pA:#4E6E57; --pB:#6F9478; --pC:#55795F;
+         --glass:rgba(255,255,255,.70); --gstroke:rgba(255,255,255,.95); --shadow:0 12px 36px rgba(40,62,46,.08); --pA:#3F5E48; --pB:#5A7F63; --pC:#466A50;
          --pill:#1D2420; --pillInk:#fff; --prog:#9E85FF; --progT:#6650D6; --on:#CDE98A; --ok:#3D7A52; --danger:#B8445A; --chip:rgba(255,255,255,.75);
-         --lav:#ECE7FF; --peach:#FFE7D6; --lime:#EAF4C8; --mint:#D9F2E8; --sky:#DCEEFC; --rose:#FCE3E9; --butter:#FFF3C9; --lilac:#F3E4F8; color: var(--ink); }
+         --lav:#ECE7FF; --peach:#FFE7D6; --lime:#EAF4C8; --mint:#D9F2E8; --sky:#DCEEFC; --rose:#FCE3E9; --butter:#FFF3C9; --lilac:#F3E4F8;
+         --lavT:#5B46C9; --peachT:#A4532A; --limeT:#4C6614; --mintT:#246C51; --skyT:#2C6399; --roseT:#A23756; --butterT:#7A5C0C; --lilacT:#7A3C96; --chipT:#1D2420; color: var(--ink); }
 .night { --canvas:#0B0F0D; --g1:#2D4033; --g2:#1F3A33; --g3:#242138; --g4:#2E241E; --ink:#FFFFFF; --ink2:rgba(255,255,255,.62); --ink3:rgba(255,255,255,.36); --hair:rgba(255,255,255,.08);
-         --glass:rgba(21,27,23,.86); --gstroke:rgba(255,255,255,.08); --shadow:none; --pA:#3F4A40; --pB:#5B7056; --pC:#404439;
+         --glass:rgba(21,27,23,.86); --gstroke:rgba(255,255,255,.08); --shadow:none; --pA:#2C4636; --pB:#4A6A51; --pC:#34503E;
          --pill:#F2F4F0; --pillInk:#1D2420; --prog:#B3A0FF; --progT:#C9BCFF; --on:#D3FF9C; --ok:#9BD3A8; --danger:#FF8FA0; --chip:rgba(255,255,255,.07);
-         --lav:#2B2742; --peach:#3A2B22; --lime:#2C331E; --mint:#1E3530; --sky:#1D2D3B; --rose:#3A2329; --butter:#38321D; --lilac:#33253A; color: var(--ink); }
+         --lav:#2B2742; --peach:#3A2B22; --lime:#2C331E; --mint:#1E3530; --sky:#1D2D3B; --rose:#3A2329; --butter:#38321D; --lilac:#33253A;
+         --lavT:#C9BCFF; --peachT:#FFC2A0; --limeT:#CFE89A; --mintT:#9BE0C4; --skyT:#A9D2F5; --roseT:#F6A9BD; --butterT:#F2D98A; --lilacT:#E2B6F2; --chipT:#fff; color: var(--ink); }
 .dusk  { --canvas:#0E1511; --ink:#fff; --ink2:rgba(255,255,255,.65); --ink3:rgba(255,255,255,.40); --hair:rgba(255,255,255,.10); --glass:rgba(255,255,255,.09); --gstroke:rgba(255,255,255,.12);
-         --shadow:none; --pA:#3F4A40; --pB:#5B7056; --pC:#404439; --pill:#F2F4F0; --pillInk:#1D2420; --on:#D3FF9C; --prog:#D3FF9C; --chip:rgba(255,255,255,.09); color:#fff; }
+         --shadow:none; --pA:#2C4636; --pB:#4A6A51; --pC:#34503E; --pill:#F2F4F0; --pillInk:#1D2420; --on:#D3FF9C; --prog:#D3FF9C; --chip:rgba(255,255,255,.09); color:#fff; }
 .bg { position:absolute; inset:0; background: var(--canvas); }
 .day .bg, .night .bg { background:
-   radial-gradient(70% 38% at 30% -4%, var(--g1) 0%, transparent 70%),
+   radial-gradient(95% 34% at 18% -2%, var(--g1) 0%, transparent 78%),
    radial-gradient(60% 34% at 92% 6%, var(--g2) 0%, transparent 72%),
    radial-gradient(60% 30% at 0% 92%, var(--g3) 0%, transparent 70%),
    radial-gradient(60% 30% at 100% 100%, var(--g4) 0%, transparent 70%), var(--canvas); }
 .dusk .bg { background:
-   radial-gradient(90% 45% at 50% 108%, #2E5240 0%, transparent 70%),
+   radial-gradient(90% 45% at 50% 108%, #2E5240 0%, transparent 70%), radial-gradient(60% 30% at 50% 30%, rgba(46,82,64,.35) 0%, transparent 70%),
    radial-gradient(60% 40% at 90% 90%, #2B4A47 0%, transparent 70%),
-   linear-gradient(#0E1511, #142219 55%, #1B3024); }
+   linear-gradient(#13201A, #152519 55%, #1B3024); }
 .wine .bg { background: radial-gradient(100% 40% at 50% 100%, #2E5240, transparent 70%), linear-gradient(#0E1511, #142219); }
 .content { position:absolute; inset:0; padding: 58px 20px 0; overflow:hidden; }
 .status { position:absolute; top:0; left:0; right:0; height:54px; display:flex; justify-content:space-between; align-items:center; padding: 6px 34px 0 44px; font: 600 16px var(--sf); z-index: 10; }
@@ -95,7 +97,7 @@ h2.row { font: 600 15px var(--sf); color: #3a443d; letter-spacing: .4px; text-tr
 .dashed .plus { margin-left:auto; width:24px; height:24px; border-radius:12px; display:grid; place-items:center; background: var(--hair); color: var(--ink2); }
 
 .hscroll { display:flex; gap:12px; overflow:hidden; margin: 16px -20px 0; padding: 0 20px; }
-.tile { flex:none; width: 168px; height: 132px; border-radius: 26px; padding: 14px; position: relative; display:flex; flex-direction:column; justify-content:space-between; }
+.tile { flex:none; width: 168px; height: 110px; border-radius: 26px; padding: 14px; position: relative; display:flex; flex-direction:column; justify-content:space-between; }
 .tile .x { position:absolute; top:10px; right:12px; opacity:.5; font-size:14px; }
 .tile .tt { font: 600 15px/1.25 var(--sf); letter-spacing:-.2px; }
 .tile .ts { font: 500 12px ui-rounded, var(--sf); color: var(--ink2); }
@@ -123,7 +125,10 @@ h2.row { font: 600 15px var(--sf); color: #3a443d; letter-spacing: .4px; text-tr
 .optrow { display:flex; align-items:center; gap:12px; min-height: 58px; padding: 0 16px; }
 .optrow + .optrow { border-top: 1px solid var(--hair); }
 .optrow .lbl { font: 500 16px var(--sf); }
-.optrow .val { margin-left:auto; color: var(--ink2); font: 500 15px var(--sf); display:flex; gap:6px; align-items:center; }
+.optrow .val { margin-left:auto; color: var(--ink); font: 600 13px ui-rounded, var(--sf); display:flex; gap:6px; align-items:center; background: var(--hair); height: 28px; padding: 0 11px; border-radius: 14px; }
+.optrow { min-height: 60px; }
+.optrow + .optrow { border-top: none; background-image: linear-gradient(var(--hair), var(--hair)); background-size: calc(100% - 60px) 1px; background-position: 60px 0; background-repeat: no-repeat; }
+.oi { width: 28px; height: 28px; border-radius: 14px; display:grid; place-items:center; flex:none; } .oi svg { width: 15px; height: 15px; }
 .list { border-radius: 26px; overflow:hidden; }
 .chev { opacity: .45; font-size: 15px; }
 .sheet { position:absolute; left:0; right:0; bottom:0; border-radius: 32px 32px 0 0; padding: 10px 20px 34px; z-index: 8; }
@@ -146,7 +151,7 @@ h2.row { font: 600 15px var(--sf); color: #3a443d; letter-spacing: .4px; text-tr
 .bars div { flex:1; border-radius: 10px; background: linear-gradient(var(--prog), color-mix(in srgb, var(--prog) 55%, transparent)); }
 .bars div.low { opacity: .45; }
 .days { display:flex; gap:12px; padding: 6px 4px 0; } .days span { flex:1; text-align:center; font: 600 11px ui-rounded, var(--sf); color: var(--ink3); }
-.convo .old { opacity: .28; filter: blur(.4px); }
+.convo .old { color: #7C847E; }
 .convo p { font: 400 25px/1.25 var(--serif); margin: 0 0 18px; }
 .input { height: 58px; border-radius: 29px; display:flex; align-items:center; padding: 0 22px; font: 400 18px var(--sf); color: var(--ink3); }
 .tl { position: relative; padding-left: 40px; }
@@ -160,7 +165,7 @@ h2.row { font: 600 15px var(--sf); color: #3a443d; letter-spacing: .4px; text-tr
 .radio.on { border: 7px solid var(--pB); }
 .dayring { display:flex; gap: 8px; justify-content: space-between; }
 .dayring span { width: 40px; height: 40px; border-radius: 20px; display:grid; place-items:center; font: 650 13px ui-rounded, var(--sf); background: var(--chip); border:1px solid var(--gstroke); }
-.dayring span.on { background: var(--pill); color: var(--pillInk); }
+.dayring span.on { background: var(--pB); color: #fff; border-color: transparent; }
 .rule { width: 172px; flex:none; border-radius: 26px; padding: 16px; }
 .appdots { display:flex; gap: -6px; }
 .appdots i { width: 22px; height: 22px; border-radius: 7px; display:inline-block; margin-right: -6px; border: 2px solid var(--canvas); }
@@ -199,12 +204,13 @@ const I = {
 const statusbar = () => `<div class="status"><span>9:41</span><span class="r"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><span class="bat"></span></span></div>`;
 const tabbar = (sel) => `<div class="tabbar glass">
   ${[['today','Today'],['plan','Plan'],['focus','Focus']].map(([k,l]) => `<div class="tab ${sel===k?'sel':''}">${I[k]}<span>${l}</span></div>`).join('')}
-  <div class="tab milo ${sel==='milo'?'sel':''}"><span style="margin:-8px 0 -6px">${M('idle', 44)}</span><span>Milo</span></div></div>`;
+  <div class="tab ${sel==='milo'?'sel':''}"><span style="height:22px;width:32px;display:grid;place-items:center;overflow:visible"><span style="margin-top:-6px">${M('idle', 34)}</span></span><span>Milo</span></div></div>`;
 const phone = (mood, inner, cap) => `<div><div class="phone ${mood}"><div class="bg"></div>${statusbar()}<div class="content">${inner}</div></div><div class="cap">${cap}</div></div>`;
 const task = (emo, bg, t, m, opts={}) => `<div class="task glass ${opts.done?'done':''}"><div class="emo" style="background:var(--${bg})">${emo}</div>
   <div style="flex:1;min-width:0"><div class="t">${t}</div><div class="m">${m}${opts.sub?`<span class="sub">${opts.sub} ${I.chev.replace('<svg','<svg width="10" height="10"')}</span>`:''}</div></div>
   <div class="check ${opts.done?'done':''}">${opts.done?I.check.replace('<svg','<svg width="16" height="16"'):''}</div></div>`;
-const pillhead = (icon, label, n, bg) => `<div class="hd"><span class="pillhead glass micro">${I[icon]}${label} · ${n} ${I.chev}</span><span class="sp"></span><span class="ink3" style="width:22px;height:22px">${I.plus}</span></div>`;
+const opt = (icon, c, label, val) => `<div class="optrow"><span class="oi" style="background:var(--${c});color:var(--${c}T)">${I[icon]}</span><span class="lbl">${label}</span>${val==='toggle'||val==='toggle-on'?`<span class="toggle ${val==='toggle-on'?'on':''}" style="margin-left:auto"></span>`:`<span class="val">${val}</span>`}</div>`;
+const pillhead = (icon, label, n, bg) => `<div class="hd"><span class="pillhead micro" style="background:var(--${bg||'chip'});color:var(--${bg?bg+'T':'ink'})">${I[icon]}${label} · ${n} ${I.chev}</span><span class="sp"></span><span class="ink3" style="width:22px;height:22px">${I.plus}</span></div>`;
 
 // ---------- Screens ----------
 const S = {};
@@ -215,13 +221,13 @@ S.today = (mood) => `
   <div class="weekstrip">${[['M',7,1],['T',8,1],['W',9,0],['T',10,1],['F',11,0],['S',12,0],['S',13,0]].map(([i,n,d],k)=>`<div class="wd ${k===0?'today':''}"><span class="i">${i}</span><span class="n">${n}</span><span class="dot ${d?'':'none'}"></span></div>`).join('')}</div>
   <div class="hscroll">
     <div class="tile glass"><div class="ic">${I.shield.replace('<svg','<svg width="18" height="18" style="color:var(--ok)"')}</div><div><div class="ts">Next block · in 2h</div><div class="tt">Study Time<br><span class="ink2" style="font-weight:500">10:00 · 4 apps</span></div></div></div>
-    <div class="tile" style="background:var(--lav)"><div class="row"><div class="ic">${I.spark.replace('<svg','<svg width="16" height="16" style="color:var(--progT)"')}</div><span class="sp"></span><span class="cap2" style="color:var(--progT)">2 of 4</span></div><div><div class="ts">This week</div><div class="tt">Priorities</div><div class="progressbar" style="margin-top:8px"><i style="width:50%"></i></div></div></div>
+    <div class="tile" style="background:var(--lav)"><div class="row"><div class="ic">${I.spark.replace('<svg','<svg width="16" height="16" style="color:var(--progT)"')}</div><span class="sp"></span><span class="cap2" style="color:var(--lavT)">2 of 4</span></div><div><div class="ts">This week</div><div class="tt">Priorities</div><div class="progressbar" style="margin-top:8px"><i style="width:50%"></i></div></div></div>
     <div class="tile" style="background:var(--lime)"><span class="x">✕</span><div class="ic">📱</div><div class="tt">Pick your<br>distracting apps</div></div>
   </div>
-  <div class="section">${pillhead('infinity','Anytime',1)}
+  <div class="section">${pillhead('infinity','Anytime',1,'lav')}
     ${task('📚','lav','Chapter 4 notes','45m',{sub:'2/5'})}
     <div class="dashed">Anytime today works <span class="plus">${I.plus.replace('<svg','<svg width="14" height="14"')}</span></div></div>
-  <div class="section">${pillhead('sunrise','Morning',3)}
+  <div class="section">${pillhead('sunrise','Morning',3,'peach')}
     ${task('🧘','mint','Stretch','10m')}
     ${task('☕️','peach','Slow coffee, no phone','15m',{done:true})}
   </div>
@@ -241,23 +247,19 @@ S.detail = () => `<div class="bg" style="position:absolute;inset:0;background:va
   <div class="row" style="gap:14px;margin-top:10px"><div class="emo" style="width:64px;height:64px;border-radius:32px;background:var(--lav);font-size:30px">📚</div><div class="dl" style="font-size:32px">Chapter 4 notes</div></div>
   <div style="display:flex;gap:8px;margin:16px 0 4px">${['lav','peach','lime','mint','sky','rose','butter','lilac'].map((c,i)=>`<span style="width:30px;height:30px;border-radius:15px;background:var(--${c});${i===0?'box-shadow:0 0 0 2px var(--canvas),0 0 0 3.5px var(--ink)':''}"></span>`).join('')}</div>
   <div class="list glass" style="margin-top:14px">
-    <div class="optrow"><span class="lbl">Date</span><span class="val">Today ›</span></div>
-    <div class="optrow"><span class="lbl">Time of day</span><span class="val">Anytime ›</span></div>
-    <div class="optrow"><span class="lbl">Duration</span><span class="val">45m ›</span></div>
-    <div class="optrow"><span class="lbl">Repeat</span><span class="val">Weekdays ›</span></div>
-    <div class="optrow"><span class="lbl">Weekly priority</span><span class="val"><span class="chip soft" style="height:26px;font-size:12px">Finish essay draft</span></span></div></div>
+${opt('plan','sky','Date','Today')}${opt('sun','butter','Time of day','Anytime')}${opt('clock','mint','Duration','45m')}${opt('infinity','lilac','Repeat','Weekdays')}${opt('spark','lav','Weekly priority','Finish essay draft')}</div>
   <div class="micro ink2" style="margin:20px 0 8px 4px">Subtasks · 2/5</div>
   <div class="list glass">
-    ${[['Re-read chapter',1],['Outline main argument',1],['Pull three quotes',0]].map(([t,d])=>`<div class="optrow"><span class="check ${d?'done':''}" style="width:22px;height:22px">${d?I.check.replace('<svg','<svg width="13" height="13"'):''}</span><span class="lbl" style="${d?'text-decoration:line-through;color:var(--ink3)':''}">${t}</span></div>`).join('')}
+    ${[['Re-read chapter',1],['Outline main argument',1]].map(([t,d])=>`<div class="optrow"><span class="check ${d?'done':''}" style="width:22px;height:22px">${d?I.check.replace('<svg','<svg width="13" height="13"'):''}</span><span class="lbl" style="${d?'text-decoration:line-through;color:var(--ink3)':''}">${t}</span></div>`).join('')}
     <div class="optrow ink3"><span style="width:22px;height:22px">${I.plus}</span><span class="lbl ink3">Add a step</span></div></div>
-  <div class="btn primary" style="margin-top:22px">${I.play.replace('<svg','<svg width="16" height="16" style="margin-right:8px"')}Start focus</div></div>`;
+  </div><div style="position:absolute;left:20px;right:20px;bottom:34px;z-index:3"><div class="btn primary">${I.play.replace('<svg','<svg width="16" height="16" style="margin-right:8px"')}Start focus</div></div>`;
 
 S.plan = () => `
   <div class="topbar"><span class="sp"></span><span class="iconbtn" style="background:var(--pill);color:var(--pillInk)">${I.plus}</span></div>
   <div class="dxl">This week</div><div class="callout" style="margin-top:8px">Dec 7 – 13 · three things that would make it good</div>
   <div class="card glass" style="margin-top:18px;padding:6px 16px">
-   ${[['✍️','Finish essay draft',0.6,'3 of 5 tasks','lav'],['🏃','Run three times',0.33,'1 of 3','mint'],['🌱','Call home on Sunday',0,'Not started','peach']].map(([e,t,p,s,c])=>`
-    <div class="row" style="padding:12px 0;${t.startsWith('Run')||t.startsWith('Call')?'border-top:1px solid var(--hair)':''}"><div class="emo" style="background:var(--${c});width:40px;height:40px">${e}</div><div style="flex:1"><div class="body">${t}</div><div class="progressbar" style="margin-top:8px"><i style="width:${p*100}%"></i></div></div><span class="cap2" style="width:62px;text-align:right">${s}</span></div>`).join('')}
+   ${[['✍️','Finish essay draft',0.6,'3/5','lav'],['🏃','Run three times',0.33,'1/3','mint'],['🌱','Call home on Sunday',0,'0/1','peach']].map(([e,t,p,s,c])=>`
+    <div class="row" style="padding:12px 0;${t.startsWith('Run')||t.startsWith('Call')?'border-top:1px solid var(--hair)':''}"><div class="emo" style="background:var(--${c});width:40px;height:40px">${e}</div><div style="flex:1"><div class="row"><span class="body">${t}</span><span class="sp"></span><span class="cap2">${s}</span></div><div class="progressbar" style="margin-top:8px"><i style="width:${p*100}%"></i></div></div></div>`).join('')}
   </div>
   <div class="row" style="margin-top:28px"><div class="dl" style="font-size:30px">December</div><span class="sp"></span><span class="micro ink2">Month</span></div>
   <div class="card glass" style="margin-top:12px">
@@ -287,9 +289,7 @@ S.focus = (mood) => `
     <div class="scene" style="${sceneBg('#F2E3B5','#B9D3A0','#7A9466','#A6B98A')};width:150px;height:170px"><div class="nm" style="font-size:24px">Reading</div><div class="du">${I.clock.replace('<svg','<svg width="12" height="12"')} 45m</div></div>
   </div>
   <div class="list glass" style="margin-top:14px">
-    <div class="optrow" style="min-height:52px"><span class="lbl">Focusing on</span><span class="val">Chapter 4 notes ›</span></div>
-    <div class="optrow" style="min-height:52px"><span class="lbl">Blocked apps</span><span class="val"><span class="appdots"><i style="background:#E1306C"></i><i style="background:#111"></i><i style="background:#FF0000"></i></span>&nbsp; 4 ›</span></div>
-    <div class="optrow" style="min-height:52px"><span class="lbl">Hard Mode</span><span class="toggle" style="margin-left:auto"></span></div></div>
+${opt('today','lav','Focusing on','Chapter 4 notes')}${opt('shield','mint','Blocked apps','4 apps')}${opt('lock','peach','Hard Mode','toggle')}</div>
   <div class="btn primary hold" style="margin-top:14px"><span style="position:relative">Hold to Start</span></div>
   ${tabbar('focus').replace('class="tabbar glass"','class="tabbar glass" style="display:none"')}`;
 
@@ -305,12 +305,7 @@ S.blocks = () => `
     <div class="dayring" style="margin-top:18px">${['M','T','W','T','F','S','S'].map((d,i)=>`<span class="${i<5?'on':''}">${d}</span>`).join('')}</div>
     <div class="row" style="margin-top:18px;gap:10px"><div class="chip" style="flex:1;justify-content:center;height:52px;font-size:20px;border-radius:18px" class="mono">09:00</div><span class="ink3">→</span><div class="chip" style="flex:1;justify-content:center;height:52px;font-size:20px;border-radius:18px">12:00</div></div></div>
   <div class="list glass" style="margin-top:12px">
-    <div class="optrow"><span class="lbl">Apps & sites</span><span class="val">4 apps ›</span></div>
-    <div class="optrow"><span class="lbl">Hard Mode</span><span class="toggle" style="margin-left:auto"></span></div>
-    <div class="optrow"><span class="lbl">Remind me 10 min before</span><span class="toggle on" style="margin-left:auto"></span></div></div>
-  <div class="list glass" style="margin-top:12px">
-    <div class="optrow"><span class="lbl">Distracting apps</span><span class="val">6 ›</span></div>
-    <div class="optrow"><span class="lbl">Always allowed</span><span class="val">Maps, Phone ›</span></div></div>`;
+${opt('shield','mint','Apps & sites','4 apps')}${opt('lock','peach','Hard Mode','toggle')}${opt('clock','butter','Remind me 10 min before','toggle-on')}</div>`;
 
 const GEMS = ['firstStep','steady','deepDiver','weekWon','earlyBird','nightOwl','tenHours','fiftyHours','goalGetter','ironWill','cleanSweep','comeback'];
 const GN = {firstStep:'First Step',steady:'Steady',deepDiver:'Deep Diver',weekWon:'Week Won',earlyBird:'Early Bird',nightOwl:'Night Owl',tenHours:'10 Hours',fiftyHours:'50 Hours',goalGetter:'Goal Getter',ironWill:'Iron Will',cleanSweep:'Clean Sweep',comeback:'Comeback'};
@@ -318,7 +313,7 @@ S.milo = () => `
   <div class="topbar"><span class="sp"></span><span class="iconbtn glass">${I.gear}</span></div>
   <div style="display:flex;flex-direction:column;align-items:center;margin-top:-30px">${M('proud',150,3)}<div class="dl" style="margin-top:-6px">A good week, Ana</div><div class="callout">You showed up five days in a row.</div></div>
   <div class="row" style="gap:10px;margin-top:16px">
-    ${[['6','day streak'],['7.5h','focus hours'],['23','tasks done']].map(([v,k])=>`<div class="stat glass"><div class="v">${v}</div><div class="k">${k}</div></div>`).join('')}</div>
+    ${[['6','streak'],['7.5h','focus'],['23','done']].map(([v,k])=>`<div class="stat glass" style="height:88px"><div class="v">${v}</div><div class="k">${k}</div></div>`).join('')}</div>
   <div class="card glass" style="margin-top:12px;padding:16px 16px 12px">
     <div class="row"><span class="hl">Focus minutes</span><span class="sp"></span><span class="cap2">This week</span></div>
     <div class="bars" style="margin-top:14px">${[50,95,30,120,75,0,10].map(v=>`<div class="${v<40?'low':''}" style="height:${Math.max(v/120*100,4)}%"></div>`).join('')}</div>
@@ -332,7 +327,7 @@ S.settings = () => `
   <div class="topbar"><span class="iconbtn glass">${I.back}</span><span class="sp"></span><span class="hl">Settings</span><span class="sp"></span><span style="width:44px"></span></div>
   <div class="card" style="margin-top:8px;background:linear-gradient(120deg,var(--mint),var(--lav));display:flex;align-items:center;gap:12px">${M('happy',54)}<div><div class="hl">Milo Pro · Annual</div><div class="cap2">Renews Dec 14, 2027</div></div><span class="sp"></span><span class="chip" style="height:30px;font-size:13px">Manage</span></div>
   ${[['Appearance',[['Theme','System']]],['Focus defaults',[['Duration','50 min'],['Hard Mode','toggle'],['Sound','Rain']]],['Apps',[['Distracting apps','6'],['Always allowed','2']]],['Notifications',[['Session end','toggle-on'],['Morning plan','08:30'],['Weekly review','Mon']]],['Screen Time',[['Permission','Connected'],['Emergency unlock','1 left this week']]]].map(([h,rows])=>`
-   <div class="micro ink2" style="margin:20px 0 8px 4px">${h}</div><div class="list glass">${rows.map(([l,v])=>`<div class="optrow" style="min-height:52px"><span class="lbl">${l}</span>${v.startsWith('toggle')?`<span class="toggle ${v==='toggle-on'?'on':''}" style="margin-left:auto"></span>`:`<span class="val">${v} <span class="chev">›</span></span>`}</div>`).join('')}</div>`).join('')}`;
+   <div class="micro ink2" style="margin:20px 0 8px 4px">${h}</div><div class="list glass">${rows.map(([l,v],k)=>opt(['sun','clock','lock','wave','shield','today','plan','spark','infinity'][(l.length+k)%9],['lav','mint','peach','sky','butter','lilac','rose','lime'][(l.length*3+k)%8],l,v)).join('')}</div>`).join('')}`;
 
 // ---- Dusk ----
 S.active = () => `
@@ -344,36 +339,35 @@ S.active = () => `
   <div class="mono" style="text-align:center;font:200 92px var(--sf);letter-spacing:-4px;margin-top:22px">42:18</div>
   <div style="text-align:center;font:400 22px var(--serif);color:var(--ink2);margin-top:4px">Focusing on <i>Chapter 4 notes</i></div>
   <div class="row" style="justify-content:center;gap:10px;margin-top:40px"><span class="chip" style="height:44px;padding:0 18px">+5 min</span><span class="chip" style="height:44px;padding:0 18px">Pause</span></div>
-  <div style="position:absolute;left:20px;right:20px;bottom:44px"><div class="btn ghost" style="color:var(--ink3)">End session</div></div>`;
-S.leave = () => S.active() + `<div class="dim" style="background:rgba(0,0,0,.35)"></div><div class="sheet" style="background:linear-gradient(#70343E 0%, #3A2328 38%, #1D1D1D 100%);height:390px;padding-top:12px">
+  <div class="btn ghost" style="color:rgba(255,255,255,.62);margin-top:18px">End session</div>`;
+S.leave = () => S.active() + `<div class="dim" style="background:rgba(0,0,0,.6);backdrop-filter:blur(6px)"></div><div class="sheet" style="background:linear-gradient(#70343E 0%, #4A2830 40%, #2A1A1F 100%);height:350px;padding-top:12px">
   <div class="grabber" style="background:#fff"></div>
-  <div style="display:flex;justify-content:center">${M('supportive',86)}</div>
-  <div class="dl" style="text-align:center;font-size:30px;margin-top:6px">Still 18 minutes to go.</div>
+  <div class="dl" style="text-align:center;font-size:30px;margin-top:10px">Still 18 minutes to go.</div>
   <div class="callout" style="text-align:center;color:rgba(255,255,255,.7);margin-top:6px">Future you is rooting for you.</div>
   <div class="btn" style="background:#fff;color:#1D2420;margin-top:22px">Keep going</div>
-  <div class="btn" style="margin-top:10px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.12)"><span style="position:absolute;left:0;top:0;bottom:0;width:30%;background:linear-gradient(90deg,rgba(255,120,140,.25),rgba(255,120,140,.4))"></span><span style="position:relative">Hold to leave</span></div></div>`;
+  <div class="btn" style="margin-top:10px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.12)"><span style="position:absolute;left:0;top:0;bottom:0;width:34%;border-radius:29px;background:linear-gradient(90deg,rgba(255,120,140,.28),rgba(255,120,140,.42) 80%,rgba(255,120,140,0))"></span><span style="position:relative">Hold to leave</span></div></div>`;
 S.complete = () => `
   <div style="display:flex;flex-direction:column;align-items:center;margin-top:60px">${M('cheering',170,3)}
   <div class="dl" style="text-align:center;margin-top:14px">That's 50 minutes<br>of real focus.</div><div class="callout" style="color:var(--ink2);margin-top:8px">Nicely done.</div></div>
-  <div class="row" style="gap:10px;margin-top:30px">${[['50m','focused'],['6','day streak'],['4','apps held off']].map(([v,k])=>`<div class="stat glass" style="text-align:center"><div class="v">${v}</div><div class="k" style="color:var(--ink2)">${k}</div></div>`).join('')}</div>
-  <div class="card glass" style="margin-top:12px;display:flex;align-items:center;gap:12px">${G('deepDiver',52)}<div><div class="hl">New gem: Deep Diver</div><div class="cap2" style="color:var(--ink2)">Your first 90-minute session</div></div></div>
+  <div class="row" style="gap:10px;margin-top:30px">${[['50m','focused'],['6','streak'],['4','blocked']].map(([v,k])=>`<div class="stat glass" style="text-align:center;height:88px"><div class="v">${v}</div><div class="k" style="color:var(--ink2)">${k}</div></div>`).join('')}</div>
+  <div class="card glass" style="margin-top:12px;display:flex;align-items:center;gap:12px">${G('weekWon',52)}<div><div class="hl">New gem: Week Won</div><div class="cap2" style="color:var(--ink2)">Every priority this week, done</div></div></div>
   <div style="position:absolute;left:20px;right:20px;bottom:40px"><div class="btn" style="background:#fff;color:#1D2420">Done</div><div class="btn ghost" style="color:var(--ink2);margin-top:6px">Another round</div></div>`;
-S.sounds = () => S.active() + `<div class="dim" style="background:rgba(0,0,0,.35)"></div><div class="sheet" style="background:rgba(24,34,28,.96);height:390px;border-top:1px solid rgba(255,255,255,.08)">
+S.sounds = () => S.active() + `<div class="dim" style="background:rgba(0,0,0,.45)"></div><div class="sheet" style="background:#17231C;height:390px;border-top:1px solid rgba(255,255,255,.08)">
   <div class="grabber" style="background:#fff"></div><div class="dm">Sounds</div>
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px;margin-top:18px">
-  ${[['Rain','#4E6E8A','#9BC2D9',1],['Brown noise','#6B4E3A','#C99F7A'],['Pink noise','#9A5A78','#F2B6C8'],['Forest','#2F5A3A','#A8D49A'],['Lo-fi','#4A3F7A','#B9A6F0'],['Off','#2A302C','#55605A']].map(([n,a,b,s])=>`<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:84px;height:84px;border-radius:42px;background:radial-gradient(circle at 30% 30%,${b},${a});${s?'box-shadow:0 0 0 3px #142219,0 0 0 5px #D3FF9C':''}"></div><span class="cap2" style="color:#fff">${n}</span></div>`).join('')}</div>
+  ${[['Rain','#4F6577','#A3BBC9',1],['Brown noise','#5F5045','#B9A08A'],['Pink noise','#7E5C6C','#D7B5C1'],['Forest','#3C5641','#A9C4A1'],['Lo-fi','#4E4868','#B3A9D6'],['Off','transparent','transparent']].map(([n,a,b,s])=>`<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:84px;height:84px;border-radius:42px;${n==='Off'?'border:1.5px dashed rgba(255,255,255,.3)':`background:radial-gradient(circle at 30% 30%,${b},${a})`};${s?'box-shadow:0 0 0 3px #17231C,0 0 0 5px #D3FF9C':''}"></div><span class="cap2" style="color:#fff">${n}</span></div>`).join('')}</div>
   <div class="row" style="margin-top:22px;gap:12px"><span class="ink2">🔈</span><div class="progressbar" style="flex:1;background:rgba(255,255,255,.12)"><i style="width:62%;background:#D3FF9C"></i></div><span class="ink2">🔊</span></div></div>`;
 S.shield = () => `
   <div style="display:flex;flex-direction:column;align-items:center;margin-top:150px;text-align:center">${M('sleepy',110,2)}
   <div class="title" style="margin-top:16px;font-size:24px">Resting for now</div>
   <div class="callout" style="color:var(--ink2);margin-top:10px;max-width:280px">You're in Deep Study until 11:30 · Up next: Chapter 4 notes</div></div>
   <div style="position:absolute;left:24px;right:24px;bottom:48px"><div class="btn" style="background:#D3FF9C;color:#1D2420">Back to focus</div><div class="btn ghost" style="color:rgba(255,255,255,.7);margin-top:4px">I need a minute</div></div>
-  <div class="cap2" style="position:absolute;top:70px;left:0;right:0;text-align:center;color:rgba(255,255,255,.4)">System shield (ShieldConfiguration)</div>`;
+`;
 S.reveal = () => `
   <div class="row" style="margin-top:6px"><span class="iconbtn glass">${I.x}</span></div>
   <div style="display:flex;flex-direction:column;align-items:center;margin-top:60px;position:relative">
     <div style="position:absolute;top:10px;width:280px;height:280px;border-radius:140px;background:radial-gradient(circle,rgba(211,255,156,.28),transparent 65%)"></div>
-    ${G('steady',200)}<div style="margin-top:-24px">${ASSETS.pedestal.replace(/width="\d+" height="[\d.]+"/,'width="190" height="76"')}</div>
+    ${G('steady',200)}<div style="margin-top:-14px;width:220px;height:46px;border-radius:50%;background:radial-gradient(closest-side,rgba(211,255,156,.32),rgba(211,255,156,0))"></div>
     <div class="micro" style="color:#D3FF9C;margin-top:20px">New gem</div>
     <div class="dl" style="margin-top:8px">Steady</div>
     <div class="callout" style="color:var(--ink2);text-align:center;margin-top:8px;max-width:280px">Seven days in a row. Milo is putting this one somewhere safe.</div></div>
@@ -400,20 +394,19 @@ S.ob_routines = () => `
   <div class="dl" style="margin-top:14px">What helps your<br>mornings start well?</div>
   <div class="callout" style="margin-top:10px">Pick a few. They'll become gentle daily tasks.</div>
   <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px">
-   ${[['☀️','Wake up gently',1,'peach'],['💧','Glass of water',1,'sky'],['🛏️','Make the bed',0],['🧘','Stretch',1,'mint'],['📓','Journal',0],['🥣','Breakfast',0],['🚶','Short walk',1,'lime'],['📵','No phone first hour',0],['🗓️','Plan the day',1,'lav']].map(([e,t,s,c])=>`<span class="chip ${s?'':'glass'}" style="height:44px;padding:0 16px;font:500 15px var(--sf);${s?`background:var(--${c});border-color:transparent;box-shadow:inset 0 0 0 1.5px rgba(29,36,32,.12)`:''}">${e} ${t}</span>`).join('')}</div>
+   ${[['☀️','Wake up gently',1,'peach'],['💧','Glass of water',1,'sky'],['🛏️','Make the bed',0],['🧘','Stretch',1,'mint'],['📓','Journal',0],['🥣','Breakfast',0],['🚶','Short walk',1,'lime'],['📵','No phone first hour',0],['🗓️','Plan the day',1,'lav']].map(([e,t,s,c])=>`<span class="chip ${s?'':'glass'}" style="height:44px;padding:0 16px;font:500 15px var(--sf);${s?`background:var(--${c});border-color:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)`:''}">${s?e+' ':''}${t}${s?' '+I.check.replace('<svg','<svg width="15" height="15"'):''}</span>`).join('')}</div>
   <div style="position:absolute;left:20px;right:20px;bottom:40px"><div class="btn ink">Continue with 5</div></div>`;
 S.paywall = () => `
   <div class="row" style="margin-top:4px"><span class="cap2">Restore</span><span class="sp"></span><span class="iconbtn" style="width:32px;height:32px;opacity:.5">${I.x}</span></div>
   <div style="display:flex;align-items:center;gap:6px;margin-top:4px">${M('happy',84,3)}<div class="dl" style="font-size:31px">Your plan is ready.<br>Let's begin, Ana.</div></div>
   <div class="tl" style="margin-top:24px">
-    <div class="it"><span class="b">✓</span><div class="hl">Today</div><div class="callout" style="font-size:14px">Full access: planner, focus, blocks, gems.</div></div>
-    <div class="it"><span class="b">🔔</span><div class="hl">Day 5</div><div class="callout" style="font-size:14px">I'll remind you before your trial ends.</div></div>
-    <div class="it"><span class="b">★</span><div class="hl">Day 7</div><div class="callout" style="font-size:14px">Billing starts. Cancel anytime before.</div></div></div>
-  <div class="plan glass sel" style="margin-top:4px"><span class="badge">Most popular</span><span class="radio on"></span><div><div class="hl">Annual</div><div class="cap2">7 days free</div></div><span class="sp"></span><div style="text-align:right"><div class="hl">€29.99/year</div><div class="cap2">≈ €2.50/month</div></div></div>
+    <div class="it"><span class="b" style="background:var(--mint);color:var(--mintT)">${I.check.replace('<svg','<svg width="14" height="14"')}</span><div class="hl">Today</div><div class="callout" style="font-size:14px">Full access: planner, focus, blocks, gems.</div></div>
+    <div class="it"><span class="b" style="background:var(--mint);color:var(--mintT)">${I.clock.replace('<svg','<svg width="14" height="14"')}</span><div class="hl">Day 5</div><div class="callout" style="font-size:14px">I'll remind you before your trial ends.</div></div>
+    <div class="it"><span class="b" style="background:var(--mint);color:var(--mintT)">${I.spark.replace('<svg','<svg width="13" height="13"')}</span><div class="hl">Day 7</div><div class="callout" style="font-size:14px">Billing starts. Cancel anytime before.</div></div></div>
+<div style="position:absolute;left:20px;right:20px;bottom:30px">  <div class="plan glass sel" style="margin-top:0"><span class="badge">Most popular</span><span class="radio on"></span><div><div class="hl">Annual</div><div class="cap2">7 days free</div></div><span class="sp"></span><div style="text-align:right"><div class="hl">€29.99/year</div><div class="cap2">≈ €2.50/month</div></div></div>
   <div class="plan glass" style="margin-top:10px"><span class="radio"></span><div><div class="hl">Monthly</div><div class="cap2">No trial</div></div><span class="sp"></span><div class="hl">€4.99/month</div></div>
-  <div class="btn primary" style="margin-top:16px">Start my free week</div>
-  <div class="cap2" style="text-align:center;margin-top:8px">✓ No payment due now</div>
-  <div class="cap2 ink3" style="text-align:center;margin-top:6px;font-size:11px;padding:0 10px">7-day free trial, then €29.99/year. Auto-renews until cancelled in Settings › Apple ID.<br>Terms · Privacy</div>`;
+  <div class="cap2" style="text-align:center;margin:14px 0 10px">✓ No payment due now</div><div class="btn primary">Start my free week</div>
+  <div class="cap2" style="text-align:center;margin-top:10px;font-size:11px;padding:0 10px;color:#59625C">7-day free trial, then €29.99/year. Auto-renews until cancelled in Settings › Apple ID.<br>Terms · Privacy</div></div>`;
 S.downsell = () => S.paywall() + `<div class="dim"></div><div class="sheet glass" style="background:var(--canvas);height:440px">
   <div class="grabber"></div><div class="row"><span class="sp"></span><span class="iconbtn" style="width:30px;height:30px;opacity:.5">${I.x}</span></div>
   <div style="display:flex;justify-content:center;margin-top:-20px">${M('curious',80)}</div>

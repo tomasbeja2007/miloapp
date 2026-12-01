@@ -11,3 +11,12 @@
 - Widgets don't open SwiftData. The app writes a `WidgetSnapshot` JSON to App Group defaults, and a widget check-off writes optimistically to the snapshot plus a `pendingCompletions` queue that the app drains on foreground. This avoids cross-process SwiftData staleness.
 - Intents shared by app and widgets use `#if !MILO_WIDGET_EXTENSION` to call into app-only services (LiveActivityIntent and openAppWhenRun intents execute in the app process).
 - "I need a minute" lifts all Milo shields for 60 s (not only the tapped app), because category-based shields can't safely exclude one opaque token. Re-shielding uses a DeviceActivity interval [now-14m, now+1m] to satisfy the 15-min minimum.
+
+## Design
+- Milo is an original pearl pebble with an opal sheen, kind eyes, rosy cheeks, stubby arms in front of his body and a sprout that grows with the streak (5 stages). Geometry lives in `design-assets/milo.mjs` and is ported to SwiftUI.
+- Primary gradient darkened after the round-2 critique (#3F5E48→#5A7F63→#466A50) so the white 17pt label passes AA. In Night: #2C4636→#4A6A51→#34503E.
+- Pastel glyph colours are used for icons only; text on pastel uses the darker `…T` text tokens (e.g. lavender text #5B46C9).
+- Option rows (task detail, focus, blocks, settings) get a 28pt pastel icon circle plus a value capsule, so they never read as a default Form.
+- Paywall: the billed price (€29.99/year) is the most prominent price, with "≈ €2.50/month" secondary (App Review 3.1.2). Plans and CTA are anchored to the bottom.
+- Gem reveal uses a soft lime light-pool instead of a white pedestal; the Milo tab grid keeps small glass pedestals.
+- 12 gems use distinct original silhouettes and palettes; outlines are generated into `Shared/Design/GemOutlines.swift`.
