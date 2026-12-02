@@ -4,7 +4,7 @@ import SwiftData
 import MiloCore
 
 /// "Add a task" from Shortcuts / Siri. Runs in the app process, so it can use SwiftData directly.
-nonisolated struct AddTaskIntent: AppIntent {
+struct AddTaskIntent: AppIntent {
     static let title: LocalizedStringResource = "Add a task"
     static var description: IntentDescription { IntentDescription("Adds a task to today in Milo.") }
 

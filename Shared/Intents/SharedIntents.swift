@@ -37,7 +37,7 @@ nonisolated struct ExtendFocusIntent: LiveActivityIntent {
 
 /// Checks off a task from a widget. Runs in the widget process, so it writes to the App Group:
 /// optimistic snapshot update + a pending completion the app applies to SwiftData on foreground.
-nonisolated struct CompleteTaskIntent: AppIntent {
+struct CompleteTaskIntent: AppIntent {
     static let title: LocalizedStringResource = "Complete task"
     static let isDiscoverable = false
 

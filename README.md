@@ -5,7 +5,7 @@ pearly pebble-creature whose sprout grows with your streak.
 
 ![Day](design-prototype/screenshots/1-day.png)
 
-**Start here:** [`FIRST_BUILD.md`](FIRST_BUILD.md) (Xcode 26 + `xcodegen generate`).
+**Run in Xcode:** Open `Milo.xcodeproj` in Xcode 26 or later, select the **Milo** scheme and an iPhone simulator running iOS 26 or later, then press **⌘R**. See [`FIRST_BUILD.md`](FIRST_BUILD.md) for device signing and StoreKit testing.
 
 ## What's inside
 | | |
