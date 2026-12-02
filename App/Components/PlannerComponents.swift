@@ -415,7 +415,8 @@ struct MiloToggleStyle: ToggleStyle {
             }
         }
         .buttonStyle(.plain)
-        .accessibilityRepresentation { Toggle(isOn: configuration.$isOn) { configuration.label } }
+        // Explicit .switch so the representation doesn't re-enter MiloToggleStyle.
+        .accessibilityRepresentation { Toggle(isOn: configuration.$isOn) { configuration.label }.toggleStyle(.switch) }
     }
 }
 

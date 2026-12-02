@@ -34,11 +34,11 @@ struct MiloView: View {
         let stage = sproutStage ?? environmentStage
         let isAnimated = animated && !reduceMotion
         TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: !isAnimated)) { timeline in
-            let t = isAnimated ? timeline.date.timeIntervalSince(appeared) : 0
+            let state = MiloRenderer.State(mood: mood, stage: stage,
+                                           time: isAnimated ? timeline.date.timeIntervalSince(appeared) : 0,
+                                           animated: isAnimated, lookAt: lookAt ?? .zero, showsShadow: showsShadow)
             Canvas { context, canvasSize in
-                MiloRenderer.draw(in: &context, size: canvasSize, state: .init(
-                    mood: mood, stage: stage, time: t, animated: isAnimated,
-                    lookAt: lookAt ?? .zero, showsShadow: showsShadow))
+                MiloRenderer.draw(in: &context, size: canvasSize, state: state)
             }
         }
         .frame(width: size, height: size)

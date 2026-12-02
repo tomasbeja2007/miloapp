@@ -94,7 +94,7 @@ struct WidgetCheck: View {
         }
         .buttonStyle(.plain)
         .disabled(task.isDone)
-        .accessibilityLabel(Text(task.isDone ? "Done" : "Mark as done"))
+        .accessibilityLabel(task.isDone ? Text("Done") : Text("Mark as done"))
     }
 }
 

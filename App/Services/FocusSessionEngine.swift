@@ -61,7 +61,10 @@ final class FocusSessionEngine {
             complete(at: saved.clock.plannedEnd)
         } else {
             session = saved
-            if !saved.clock.isPaused { SoundEngine.shared.play(AppSettings.shared.focusSound, volume: AppSettings.shared.soundVolume) }
+            // Only (re)start audio after a relaunch; restarting on every foreground would cut the loop.
+            if !saved.clock.isPaused, SoundEngine.shared.current == .off {
+                SoundEngine.shared.play(AppSettings.shared.focusSound, volume: AppSettings.shared.soundVolume)
+            }
             reconnectLiveActivity()
         }
     }
