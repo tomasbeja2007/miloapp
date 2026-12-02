@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Milo — Identifiers & Setup Checklist</title>
+<style>
+@font-face { font-family: 'Instrument Serif'; src: url('../App/Resources/Fonts/InstrumentSerif-Regular.ttf'); }
+@page { size: A4; margin: 16mm 14mm 16mm 14mm; }
+:root { --ink:#1D2420; --ink2:#59625C; --sage:#3F5E48; --mint:#D9F2E8; --lav:#ECE7FF; --peach:#FFE7D6; --hair:#E2E6E1; --butter:#FFF3C9; }
+* { box-sizing: border-box; }
+body { font: 9.3pt/1.4 -apple-system, 'Inter', 'Helvetica Neue', Arial, sans-serif; color: var(--ink); margin: 0; }
+h1 { font: 400 30pt/1.05 'Instrument Serif', Georgia, serif; margin: 0 0 2mm; letter-spacing: -0.3px; }
+h2 { font: 400 16pt/1.1 'Instrument Serif', Georgia, serif; margin: 7mm 0 2.5mm; color: var(--sage); page-break-after: avoid; }
+h3 { font-size: 10pt; margin: 3mm 0 1mm; }
+p { margin: 1.5mm 0; }
+.sub { color: var(--ink2); margin-bottom: 4mm; }
+.hero { background: linear-gradient(120deg, var(--mint), var(--lav)); border-radius: 5mm; padding: 6mm 7mm; margin-bottom: 4mm; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 3mm; } tr { page-break-inside: avoid; }
+th, td { text-align: left; vertical-align: top; padding: 1.4mm 2.2mm; border-bottom: 0.3mm solid var(--hair); }
+th { font-size: 8pt; text-transform: uppercase; letter-spacing: .6px; color: var(--ink2); font-weight: 600; background: #F6F7F3; }
+code { font: 8.8pt ui-monospace, 'SF Mono', Menlo, Consolas, monospace; background: #F2F4F0; padding: .2mm 1.2mm; border-radius: 1mm; white-space: nowrap; }
+.note { background: var(--butter); border-radius: 3mm; padding: 3mm 4mm; margin: 3mm 0; page-break-inside: avoid; }
+.warn { background: var(--peach); border-radius: 3mm; padding: 3mm 4mm; margin: 3mm 0; page-break-inside: avoid; }
+.check { list-style: none; padding-left: 0; margin: 1mm 0 3mm; }
+.check li { padding: 0.75mm 0 0.75mm 7mm; position: relative; border-bottom: 0.2mm solid var(--hair); }
+.check li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 3.4mm; height: 3.4mm; border: 0.35mm solid var(--sage); border-radius: 1mm; }
+.pill { display: inline-block; font-size: 7.5pt; font-weight: 700; padding: .4mm 2mm; border-radius: 3mm; background: var(--lav); color: #5B46C9; margin-left: 1mm; }
+.pb { page-break-before: always; }
+.muted { color: var(--ink2); font-size: 8.5pt; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Milo: identifiers &amp; setup</h1>
+  <div class="sub">Everything to register in the Apple Developer portal and App Store Connect, under exactly these names,
+  plus your step-by-step checklist. Replace <code>com.yourname.milo</code> with your own prefix everywhere (it lives in one place:
+  the top of <code>project.yml</code>, key <code>MILO_BUNDLE_PREFIX</code>).</div>
+</div>
+
+<h2>1 · The two values you choose</h2>
+<table>
+  <tr><th style="width:32%">Setting (project.yml)</th><th style="width:30%">Placeholder</th><th>What to put</th></tr>
+  <tr><td><code>DEVELOPMENT_TEAM</code></td><td><code>""</code></td><td>Your 10-character Team ID (developer.apple.com › Membership, or Xcode › Settings › Accounts).</td></tr>
+  <tr><td><code>MILO_BUNDLE_PREFIX</code></td><td><code>com.yourname.milo</code></td><td>Your reverse-DNS prefix, e.g. <code>com.tomasbeja.milo</code>. All IDs below derive from it.</td></tr>
+</table>
+
+<h2>2 · Bundle IDs (App IDs) to register: 6</h2>
+<p class="muted">Developer portal › Certificates, Identifiers &amp; Profiles › Identifiers › “+” › App IDs › App. Use “Explicit” Bundle IDs.
+Xcode's automatic signing can create these for you on first build; register them manually only if you prefer.</p>
+<table>
+  <tr><th style="width:20%">Xcode target</th><th style="width:31%">Bundle ID</th><th style="width:21%">Suggested description</th><th>Capabilities to enable</th></tr>
+  <tr><td><b>Milo</b> (app)</td><td><code>com.yourname.milo</code></td><td>Milo</td><td>App Groups · Family Controls</td></tr>
+  <tr><td><b>MiloMonitor</b></td><td><code>com.yourname.milo.monitor</code></td><td>Milo Monitor</td><td>App Groups · Family Controls</td></tr>
+  <tr><td><b>MiloShield</b></td><td><code>com.yourname.milo.shield</code></td><td>Milo Shield</td><td>App Groups · Family Controls</td></tr>
+  <tr><td><b>MiloShieldAction</b></td><td><code>com.yourname.milo.shieldaction</code></td><td>Milo Shield Action</td><td>App Groups · Family Controls</td></tr>
+  <tr><td><b>MiloReport</b></td><td><code>com.yourname.milo.report</code></td><td>Milo Report</td><td>App Groups · Family Controls</td></tr>
+  <tr><td><b>MiloWidgets</b></td><td><code>com.yourname.milo.widgets</code></td><td>Milo Widgets</td><td>App Groups</td></tr>
+</table>
+<div class="note"><b>Not needed as capabilities:</b> Live Activities (it's the Info.plist key <code>NSSupportsLiveActivities</code>, already set),
+background audio (Info.plist <code>UIBackgroundModes = audio</code>, already set), In-App Purchase (enabled by default for every App ID),
+push notifications (Milo uses local notifications only), iCloud.</div>
+
+<h2 class="pb">3 · App Group: 1, shared by all 6 targets</h2>
+<table>
+  <tr><th style="width:32%">Identifier</th><th style="width:30%">Description</th><th>Assign to</th></tr>
+  <tr><td><code>group.com.yourname.milo</code></td><td>Milo Shared</td><td>All six App IDs above (Identifiers › App Groups › “+”, then edit each App ID › App Groups › Configure).</td></tr>
+</table>
+
+<h2>4 · Family Controls entitlement</h2>
+<table>
+  <tr><th style="width:32%">Entitlement</th><th style="width:30%">When</th><th>Bundle IDs</th></tr>
+  <tr><td><code>com.apple.developer.family-controls</code><br><span class="muted">Family Controls (Development)</span></td><td>Works immediately for builds you run from Xcode on your own device.</td><td>app, .monitor, .shield, .shieldaction, .report</td></tr>
+  <tr><td>Family Controls <b>(Distribution)</b></td><td><b>Request before TestFlight / App Store.</b> Apple reviews it; it can take days to weeks.</td><td>All five again (one request per bundle ID, or list them all): <code>com.yourname.milo</code>, <code>.monitor</code>, <code>.shield</code>, <code>.shieldaction</code>, <code>.report</code></td></tr>
+</table>
+<p class="muted">Request form: developer.apple.com/contact/request/family-controls-distribution. Describe Milo as a self-control focus app
+for the user's own device (<code>.individual</code> authorization), not parental control.</p>
+
+<h2>5 · App Store Connect: the app record</h2>
+<table>
+  <tr><th style="width:32%">Field</th><th style="width:30%">Value</th><th>Notes</th></tr>
+  <tr><td>Platform</td><td>iOS</td><td></td></tr>
+  <tr><td>Name</td><td><b>Milo</b></td><td>If “Milo” is taken on the App Store, try “Milo: Focus &amp; Planner” or “Milo – Focus Buddy”. The home-screen name stays “Milo” (CFBundleDisplayName).</td></tr>
+  <tr><td>Subtitle</td><td><b>Your productivity buddy</b></td><td>30 characters max (this is 23).</td></tr>
+  <tr><td>Primary language</td><td>English (U.K.) or English (U.S.)</td><td>The app is English-only for now.</td></tr>
+  <tr><td>Bundle ID</td><td><code>com.yourname.milo</code></td><td>Pick it from the dropdown once registered.</td></tr>
+  <tr><td>SKU</td><td><code>milo-ios-001</code></td><td>Any unique internal string.</td></tr>
+  <tr><td>Primary category</td><td>Productivity</td><td>Secondary: Lifestyle (optional).</td></tr>
+  <tr><td>App Privacy</td><td><b>Data Not Collected</b></td><td>No analytics, no tracking, no network; Screen Time data never leaves the device.</td></tr>
+  <tr><td>Privacy Policy URL / Support URL / Terms</td><td>replace placeholders</td><td>Currently <code>https://example.com/milo/…</code> in <code>App/Brand.swift</code>. Must be real pages before review.</td></tr>
+  <tr><td>Age rating</td><td>4+</td><td>Answer “None” to all content questions.</td></tr>
+</table>
+
+<h2>6 · In-App Purchases: auto-renewable subscriptions</h2>
+<p class="muted">App Store Connect › your app › Monetization › Subscriptions. These IDs are hard-coded in <code>App/Brand.swift</code> and mirrored in
+<code>App/Resources/Milo.storekit</code>. They must match exactly.</p>
+<table>
+  <tr><th style="width:26%">Subscription group</th><th colspan="2">Reference name</th></tr>
+  <tr><td><b>Milo Pro</b></td><td colspan="2">Milo Pro (group display name shown to users: “Milo Pro”)</td></tr>
+</table>
+<table>
+  <tr><th style="width:24%">Product ID</th><th style="width:17%">Reference name</th><th style="width:15%">Display name</th><th style="width:9%">Duration</th><th style="width:9%">Price</th><th style="width:15%">Introductory offer</th><th>Group level</th></tr>
+  <tr><td><code>milo.pro.annual</code></td><td>Milo Pro Annual</td><td>Milo Pro Annual</td><td>1 year</td><td>€29.99</td><td>Free trial, 1 week</td><td>1</td></tr>
+  <tr><td><code>milo.pro.annual.offer</code></td><td>Milo Pro Annual Offer</td><td>Milo Pro Annual</td><td>1 year</td><td>€29.99</td><td>Pay up front, €17.99 for 1 year</td><td>1</td></tr>
+  <tr><td><code>milo.pro.monthly</code></td><td>Milo Pro Monthly</td><td>Milo Pro Monthly</td><td>1 month</td><td>€4.99</td><td>none</td><td>2</td></tr>
+</table>
+<div class="note">Suggested descriptions (shown on the purchase sheet): Annual “Full access, billed yearly after a 7-day free trial.” ·
+Offer “One-time offer: €17.99 for the first year, then €29.99/year.” · Monthly “Full access, billed monthly.”
+Prices are suggestions: set your price tiers per country. Each subscription also needs a review screenshot (use the paywall).</div>
+<div class="warn"><b>Introductory offers are per subscription group.</b> A person who already used the free trial isn't eligible for the €17.99 offer,
+and vice versa. The paywall shows the downsell only once, before any purchase, so this matches the intended flow.</div>
+
+<h2>7 · Other identifiers in the build (no registration needed)</h2>
+<table>
+  <tr><th style="width:32%">What</th><th>Value</th></tr>
+  <tr><td>URL scheme</td><td><code>milo://</code> (focus, today, plan, add, review)</td></tr>
+  <tr><td>Widget kinds</td><td><code>MiloNextTask</code> · <code>MiloToday</code> · <code>MiloStartFocus</code> · <code>MiloLockScreen</code></td></tr>
+  <tr><td>Control Center control</td><td><code>MiloStartFocusControl</code></td></tr>
+  <tr><td>App Shortcuts (Siri)</td><td>“Start a focus session in Milo” · “Add a task in Milo” · “What's on today in Milo”</td></tr>
+  <tr><td>Extension points</td><td><code>com.apple.deviceactivity.monitor-extension</code> · <code>com.apple.ManagedSettingsUI.shield-configuration-service</code> ·
+  <code>com.apple.ManagedSettings.shield-action-service</code> · <code>com.apple.deviceactivityui.report-extension</code> · <code>com.apple.widgetkit-extension</code></td></tr>
+  <tr><td>Privacy manifest reasons</td><td>UserDefaults: <code>CA92.1</code> (app's own defaults), <code>1C8F.1</code> (App Group), in every target's <code>PrivacyInfo.xcprivacy</code></td></tr>
+  <tr><td>Notification categories</td><td><code>MILO_BLOCK_REMINDER</code> (action “Start now”) · <code>MILO_SESSION_END</code> · <code>MILO_PLAN_DAY</code></td></tr>
+</table>
+
+<h2 class="pb">8 · Your checklist: next steps</h2>
+<h3>A. First build (today, about 30 minutes)</h3>
+<ul class="check">
+  <li>Install Xcode 26 and run it once; then <code>brew install xcodegen</code>.</li>
+  <li>Clone the repo and open <code>project.yml</code>: set <code>DEVELOPMENT_TEAM</code> and <code>MILO_BUNDLE_PREFIX</code>.</li>
+  <li>Run <code>xcodegen generate</code> and open <code>Milo.xcodeproj</code>.</li>
+  <li>Check Scheme › Run › Options › StoreKit Configuration = <code>Milo.storekit</code>.</li>
+  <li>Build. Fix any errors with <code>KNOWN_RISKS.md</code> (most are one-line <code>nonisolated</code> / <code>@Sendable</code> tweaks).</li>
+  <li>Run in the Simulator with <code>-MiloSeedData</code> (and <code>-MiloSkipPaywall</code> if you like). Walk every tab.</li>
+</ul>
+<h3>B. Real device (Screen Time)</h3>
+<ul class="check">
+  <li>Run on your iPhone (iOS 26), do onboarding, connect Screen Time and pick distracting apps.</li>
+  <li>Start a 15-minute blocking session, open a blocked app, and check the shield, “Back to focus” and “I need a minute” (60 s).</li>
+  <li>Kill the app mid-session and confirm the shield still lifts at the end (DeviceActivity safety net).</li>
+  <li>Create a block (e.g. 2 minutes from now, 15 min long) and confirm it activates, then ends.</li>
+  <li>Test the Live Activity (+5 min), widgets (check off a task), the Control Center button and Siri phrases.</li>
+  <li>Buy each plan in the Simulator/StoreKit test, and test Restore and the one-time downsell.</li>
+</ul>
+<h3>C. Apple accounts &amp; paperwork</h3>
+<ul class="check">
+  <li>Paid Apple Developer Program membership (needed for App Groups, Family Controls and TestFlight).</li>
+  <li>Register the App IDs, App Group and capabilities (sections 2–3), or let Xcode's automatic signing do it.</li>
+  <li><b>Request Family Controls (Distribution)</b> for all five Screen Time bundle IDs (section 4). Start early.</li>
+  <li>App Store Connect: create the app record (section 5) and the “Milo Pro” subscription group + 3 products (section 6).</li>
+  <li>Agreements, Tax and Banking: accept the Paid Apps agreement (required before subscriptions work).</li>
+  <li>Publish real Privacy Policy, Terms and Support pages and paste their URLs into <code>App/Brand.swift</code>.</li>
+</ul>
+<h3>D. Content &amp; polish before submission</h3>
+<ul class="check">
+  <li>Optional: add licensed loops <code>App/Resources/Sounds/birds.m4a</code> and <code>lofi.m4a</code>, then run <code>xcodegen generate</code> again.</li>
+  <li>Take App Store screenshots (6.9" and 6.5"): Today, Focus, the Dusk session, Milo's gems, a widget.</li>
+  <li>Write the App Store description and keywords, and a review note explaining Screen Time use (self-control, on-device only).</li>
+  <li>Archive with the Release configuration (DEBUG tools are compiled out) and upload to TestFlight.</li>
+  <li>Invite a few testers, check the subscription flows in the sandbox, then submit for review.</li>
+</ul>
+<h3>E. Nice next improvements</h3>
+<ul class="check">
+  <li>Device screenshot pass: tune spacing against <code>design-prototype/screenshots</code>.</li>
+  <li>Fallback re-shield path if iOS rejects intervals that start in the past (see KNOWN_RISKS #12).</li>
+  <li>iCloud sync, more Milo moments (time-of-day reactions, seasonal sprouts), other languages (the String Catalog is ready).</li>
+</ul>
+
+
+</body>
+</html>

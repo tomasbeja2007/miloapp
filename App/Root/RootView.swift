@@ -11,12 +11,21 @@ struct RootView: View {
     @Environment(\.modelContext) private var context
 
     @State private var streakStage = 2
+    @State private var entitlementWaitTimedOut = false
 
     var body: some View {
         ZStack {
             if !settings.onboardingComplete {
                 OnboardingFlow()
                     .transition(.opacity)
+            } else if !entitlements.hasAccess && !entitlements.hasLoaded && !entitlementWaitTimedOut {
+                // Subscribers shouldn't see the paywall flash while StoreKit checks entitlements.
+                LaunchHold()
+                    .transition(.opacity)
+                    .task {
+                        try? await Task.sleep(for: .seconds(3))
+                        entitlementWaitTimedOut = true
+                    }
             } else if !entitlements.hasAccess {
                 PaywallFlow(context: .gate)
                     .transition(.opacity)
@@ -52,4 +61,16 @@ struct RootView: View {
 
 struct RevealItem: Identifiable, Equatable {
     var id: MilestoneID
+}
+
+/// Calm hold screen while StoreKit confirms the subscription at launch.
+struct LaunchHold: View {
+    var body: some View {
+        ZStack {
+            OrbGlowBackground()
+            MiloView(mood: .idle, size: 120)
+        }
+        .accessibilityElement()
+        .accessibilityLabel(Text("Loading"))
+    }
 }

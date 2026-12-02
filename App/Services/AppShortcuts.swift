@@ -27,7 +27,7 @@ nonisolated struct AddTaskIntent: AppIntent {
         TaskRepository.add(title: title, emoji: EmojiGuess.emoji(for: title), color: EmojiGuess.color(for: title),
                            day: parsed.resolvedDay(today: today, calendar: cal.calendar) ?? today,
                            timeOfDay: parsed.timeOfDay ?? .anytime, durationMinutes: parsed.durationMinutes,
-                           recurrence: parsed.recurrence ?? .none)
+                           recurrence: parsed.recurrence ?? RecurrenceRule.none)
         return title
     }
 }

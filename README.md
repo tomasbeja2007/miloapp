@@ -32,7 +32,9 @@ scripts/               test-core.sh, check-consistency.py, extract-strings.py, r
 
 ## Docs
 `DESIGN.md` (design system) · `DECISIONS.md` (every judgment call) · `KNOWN_RISKS.md` (what to check first) ·
-`PROGRESS.md` (build log) · `CLAUDE.md` (rules for agents working on this repo).
+`PROGRESS.md` (build log) · `CLAUDE.md` (rules for agents working on this repo) ·
+[`docs/Milo-Identifiers-and-Checklist.pdf`](docs/Milo-Identifiers-and-Checklist.pdf) (every bundle ID, capability, App Group,
+entitlement and subscription product to register, plus your step-by-step checklist).
 
 ## Tests
 ```bash

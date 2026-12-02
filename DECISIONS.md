@@ -36,3 +36,8 @@
 - The String Catalog is seeded by `scripts/extract-strings.py` (562 keys); Xcode re-syncs it on each build.
 - XcodeGen couldn't be run here (building it from source in Docker was blocked by the sandbox), so `project.yml` was validated by `scripts/check-consistency.py` plus an independent review.
 - Three parallel compile reviewers (shared/extensions/project, services/core UI, features) stood in for the per-milestone review. Their fixes are merged and their uncertain items are in KNOWN_RISKS.md.
+
+## Final review
+- Intents that run with the app in the background (e.g. “+5 min”) hydrate the running session from the App Group before acting.
+- At launch, a calm Milo hold screen shows while StoreKit confirms entitlements (≤ 3 s), so subscribers never see the paywall flash.
+- Identifiers and the release checklist are in `docs/Milo-Identifiers-and-Checklist.pdf` (source: `docs/identifiers.html`).

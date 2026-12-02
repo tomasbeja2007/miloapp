@@ -418,7 +418,7 @@ private func day(_ y: Int, _ m: Int, _ d: Int) -> DayKey { DayKey(year: y, month
         var snap = WidgetSnapshot(day: day(2026, 12, 7), tasks: [
             .init(id: UUID(), title: "Evening walk", emoji: "🚶", colorKey: .mint, durationMinutes: 20, timeOfDay: .evening, isDone: false),
             .init(id: UUID(), title: "Stretch", emoji: "🧘", colorKey: .lime, durationMinutes: 10, timeOfDay: .morning, isDone: false),
-        ])
+        ], generatedAt: Date(timeIntervalSince1970: 1_800_000_000)) // whole seconds: JSON date round-trips can lose the last ulp
         #expect(snap.nextTask?.title == "Stretch")
         snap.markDone(snap.tasks[1].id)
         #expect(snap.nextTask?.title == "Evening walk")

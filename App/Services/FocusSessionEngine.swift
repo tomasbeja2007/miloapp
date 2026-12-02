@@ -69,6 +69,16 @@ final class FocusSessionEngine {
         }
     }
 
+    /// Intents (e.g. "+5 min" on the Live Activity) can launch the app in the background before `restore()` ran.
+    /// Loads the running session from the App Group without touching audio.
+    private func hydrateIfNeeded(now: Date = Date()) {
+        guard session == nil, let saved = AppGroup.store.loadState().activeSession(at: now) else { return }
+        session = saved
+        if activityID == nil {
+            activityID = Activity<FocusActivityAttributes>.activities.first { $0.attributes.sessionID == saved.id.uuidString }?.id
+        }
+    }
+
     /// Called by the active-session view every second.
     func tick(now: Date = Date()) {
         guard let s = session, s.clock.isFinished(at: now) else { return }
@@ -108,6 +118,7 @@ final class FocusSessionEngine {
     }
 
     func pause(now: Date = Date()) {
+        hydrateIfNeeded(now: now)
         guard var s = session, !s.hardMode else { return }
         s.clock.pause(at: now)
         session = s
@@ -118,6 +129,7 @@ final class FocusSessionEngine {
     }
 
     func resume(now: Date = Date()) {
+        hydrateIfNeeded(now: now)
         guard var s = session else { return }
         s.clock.resume(at: now)
         session = s
@@ -132,6 +144,7 @@ final class FocusSessionEngine {
     }
 
     func extend(minutes: Int) {
+        hydrateIfNeeded()
         guard var s = session else { return }
         s.clock.extend(minutes: minutes)
         session = s

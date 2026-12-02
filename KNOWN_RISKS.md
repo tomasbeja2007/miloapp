@@ -65,4 +65,6 @@ Missing `import FamilyControls` in the report view · a `Text(Text)` call in the
 a method reference to a MainActor static · `BarMark.clipShape` → `cornerRadius` · picker modifiers stacked on one view ·
 recursive toggle style inside the accessibility representation · sound restarting on every foreground ·
 web-category shields leaking from Touch Grass · string-range `#Predicate` replaced with an in-memory filter ·
-non-Sendable static `IntentDescription` lets → computed vars.
+non-Sendable static `IntentDescription` lets → computed vars · Live Activity “+5 min” when the app was launched in the
+background (engine now hydrates the session from the App Group) · paywall flashing for subscribers at launch (calm hold screen while
+StoreKit confirms, 3 s fallback) · a flaky MiloCore test comparing JSON-round-tripped `Date()`s.
