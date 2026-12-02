@@ -126,7 +126,7 @@ struct MiloTabView: View {
                 BarMark(x: .value("Day", item.day.date(in: calendar.calendar), unit: .day),
                         y: .value("Minutes", max(item.minutes, 2)))
                     .foregroundStyle(LinearGradient(colors: [Palette.progress, Palette.progress.opacity(0.55)], startPoint: .top, endPoint: .bottom))
-                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    .cornerRadius(8, style: .continuous)
                     .opacity(item.minutes == 0 ? 0.35 : 1)
             }
             .chartXAxis {

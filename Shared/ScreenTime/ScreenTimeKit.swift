@@ -40,6 +40,7 @@ nonisolated enum ShieldController {
             ? nil
             : .specific(selection.categoryTokens, except: allowed)
         s.shield.webDomains = selection.webDomainTokens.isEmpty ? nil : selection.webDomainTokens
+        s.shield.webDomainCategories = nil // may be left over from a "Touch Grass" applyAll in the same store
     }
 
     /// Shields every app (except Always allowed) — "Touch Grass".

@@ -71,7 +71,7 @@ nonisolated struct CompleteTaskIntent: AppIntent {
 /// Opens Milo on the Focus tab (widget, Control Center, Shortcuts).
 nonisolated struct StartFocusIntent: AppIntent {
     static let title: LocalizedStringResource = "Start a focus session"
-    static let description = IntentDescription("Opens Milo, ready to focus.")
+    static var description: IntentDescription { IntentDescription("Opens Milo, ready to focus.") }
     static let openAppWhenRun = true
 
     init() {}

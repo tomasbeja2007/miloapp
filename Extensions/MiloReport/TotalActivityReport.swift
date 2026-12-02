@@ -26,7 +26,7 @@ struct TotalActivityReport: DeviceActivityReportScene {
                 total += segment.totalActivityDuration
                 for await category in segment.categories {
                     for await app in category.applications {
-                        let name = app.application.localizedDisplayName ?? "App"
+                        let name = app.application.localizedDisplayName ?? String(localized: "App")
                         let existing = perApp[name]?.1 ?? 0
                         perApp[name] = (app.application.token, existing + app.totalActivityDuration)
                     }

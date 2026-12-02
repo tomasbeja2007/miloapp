@@ -443,6 +443,7 @@ struct OnboardingFlow: View {
     private var tutorialStep: some View {
         VStack(alignment: .leading, spacing: Space.l) {
             Conversation(lines: tutorialDone ? ["That's how it starts.", "I celebrate every small step with you."] : ["Let's try it once.", "Tap the circle to complete your first task."])
+                .id(tutorialDone)
             TaskRow(title: String(localized: "Open Milo for the first time"), symbol: "🌱", color: .mint, durationMinutes: 1, isDone: tutorialDone,
                     onToggle: {
                         guard !tutorialDone else { return }

@@ -1,5 +1,6 @@
 import SwiftUI
 import ManagedSettings
+import FamilyControls
 import MiloCore
 
 /// Rendered inside the app's glass card (transparent background, Milo type).

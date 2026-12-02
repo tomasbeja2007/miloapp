@@ -192,12 +192,14 @@ struct BlocksListView: View {
                 if SelectionVault.count(distracting) > 0 {
                     TokenStrip(selection: distracting)
                 }
+                // Second picker lives on its own child view (one picker modifier per view).
+                Color.clear.frame(height: 0)
+                    .familyActivityPicker(isPresented: $pickingAllowed, selection: $allowed)
             }
             .padding(Space.margin)
         }
         .background(OrbGlowBackground())
         .familyActivityPicker(isPresented: $pickingDistracting, selection: $distracting)
-        .familyActivityPicker(isPresented: $pickingAllowed, selection: $allowed)
         .onChange(of: distracting) { _, v in screenTime.distracting = v; BlockSync.sync() }
         .onChange(of: allowed) { _, v in screenTime.alwaysAllowed = v; BlockSync.sync() }
         .onAppear {

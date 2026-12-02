@@ -72,6 +72,12 @@ struct FocusView: View {
         .sheet(isPresented: $showAuthPrimer) { ScreenTimePrimerSheet() }
         .onAppear(perform: setup)
         .onChange(of: router.focusTaskID) { _, id in if let id { linkedTaskID = id } }
+        .onChange(of: modes.count) { _, _ in
+            // Built-in modes arrive on the next @Query update after seeding on first launch.
+            if selectedModeID == nil, let first = modes.first(where: { $0.name == String(localized: "Quick Sprint") }) ?? modes.first {
+                select(first)
+            }
+        }
     }
 
     // MARK: Sections

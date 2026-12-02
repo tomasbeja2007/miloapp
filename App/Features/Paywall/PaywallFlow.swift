@@ -61,7 +61,7 @@ struct PaywallFlow: View {
                     planCard(id: Brand.ProductID.annual, title: "Annual",
                              subtitle: trialEligible ? Text("7 days free") : Text("Best value"),
                              price: annual.map { Text(verbatim: EntitlementManager.priceLine($0)) } ?? Text(verbatim: "€29.99/year"),
-                             secondary: annual.flatMap(EntitlementManager.monthlyEquivalent).map { Text("≈ \($0)/month") },
+                             secondary: annual.flatMap { EntitlementManager.monthlyEquivalent($0) }.map { Text("≈ \($0)/month") },
                              badge: "Most popular")
                     planCard(id: Brand.ProductID.monthly, title: "Monthly", subtitle: Text("No trial"),
                              price: monthly.map { Text(verbatim: EntitlementManager.priceLine($0)) } ?? Text(verbatim: "€4.99/month"),
@@ -227,7 +227,7 @@ struct DownsellSheet: View {
                 if store.purchaseInFlight { ProgressView().tint(.white) } else { Text("Claim offer") }
             }
             .buttonStyle(GlowButtonStyle())
-            Text(selectedID == Brand.ProductID.annualOffer ? offerLegal : monthlyLegal)
+            legalLine
                 .font(.system(size: 11))
                 .foregroundStyle(Palette.inkSecondary)
                 .multilineTextAlignment(.center)
@@ -235,6 +235,10 @@ struct DownsellSheet: View {
         .padding(.horizontal, Space.margin)
         .padding(.bottom, Space.m)
         .miloSheet([.large])
+    }
+
+    private var legalLine: Text {
+        selectedID == Brand.ProductID.annualOffer ? offerLegal : monthlyLegal
     }
 
     private var offerDetail: Text {

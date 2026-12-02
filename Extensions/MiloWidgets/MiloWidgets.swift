@@ -32,9 +32,9 @@ nonisolated struct MiloEntry: TimelineEntry {
     static var placeholder: MiloEntry {
         let day = DayKey(Date(), calendar: .current)
         let tasks = [
-            WidgetSnapshot.Task(id: UUID(), title: "Stretch", emoji: "🧘", colorKey: .mint, durationMinutes: 10, timeOfDay: .morning, isDone: true),
-            WidgetSnapshot.Task(id: UUID(), title: "Chapter 4 notes", emoji: "📚", colorKey: .lavender, durationMinutes: 45, timeOfDay: .anytime, isDone: false),
-            WidgetSnapshot.Task(id: UUID(), title: "Evening run", emoji: "🏃", colorKey: .mint, durationMinutes: 30, timeOfDay: .evening, isDone: false),
+            WidgetSnapshot.Task(id: UUID(), title: String(localized: "Stretch"), emoji: "🧘", colorKey: .mint, durationMinutes: 10, timeOfDay: .morning, isDone: true),
+            WidgetSnapshot.Task(id: UUID(), title: String(localized: "Chapter 4 notes"), emoji: "📚", colorKey: .lavender, durationMinutes: 45, timeOfDay: .anytime, isDone: false),
+            WidgetSnapshot.Task(id: UUID(), title: String(localized: "Evening run"), emoji: "🏃", colorKey: .mint, durationMinutes: 30, timeOfDay: .evening, isDone: false),
         ]
         return MiloEntry(date: Date(), snapshot: WidgetSnapshot(day: day, tasks: tasks, streak: 6, focusMinutesToday: 50), state: SharedState())
     }
