@@ -793,6 +793,9 @@
     "Lo-fi": {
       "extractionState": "manual"
     },
+    "Loading": {
+      "extractionState": "manual"
+    },
     "Locked": {
       "extractionState": "manual"
     },
