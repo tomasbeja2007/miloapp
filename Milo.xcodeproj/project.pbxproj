@@ -1,0 +1,1537 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00807081438B5C68D56866DD /* ScreenTimeKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7B0B0D0465BDD56F98C3BB4 /* ScreenTimeKit.swift */; };
+		01F9F72C696823815E9BE9E6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2D4BC1063D0736E404985F3B /* Assets.xcassets */; };
+		02A1BFBA94E96138E4455779 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B3E71BF7032CEB74D852CC16 /* Localizable.xcstrings */; };
+		057F7DE57A5C734235296D5A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 41228178D71F1C9D00FB8F57 /* PrivacyInfo.xcprivacy */; };
+		065C772D3A860C74DEF84777 /* InstrumentSerif-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 66636998F712126E6214B099 /* InstrumentSerif-Regular.ttf */; };
+		067BEAB2439C89ED85E17AD3 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 3B6551FD8EC2149FDABA8A39 /* PrivacyInfo.xcprivacy */; };
+		0B79C9A9F9B0438CD54CC3D4 /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 721DD0E9AA017E50790BC1E1 /* Typography.swift */; };
+		0B8757DB00387F00761A3FD6 /* SharedIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 783566BEC362D110C9734F85 /* SharedIntents.swift */; };
+		11C41154ABAC125DC01B0C9E /* MiloView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 595EEE3DB355ABC0C53D8DB3 /* MiloView.swift */; };
+		16632A963BA3C58B3BF4E465 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC93E5C72094484936564006 /* AppGroup.swift */; };
+		16A4410A3587A950D1416087 /* BlockingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A663A3F1105E73FD6E0398A1 /* BlockingService.swift */; };
+		1AD7359951F7C8AE0360B68E /* ReportContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 473A2D9901BA7A8245E9F730 /* ReportContext.swift */; };
+		1C6ECE90366539283873C42D /* OnboardingFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F75CDB04D0FA9B4CE6549EA /* OnboardingFlow.swift */; };
+		1D4C88B3D78BE0ACFDB0BD7F /* TotalActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E8C53281230EA31DC02FE67 /* TotalActivityView.swift */; };
+		1E16CFBE7F5C75CEF7210EFE /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08E2713C6B3D7F6A41E431DE /* Store.swift */; };
+		1FF6FA306624E7EBBB9AFC08 /* AppShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF97677B34BC90AE4DBDD630 /* AppShortcuts.swift */; };
+		209FAA30EC5674C76B1E02A2 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9518EF9467C761D61199882 /* Palette.swift */; };
+		251E8BCDF2661D43107669F9 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2709FC192B538F6DD7BDC090 /* NotificationService.swift */; };
+		2CADCEA641C1C2A2302360F3 /* GemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39F8FD12DC6A1C53ECA513E8 /* GemView.swift */; };
+		2F1C3CFEF454B99BC6BFC795 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC93E5C72094484936564006 /* AppGroup.swift */; };
+		2F246A4F569BFF01809F7AAF /* milo-notification.png in Resources */ = {isa = PBXBuildFile; fileRef = CC140938ADEC66AAC1097483 /* milo-notification.png */; };
+		3159BA6BF88305994B3D3493 /* ActiveSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2839F244978536891065A45 /* ActiveSessionView.swift */; };
+		339FF21E17927260F0B57768 /* MiloWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 713DBB3CE8FA5C18907A1B53 /* MiloWidgets.swift */; };
+		35A3685F8A0D9AFF6DB266E8 /* MiloCore in Frameworks */ = {isa = PBXBuildFile; productRef = BA8634568D2BD562AAF1BD17 /* MiloCore */; };
+		396F91512B2440E238E313F0 /* MiloCore in Frameworks */ = {isa = PBXBuildFile; productRef = 2F30827609A9131A44FC457C /* MiloCore */; };
+		3CC0AE502091733F3FEEC5E5 /* MiloCore in Frameworks */ = {isa = PBXBuildFile; productRef = 28C02AC18D2A4E6B55F1E514 /* MiloCore */; };
+		3F8DB4671A83901960F6F349 /* QuickAddSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F488E56D8DFFA1C67EA01F /* QuickAddSheet.swift */; };
+		40595BAFD816A5F472E46052 /* EntitlementManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3095EA9C1F879FF37AFBFF5 /* EntitlementManager.swift */; };
+		406BA101D700F99951AD77A9 /* InstrumentSerif-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1DDC6020679E3D90EF0DCCEC /* InstrumentSerif-Italic.ttf */; };
+		41CDECBB5A313731A90EB095 /* GemOutlines.swift in Sources */ = {isa = PBXBuildFile; fileRef = A105B5332453BBBB907E4DEA /* GemOutlines.swift */; };
+		48B01E1FC28527ED22B59D96 /* MiloView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 595EEE3DB355ABC0C53D8DB3 /* MiloView.swift */; };
+		4F8319316B73F6B3B3B9EE05 /* MiloReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0749A9054738887A06EC370 /* MiloReport.swift */; };
+		51033D6867578AC029F33D39 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B3E71BF7032CEB74D852CC16 /* Localizable.xcstrings */; };
+		51481EA5291DF921912CC866 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B3E71BF7032CEB74D852CC16 /* Localizable.xcstrings */; };
+		5720E0BB3C7F792730059D7B /* MiloMonitor.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 60E11368B6A9F936B2684454 /* MiloMonitor.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5E151DC5BF77C02B8D44DF16 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9518EF9467C761D61199882 /* Palette.swift */; };
+		5FDF5486C8DE9E5F12ABB9E8 /* ScreenTimeKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7B0B0D0465BDD56F98C3BB4 /* ScreenTimeKit.swift */; };
+		6558360E4807E5B5793AC746 /* PlannerComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FB03801ED38F6A995C5D9F3 /* PlannerComponents.swift */; };
+		671E66E082FA2C5C5A8F97ED /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78C25BC3DA9BB21EBAE8B5BA /* Models.swift */; };
+		6964407ECD321BD67C7F8F11 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 921F4743A89F1EEA449F5CF4 /* MainTabView.swift */; };
+		6B1754614D5F881BA31CBF6E /* MiloTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 028E81D57B740E89E51B41A9 /* MiloTabView.swift */; };
+		6CF9BDAB5935AECF5A17BD83 /* ShieldConfigurationExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1179F464022FC0099243E981 /* ShieldConfigurationExtension.swift */; };
+		6ED4D0FDC2B5535C81EDC2F9 /* PlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC6681F25BA4C9F75C22A226 /* PlanView.swift */; };
+		72A09F75FD441BD2B6D9C251 /* ReviewFlows.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B56B61E518FDE53BE3DE884 /* ReviewFlows.swift */; };
+		7421C39F6D065F4C71F4AC25 /* MiloShieldAction.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C5C1142B7FAD997D40D44B33 /* MiloShieldAction.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		743BCB6DB50C1811CE51759A /* MiloApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A91088B566DD2B5615FB6A46 /* MiloApp.swift */; };
+		78977C16E682711B1BB50F14 /* SoundAndModes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72BC5187A26B4EB8E705DE38 /* SoundAndModes.swift */; };
+		78E853FF000C96185AAAACE8 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 1A9B339CCD6B4B4D6E59DDDC /* PrivacyInfo.xcprivacy */; };
+		790CB48CE47B66DA2B4410CB /* FocusSessionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95B8725F0E0A58BD49E2DB6C /* FocusSessionEngine.swift */; };
+		7B96391A85470D130CDC8101 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC93E5C72094484936564006 /* AppGroup.swift */; };
+		7DF7B17ACB37A3BDA50D74F3 /* MiloReport.appex in Embed ExtensionKit Extensions */ = {isa = PBXBuildFile; fileRef = C31679D49C356696877DE9AF /* MiloReport.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8B4065D120C092FB2DDF28FC /* SoundEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A86F6D8A2D75FAA5175F1A6 /* SoundEngine.swift */; };
+		8BD41F3EB1E75CD38C76AD5B /* GemOutlines.swift in Sources */ = {isa = PBXBuildFile; fileRef = A105B5332453BBBB907E4DEA /* GemOutlines.swift */; };
+		906D4AA25932894F7E23FB0B /* GemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39F8FD12DC6A1C53ECA513E8 /* GemView.swift */; };
+		90B231563C68226CB5E422E0 /* MiloWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = EC6B0DAAC350D28F4DDAD15B /* MiloWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		9759934E26CCA9842CF839E7 /* ReportContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 473A2D9901BA7A8245E9F730 /* ReportContext.swift */; };
+		99E850260BCE0FEC3FFAB1A3 /* StatsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE15357E37D1F1873773B94E /* StatsService.swift */; };
+		A56C197CF21997728CADC42A /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC93E5C72094484936564006 /* AppGroup.swift */; };
+		A7077D439449E2C10FAFE8E0 /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA3E02EDE7C64E82D7C7F50A /* AppRouter.swift */; };
+		A81294C7B3E3D427A3140C81 /* SharedIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 783566BEC362D110C9734F85 /* SharedIntents.swift */; };
+		A92078BCFC2E1704FF0D3122 /* GemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39F8FD12DC6A1C53ECA513E8 /* GemView.swift */; };
+		AA70361E0BAFAE28CE8D5B84 /* MiloCore in Frameworks */ = {isa = PBXBuildFile; productRef = 62AB2D91B81B37BF3733C917 /* MiloCore */; };
+		ACD2E060C5E39E6264D7088E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = FF788774E3B166C9F8F94597 /* PrivacyInfo.xcprivacy */; };
+		ADC72E3FE676E6021C41B893 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC93E5C72094484936564006 /* AppGroup.swift */; };
+		B11C4062016AE66504465E5D /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AF26BD9724F74905C1A313E /* TodayView.swift */; };
+		B568839F606C6F9640F6D1C9 /* TaskDetailSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8335DAF5C3E776F15F72AF3 /* TaskDetailSheet.swift */; };
+		B6DFFC51A0DB3661B0431381 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B9F29312C6E457307880812 /* RootView.swift */; };
+		B756A19607272F81CC22BF8F /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC93E5C72094484936564006 /* AppGroup.swift */; };
+		BAFAA5E56FD9C0387A117A15 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = FF5C69BA0AE538B59B60925A /* PrivacyInfo.xcprivacy */; };
+		BBBF3087066563948591B6E5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 864E4A7F74D8EE68E90F48BB /* PrivacyInfo.xcprivacy */; };
+		BC36F285FE6D3F35E2B459E6 /* MiloCore in Frameworks */ = {isa = PBXBuildFile; productRef = 834ECFBF5CF65CCD59078B2A /* MiloCore */; };
+		C36822926FAEB433056F13D2 /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 721DD0E9AA017E50790BC1E1 /* Typography.swift */; };
+		C513E0F78987F7EC8333E48E /* ScreenTimeKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7B0B0D0465BDD56F98C3BB4 /* ScreenTimeKit.swift */; };
+		C72937A27D247F6148E03E6A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 19D12393114C36A479EC5E26 /* Assets.xcassets */; };
+		CAC77D57F397274C29E8F114 /* PaywallFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69AC8D872FFB04C256833297 /* PaywallFlow.swift */; };
+		CC22F786CFAD7DD0343BB4E9 /* SessionCompleteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA69BBD99A31961A17666CFE /* SessionCompleteView.swift */; };
+		CC7F83A9CBBC64699D285862 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B3E71BF7032CEB74D852CC16 /* Localizable.xcstrings */; };
+		CCFCA9FD747180879C9CF2A2 /* FocusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4A90E5F62FE13CA29DB4ED /* FocusView.swift */; };
+		CFB73BB06543D621EBE2A32E /* FocusComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653C9698E4BB0419CC926D7A /* FocusComponents.swift */; };
+		D3A097E79A78060D491DCDA6 /* BlocksViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 518CF2E6648A411248B5F36F /* BlocksViews.swift */; };
+		D5DA9F4902A3242B586B7A56 /* DebugTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EDCC4CBE65FFD197862592F /* DebugTools.swift */; };
+		DADB7F0C450F7668088F6505 /* TotalActivityReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3442950B350DBCCCE6552E80 /* TotalActivityReport.swift */; };
+		E21A0A3D90AA592CA1303151 /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6782BCFEB162D03F8C831D6 /* Brand.swift */; };
+		E432CA6A3609F09A41B0C243 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B950B6CE4CA96BB1447D5EEC /* AppSettings.swift */; };
+		E7A56DB771B118AA8BA0C5E2 /* TodayCards.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4D457BB3CD5D38716AF8D76 /* TodayCards.swift */; };
+		E84F5D4EDC877EA9539DAD77 /* MiloShield.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = EC7E4B4DC24E4F1DA1E4BB85 /* MiloShield.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		ED2C18924C2697A10B3AB3D1 /* Surfaces.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C3EF1BB368654F3C33DB071 /* Surfaces.swift */; };
+		ED560DA9B290C1F9D39AD8A6 /* MonitorExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BBA8991BB1A7D800B3B075D /* MonitorExtension.swift */; };
+		F5F622A92A64A1ACAF210A9A /* PlanEditors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29150A14F4DCC4C5C0719110 /* PlanEditors.swift */; };
+		F68B0B0CD2383EA6CE3BF7FB /* ShieldActionExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 669C77D00364677477E1715C /* ShieldActionExtension.swift */; };
+		F75F42244CF02211F160984F /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9518EF9467C761D61199882 /* Palette.swift */; };
+		F7FF77DAA73DF5B617A7C483 /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 721DD0E9AA017E50790BC1E1 /* Typography.swift */; };
+		F824482982D3B29CFEC4ACEE /* GemOutlines.swift in Sources */ = {isa = PBXBuildFile; fileRef = A105B5332453BBBB907E4DEA /* GemOutlines.swift */; };
+		F837E1CB0D647FA37FF7E67A /* MiloCore in Frameworks */ = {isa = PBXBuildFile; productRef = 2C0307F0F58156ED216DC699 /* MiloCore */; };
+		F8E9252229EE7A3AAC83A484 /* Metrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 762E8EE438CD590CA8F1C84A /* Metrics.swift */; };
+		FD13CA5CB122831E270D316D /* MiloView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 595EEE3DB355ABC0C53D8DB3 /* MiloView.swift */; };
+		FE7F190676F11179F5061D16 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA25C7FC57C2AAD42FAA586F /* SettingsView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0F4C1B22EB88D0F96522396E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3377B5FA48C1E1A8049276DC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6D587D3D2FEF4317083E4A60;
+			remoteInfo = MiloMonitor;
+		};
+		4A465D39ED66553DA41BC737 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3377B5FA48C1E1A8049276DC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 45BFCCE34E4F63EF9F8C2966;
+			remoteInfo = MiloReport;
+		};
+		572DC74534C604D2A7A428E6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3377B5FA48C1E1A8049276DC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E0AED06878A4D7EAD5F8CB6A;
+			remoteInfo = MiloWidgets;
+		};
+		61B4C56F8E348E07066AF9FA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3377B5FA48C1E1A8049276DC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4AED26542CC7BB13B5A3AC76;
+			remoteInfo = MiloShield;
+		};
+		85E684234C47E6E2CBD4AFE8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3377B5FA48C1E1A8049276DC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 74C53206968308C0B23E22F9;
+			remoteInfo = MiloShieldAction;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0A3262CA84844A88E8742860 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5720E0BB3C7F792730059D7B /* MiloMonitor.appex in Embed Foundation Extensions */,
+				E84F5D4EDC877EA9539DAD77 /* MiloShield.appex in Embed Foundation Extensions */,
+				7421C39F6D065F4C71F4AC25 /* MiloShieldAction.appex in Embed Foundation Extensions */,
+				90B231563C68226CB5E422E0 /* MiloWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		810CEE71C26ACEEEEDF9B334 /* Embed ExtensionKit Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(EXTENSIONS_FOLDER_PATH)";
+			dstSubfolderSpec = 16;
+			files = (
+				7DF7B17ACB37A3BDA50D74F3 /* MiloReport.appex in Embed ExtensionKit Extensions */,
+			);
+			name = "Embed ExtensionKit Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		028E81D57B740E89E51B41A9 /* MiloTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiloTabView.swift; sourceTree = "<group>"; };
+		02C489324E2FE3EE6C92B352 /* MiloShieldAction.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MiloShieldAction.entitlements; sourceTree = "<group>"; };
+		08E2713C6B3D7F6A41E431DE /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		0DA8B0B86CF4903D596302A1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		0EDCC4CBE65FFD197862592F /* DebugTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugTools.swift; sourceTree = "<group>"; };
+		1179F464022FC0099243E981 /* ShieldConfigurationExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShieldConfigurationExtension.swift; sourceTree = "<group>"; };
+		168E573F1A33EE0A47063F48 /* MiloReport.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MiloReport.entitlements; sourceTree = "<group>"; };
+		19D12393114C36A479EC5E26 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		1A9B339CCD6B4B4D6E59DDDC /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		1DDC6020679E3D90EF0DCCEC /* InstrumentSerif-Italic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "InstrumentSerif-Italic.ttf"; sourceTree = "<group>"; };
+		1FB03801ED38F6A995C5D9F3 /* PlannerComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlannerComponents.swift; sourceTree = "<group>"; };
+		2709FC192B538F6DD7BDC090 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		2889EDD519451AB3AC17FAA5 /* Milo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Milo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		28ABBA2409B35301681C4EEC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		29150A14F4DCC4C5C0719110 /* PlanEditors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanEditors.swift; sourceTree = "<group>"; };
+		2C3EF1BB368654F3C33DB071 /* Surfaces.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Surfaces.swift; sourceTree = "<group>"; };
+		2D4BC1063D0736E404985F3B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		32F488E56D8DFFA1C67EA01F /* QuickAddSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickAddSheet.swift; sourceTree = "<group>"; };
+		3442950B350DBCCCE6552E80 /* TotalActivityReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TotalActivityReport.swift; sourceTree = "<group>"; };
+		39F8FD12DC6A1C53ECA513E8 /* GemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GemView.swift; sourceTree = "<group>"; };
+		3B6551FD8EC2149FDABA8A39 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		3E8C53281230EA31DC02FE67 /* TotalActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TotalActivityView.swift; sourceTree = "<group>"; };
+		41228178D71F1C9D00FB8F57 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		473A2D9901BA7A8245E9F730 /* ReportContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportContext.swift; sourceTree = "<group>"; };
+		518CF2E6648A411248B5F36F /* BlocksViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlocksViews.swift; sourceTree = "<group>"; };
+		595EEE3DB355ABC0C53D8DB3 /* MiloView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiloView.swift; sourceTree = "<group>"; };
+		5B56B61E518FDE53BE3DE884 /* ReviewFlows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewFlows.swift; sourceTree = "<group>"; };
+		5BEB98E6F6B0A8444C8801D2 /* MiloShield.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MiloShield.entitlements; sourceTree = "<group>"; };
+		5CECA0D21F78877635947092 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5F689158662501CC3DE081BB /* MiloMonitor.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MiloMonitor.entitlements; sourceTree = "<group>"; };
+		5F75CDB04D0FA9B4CE6549EA /* OnboardingFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlow.swift; sourceTree = "<group>"; };
+		60E11368B6A9F936B2684454 /* MiloMonitor.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = MiloMonitor.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		653C9698E4BB0419CC926D7A /* FocusComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusComponents.swift; sourceTree = "<group>"; };
+		66636998F712126E6214B099 /* InstrumentSerif-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "InstrumentSerif-Regular.ttf"; sourceTree = "<group>"; };
+		669C77D00364677477E1715C /* ShieldActionExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShieldActionExtension.swift; sourceTree = "<group>"; };
+		68FD12BC07B1DB01E532AF8D /* Milo.storekit */ = {isa = PBXFileReference; path = Milo.storekit; sourceTree = "<group>"; };
+		69AC8D872FFB04C256833297 /* PaywallFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallFlow.swift; sourceTree = "<group>"; };
+		6A86F6D8A2D75FAA5175F1A6 /* SoundEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundEngine.swift; sourceTree = "<group>"; };
+		6B9F29312C6E457307880812 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		713DBB3CE8FA5C18907A1B53 /* MiloWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiloWidgets.swift; sourceTree = "<group>"; };
+		721DD0E9AA017E50790BC1E1 /* Typography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
+		72BC5187A26B4EB8E705DE38 /* SoundAndModes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundAndModes.swift; sourceTree = "<group>"; };
+		73A2A9ECF4A721D3005D9387 /* Milo.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Milo.entitlements; sourceTree = "<group>"; };
+		7605FCDCB17F101A10DE5A60 /* FIRST_BUILD.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = FIRST_BUILD.md; sourceTree = "<group>"; };
+		762E8EE438CD590CA8F1C84A /* Metrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Metrics.swift; sourceTree = "<group>"; };
+		78128E70745E54376CC48ECA /* CLAUDE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CLAUDE.md; sourceTree = "<group>"; };
+		783566BEC362D110C9734F85 /* SharedIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedIntents.swift; sourceTree = "<group>"; };
+		78C25BC3DA9BB21EBAE8B5BA /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		7BBA8991BB1A7D800B3B075D /* MonitorExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitorExtension.swift; sourceTree = "<group>"; };
+		864E4A7F74D8EE68E90F48BB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		921F4743A89F1EEA449F5CF4 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		95B8725F0E0A58BD49E2DB6C /* FocusSessionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusSessionEngine.swift; sourceTree = "<group>"; };
+		968A88B33D339C5C99F241A0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		9AF26BD9724F74905C1A313E /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		9E5B2A4A6B9D135C0B6E79FF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A105B5332453BBBB907E4DEA /* GemOutlines.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GemOutlines.swift; sourceTree = "<group>"; };
+		A4D457BB3CD5D38716AF8D76 /* TodayCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayCards.swift; sourceTree = "<group>"; };
+		A663A3F1105E73FD6E0398A1 /* BlockingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockingService.swift; sourceTree = "<group>"; };
+		A91088B566DD2B5615FB6A46 /* MiloApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiloApp.swift; sourceTree = "<group>"; };
+		AA3E02EDE7C64E82D7C7F50A /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
+		AEE93223F5A00BD7F17AD8F4 /* MiloCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MiloCore; path = MiloCore; sourceTree = SOURCE_ROOT; };
+		B3E71BF7032CEB74D852CC16 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		B7B0B0D0465BDD56F98C3BB4 /* ScreenTimeKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenTimeKit.swift; sourceTree = "<group>"; };
+		B950B6CE4CA96BB1447D5EEC /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		BF97677B34BC90AE4DBDD630 /* AppShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShortcuts.swift; sourceTree = "<group>"; };
+		C31679D49C356696877DE9AF /* MiloReport.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.extensionkit-extension"; includeInIndex = 0; path = MiloReport.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C5C1142B7FAD997D40D44B33 /* MiloShieldAction.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = MiloShieldAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C9518EF9467C761D61199882 /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
+		CA25C7FC57C2AAD42FAA586F /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		CC140938ADEC66AAC1097483 /* milo-notification.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "milo-notification.png"; sourceTree = "<group>"; };
+		CC6681F25BA4C9F75C22A226 /* PlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanView.swift; sourceTree = "<group>"; };
+		DA69BBD99A31961A17666CFE /* SessionCompleteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionCompleteView.swift; sourceTree = "<group>"; };
+		DE4A90E5F62FE13CA29DB4ED /* FocusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusView.swift; sourceTree = "<group>"; };
+		E6782BCFEB162D03F8C831D6 /* Brand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brand.swift; sourceTree = "<group>"; };
+		E8335DAF5C3E776F15F72AF3 /* TaskDetailSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskDetailSheet.swift; sourceTree = "<group>"; };
+		EC6B0DAAC350D28F4DDAD15B /* MiloWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = MiloWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		EC7E4B4DC24E4F1DA1E4BB85 /* MiloShield.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = MiloShield.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		EC93E5C72094484936564006 /* AppGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppGroup.swift; sourceTree = "<group>"; };
+		F0749A9054738887A06EC370 /* MiloReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiloReport.swift; sourceTree = "<group>"; };
+		F2839F244978536891065A45 /* ActiveSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveSessionView.swift; sourceTree = "<group>"; };
+		F3095EA9C1F879FF37AFBFF5 /* EntitlementManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntitlementManager.swift; sourceTree = "<group>"; };
+		F992F0284B5616A3AA991A30 /* MiloWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MiloWidgets.entitlements; sourceTree = "<group>"; };
+		FC74492701EA58A3091EE034 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		FCB872957F2963F9EA837EF7 /* KNOWN_RISKS.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = KNOWN_RISKS.md; sourceTree = "<group>"; };
+		FD25CAC033A952FA4FFB628B /* DESIGN.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = DESIGN.md; sourceTree = "<group>"; };
+		FE15357E37D1F1873773B94E /* StatsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsService.swift; sourceTree = "<group>"; };
+		FF5C69BA0AE538B59B60925A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		FF788774E3B166C9F8F94597 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0BD962949E06CDB03F6E0220 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA70361E0BAFAE28CE8D5B84 /* MiloCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		106D0CA66C7E81BC4266D103 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3CC0AE502091733F3FEEC5E5 /* MiloCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		12B8BB2D45B4BC4AD0E42365 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				396F91512B2440E238E313F0 /* MiloCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		436FBA5AD59623AE8F0DB904 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F837E1CB0D647FA37FF7E67A /* MiloCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		58E60C1E41DFAFA7D2A054AD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				35A3685F8A0D9AFF6DB266E8 /* MiloCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C9BCAA8140257785E2362108 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BC36F285FE6D3F35E2B459E6 /* MiloCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0A73E45B98BE102A7841DA6F /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				AA3E02EDE7C64E82D7C7F50A /* AppRouter.swift */,
+				B950B6CE4CA96BB1447D5EEC /* AppSettings.swift */,
+				BF97677B34BC90AE4DBDD630 /* AppShortcuts.swift */,
+				A663A3F1105E73FD6E0398A1 /* BlockingService.swift */,
+				F3095EA9C1F879FF37AFBFF5 /* EntitlementManager.swift */,
+				95B8725F0E0A58BD49E2DB6C /* FocusSessionEngine.swift */,
+				2709FC192B538F6DD7BDC090 /* NotificationService.swift */,
+				6A86F6D8A2D75FAA5175F1A6 /* SoundEngine.swift */,
+				FE15357E37D1F1873773B94E /* StatsService.swift */,
+				08E2713C6B3D7F6A41E431DE /* Store.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		0F5CBE14598ED546F5B26E3D /* MiloShieldAction */ = {
+			isa = PBXGroup;
+			children = (
+				968A88B33D339C5C99F241A0 /* Info.plist */,
+				02C489324E2FE3EE6C92B352 /* MiloShieldAction.entitlements */,
+				41228178D71F1C9D00FB8F57 /* PrivacyInfo.xcprivacy */,
+				669C77D00364677477E1715C /* ShieldActionExtension.swift */,
+			);
+			path = MiloShieldAction;
+			sourceTree = "<group>";
+		};
+		1932812175ACC9EB90CE32A5 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				78C25BC3DA9BB21EBAE8B5BA /* Models.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		1CB88F67D943C0E9901403C5 /* Plan */ = {
+			isa = PBXGroup;
+			children = (
+				29150A14F4DCC4C5C0719110 /* PlanEditors.swift */,
+				CC6681F25BA4C9F75C22A226 /* PlanView.swift */,
+				5B56B61E518FDE53BE3DE884 /* ReviewFlows.swift */,
+			);
+			path = Plan;
+			sourceTree = "<group>";
+		};
+		31377A90F51A3DB7390769CC /* Report */ = {
+			isa = PBXGroup;
+			children = (
+				473A2D9901BA7A8245E9F730 /* ReportContext.swift */,
+			);
+			path = Report;
+			sourceTree = "<group>";
+		};
+		32FAEA4292B8FFDC58BC721A /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				EC93E5C72094484936564006 /* AppGroup.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		49AF4D051591820DD11DA2E9 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				1DDC6020679E3D90EF0DCCEC /* InstrumentSerif-Italic.ttf */,
+				66636998F712126E6214B099 /* InstrumentSerif-Regular.ttf */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+		4C9A14CA12595B4D9B294EBB /* Blocks */ = {
+			isa = PBXGroup;
+			children = (
+				518CF2E6648A411248B5F36F /* BlocksViews.swift */,
+			);
+			path = Blocks;
+			sourceTree = "<group>";
+		};
+		51DDE171CAD06AF3C535C62A /* Focus */ = {
+			isa = PBXGroup;
+			children = (
+				F2839F244978536891065A45 /* ActiveSessionView.swift */,
+				DE4A90E5F62FE13CA29DB4ED /* FocusView.swift */,
+				DA69BBD99A31961A17666CFE /* SessionCompleteView.swift */,
+				72BC5187A26B4EB8E705DE38 /* SoundAndModes.swift */,
+			);
+			path = Focus;
+			sourceTree = "<group>";
+		};
+		5639F631431EACE2EB6CA5DB /* Milo */ = {
+			isa = PBXGroup;
+			children = (
+				028E81D57B740E89E51B41A9 /* MiloTabView.swift */,
+			);
+			path = Milo;
+			sourceTree = "<group>";
+		};
+		63ED12FF26B88CD91E64B69E /* Debug */ = {
+			isa = PBXGroup;
+			children = (
+				0EDCC4CBE65FFD197862592F /* DebugTools.swift */,
+			);
+			path = Debug;
+			sourceTree = "<group>";
+		};
+		64EA38B830D14EF07EEE6A30 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				A105B5332453BBBB907E4DEA /* GemOutlines.swift */,
+				39F8FD12DC6A1C53ECA513E8 /* GemView.swift */,
+				595EEE3DB355ABC0C53D8DB3 /* MiloView.swift */,
+				C9518EF9467C761D61199882 /* Palette.swift */,
+				721DD0E9AA017E50790BC1E1 /* Typography.swift */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		6526C7249AAAFEFECBA5A333 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2889EDD519451AB3AC17FAA5 /* Milo.app */,
+				60E11368B6A9F936B2684454 /* MiloMonitor.appex */,
+				C31679D49C356696877DE9AF /* MiloReport.appex */,
+				EC7E4B4DC24E4F1DA1E4BB85 /* MiloShield.appex */,
+				C5C1142B7FAD997D40D44B33 /* MiloShieldAction.appex */,
+				EC6B0DAAC350D28F4DDAD15B /* MiloWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		763F13B4D5F28B6EAE89B2BD /* MiloWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				0DA8B0B86CF4903D596302A1 /* Info.plist */,
+				F992F0284B5616A3AA991A30 /* MiloWidgets.entitlements */,
+				713DBB3CE8FA5C18907A1B53 /* MiloWidgets.swift */,
+				3B6551FD8EC2149FDABA8A39 /* PrivacyInfo.xcprivacy */,
+			);
+			path = MiloWidgets;
+			sourceTree = "<group>";
+		};
+		7782E74E52A414560175651C /* MiloMonitor */ = {
+			isa = PBXGroup;
+			children = (
+				FC74492701EA58A3091EE034 /* Info.plist */,
+				5F689158662501CC3DE081BB /* MiloMonitor.entitlements */,
+				7BBA8991BB1A7D800B3B075D /* MonitorExtension.swift */,
+				1A9B339CCD6B4B4D6E59DDDC /* PrivacyInfo.xcprivacy */,
+			);
+			path = MiloMonitor;
+			sourceTree = "<group>";
+		};
+		7F645C0E353F706BBF5B58A4 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				762E8EE438CD590CA8F1C84A /* Metrics.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		7FB5FAB8DD9812A8FD34F93D /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				CA25C7FC57C2AAD42FAA586F /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		839332EB53309060E3A2A848 /* Today */ = {
+			isa = PBXGroup;
+			children = (
+				32F488E56D8DFFA1C67EA01F /* QuickAddSheet.swift */,
+				E8335DAF5C3E776F15F72AF3 /* TaskDetailSheet.swift */,
+				A4D457BB3CD5D38716AF8D76 /* TodayCards.swift */,
+				9AF26BD9724F74905C1A313E /* TodayView.swift */,
+			);
+			path = Today;
+			sourceTree = "<group>";
+		};
+		87CF17CCB0D88A3D830CF758 /* MiloReport */ = {
+			isa = PBXGroup;
+			children = (
+				5CECA0D21F78877635947092 /* Info.plist */,
+				168E573F1A33EE0A47063F48 /* MiloReport.entitlements */,
+				F0749A9054738887A06EC370 /* MiloReport.swift */,
+				FF788774E3B166C9F8F94597 /* PrivacyInfo.xcprivacy */,
+				3442950B350DBCCCE6552E80 /* TotalActivityReport.swift */,
+				3E8C53281230EA31DC02FE67 /* TotalActivityView.swift */,
+			);
+			path = MiloReport;
+			sourceTree = "<group>";
+		};
+		A54BE698EB4BA1A190051856 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				4C9A14CA12595B4D9B294EBB /* Blocks */,
+				63ED12FF26B88CD91E64B69E /* Debug */,
+				51DDE171CAD06AF3C535C62A /* Focus */,
+				5639F631431EACE2EB6CA5DB /* Milo */,
+				BC2FCB54ED0AFF79DCBCDDFF /* Onboarding */,
+				E3E90F7C3B3DF7DF56653163 /* Paywall */,
+				1CB88F67D943C0E9901403C5 /* Plan */,
+				7FB5FAB8DD9812A8FD34F93D /* Settings */,
+				839332EB53309060E3A2A848 /* Today */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		A768BCFD3558B067EC3461E1 /* Images */ = {
+			isa = PBXGroup;
+			children = (
+				CC140938ADEC66AAC1097483 /* milo-notification.png */,
+			);
+			path = Images;
+			sourceTree = "<group>";
+		};
+		A9B3521FED6E58D41EAC77AB = {
+			isa = PBXGroup;
+			children = (
+				FBBF50BC6DC362F708A667D9 /* App */,
+				CBA23B13F26FDA03434EFE91 /* Extensions */,
+				F0ECD4098185910FB11C8A44 /* Packages */,
+				AC9ED2600E4447B9B401C022 /* Shared */,
+				78128E70745E54376CC48ECA /* CLAUDE.md */,
+				FD25CAC033A952FA4FFB628B /* DESIGN.md */,
+				7605FCDCB17F101A10DE5A60 /* FIRST_BUILD.md */,
+				FCB872957F2963F9EA837EF7 /* KNOWN_RISKS.md */,
+				6526C7249AAAFEFECBA5A333 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AB2FA3F98102796A7E4AF689 /* Intents */ = {
+			isa = PBXGroup;
+			children = (
+				783566BEC362D110C9734F85 /* SharedIntents.swift */,
+			);
+			path = Intents;
+			sourceTree = "<group>";
+		};
+		AC9ED2600E4447B9B401C022 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				32FAEA4292B8FFDC58BC721A /* Core */,
+				64EA38B830D14EF07EEE6A30 /* Design */,
+				AB2FA3F98102796A7E4AF689 /* Intents */,
+				31377A90F51A3DB7390769CC /* Report */,
+				E7E66204A5A9C03DDC4C2E10 /* ScreenTime */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		B4D79B49FF0D44D0EB68B8BD /* MiloShield */ = {
+			isa = PBXGroup;
+			children = (
+				2D4BC1063D0736E404985F3B /* Assets.xcassets */,
+				9E5B2A4A6B9D135C0B6E79FF /* Info.plist */,
+				5BEB98E6F6B0A8444C8801D2 /* MiloShield.entitlements */,
+				864E4A7F74D8EE68E90F48BB /* PrivacyInfo.xcprivacy */,
+				1179F464022FC0099243E981 /* ShieldConfigurationExtension.swift */,
+			);
+			path = MiloShield;
+			sourceTree = "<group>";
+		};
+		BB27739AB484E7B91C8EE49B /* Root */ = {
+			isa = PBXGroup;
+			children = (
+				921F4743A89F1EEA449F5CF4 /* MainTabView.swift */,
+				A91088B566DD2B5615FB6A46 /* MiloApp.swift */,
+				6B9F29312C6E457307880812 /* RootView.swift */,
+			);
+			path = Root;
+			sourceTree = "<group>";
+		};
+		BC2FCB54ED0AFF79DCBCDDFF /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				5F75CDB04D0FA9B4CE6549EA /* OnboardingFlow.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		C76A6B8F1039985DAD6865B5 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				653C9698E4BB0419CC926D7A /* FocusComponents.swift */,
+				1FB03801ED38F6A995C5D9F3 /* PlannerComponents.swift */,
+				2C3EF1BB368654F3C33DB071 /* Surfaces.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		CBA23B13F26FDA03434EFE91 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				7782E74E52A414560175651C /* MiloMonitor */,
+				87CF17CCB0D88A3D830CF758 /* MiloReport */,
+				B4D79B49FF0D44D0EB68B8BD /* MiloShield */,
+				0F5CBE14598ED546F5B26E3D /* MiloShieldAction */,
+				763F13B4D5F28B6EAE89B2BD /* MiloWidgets */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		E3E90F7C3B3DF7DF56653163 /* Paywall */ = {
+			isa = PBXGroup;
+			children = (
+				69AC8D872FFB04C256833297 /* PaywallFlow.swift */,
+			);
+			path = Paywall;
+			sourceTree = "<group>";
+		};
+		E5FFE657938C217C5B93D95B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				49AF4D051591820DD11DA2E9 /* Fonts */,
+				A768BCFD3558B067EC3461E1 /* Images */,
+				19D12393114C36A479EC5E26 /* Assets.xcassets */,
+				B3E71BF7032CEB74D852CC16 /* Localizable.xcstrings */,
+				68FD12BC07B1DB01E532AF8D /* Milo.storekit */,
+				FF5C69BA0AE538B59B60925A /* PrivacyInfo.xcprivacy */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		E7E66204A5A9C03DDC4C2E10 /* ScreenTime */ = {
+			isa = PBXGroup;
+			children = (
+				B7B0B0D0465BDD56F98C3BB4 /* ScreenTimeKit.swift */,
+			);
+			path = ScreenTime;
+			sourceTree = "<group>";
+		};
+		F0ECD4098185910FB11C8A44 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				AEE93223F5A00BD7F17AD8F4 /* MiloCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		FBBF50BC6DC362F708A667D9 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				C76A6B8F1039985DAD6865B5 /* Components */,
+				A54BE698EB4BA1A190051856 /* Features */,
+				1932812175ACC9EB90CE32A5 /* Models */,
+				E5FFE657938C217C5B93D95B /* Resources */,
+				BB27739AB484E7B91C8EE49B /* Root */,
+				0A73E45B98BE102A7841DA6F /* Services */,
+				7F645C0E353F706BBF5B58A4 /* Theme */,
+				E6782BCFEB162D03F8C831D6 /* Brand.swift */,
+				28ABBA2409B35301681C4EEC /* Info.plist */,
+				73A2A9ECF4A721D3005D9387 /* Milo.entitlements */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		45BFCCE34E4F63EF9F8C2966 /* MiloReport */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 523732D34988D44CE5EC93DA /* Build configuration list for PBXNativeTarget "MiloReport" */;
+			buildPhases = (
+				C8083C9BCC47CAD49AD7E89C /* Sources */,
+				7474539B4978F4502FA4DAC8 /* Resources */,
+				C9BCAA8140257785E2362108 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MiloReport;
+			packageProductDependencies = (
+				834ECFBF5CF65CCD59078B2A /* MiloCore */,
+			);
+			productName = MiloReport;
+			productReference = C31679D49C356696877DE9AF /* MiloReport.appex */;
+			productType = "com.apple.product-type.extensionkit-extension";
+		};
+		4AED26542CC7BB13B5A3AC76 /* MiloShield */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DCE2B6787047DA75ED537135 /* Build configuration list for PBXNativeTarget "MiloShield" */;
+			buildPhases = (
+				174DCE0CE3CA2826C9C8364E /* Sources */,
+				1EA88AFDF8716F33837E8280 /* Resources */,
+				0BD962949E06CDB03F6E0220 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MiloShield;
+			packageProductDependencies = (
+				62AB2D91B81B37BF3733C917 /* MiloCore */,
+			);
+			productName = MiloShield;
+			productReference = EC7E4B4DC24E4F1DA1E4BB85 /* MiloShield.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		6D587D3D2FEF4317083E4A60 /* MiloMonitor */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 695781FD8BB61C3C5715B69F /* Build configuration list for PBXNativeTarget "MiloMonitor" */;
+			buildPhases = (
+				4FCB14C44F1448565857CC96 /* Sources */,
+				041C4A2FA5FC20D9D1DEA5DF /* Resources */,
+				12B8BB2D45B4BC4AD0E42365 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MiloMonitor;
+			packageProductDependencies = (
+				2F30827609A9131A44FC457C /* MiloCore */,
+			);
+			productName = MiloMonitor;
+			productReference = 60E11368B6A9F936B2684454 /* MiloMonitor.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		74C53206968308C0B23E22F9 /* MiloShieldAction */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0855969890F805B52524880C /* Build configuration list for PBXNativeTarget "MiloShieldAction" */;
+			buildPhases = (
+				1346DF530E9148BE16C662FC /* Sources */,
+				3B4140836A54B6C2EA9C8F5B /* Resources */,
+				58E60C1E41DFAFA7D2A054AD /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MiloShieldAction;
+			packageProductDependencies = (
+				BA8634568D2BD562AAF1BD17 /* MiloCore */,
+			);
+			productName = MiloShieldAction;
+			productReference = C5C1142B7FAD997D40D44B33 /* MiloShieldAction.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		8561F94BC87E22B38E1C6CCC /* Milo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DD8D5033639ADDB67101FA63 /* Build configuration list for PBXNativeTarget "Milo" */;
+			buildPhases = (
+				F93A834DD7F917580C201DF4 /* Sources */,
+				449C904C435DEA040972E6D1 /* Resources */,
+				106D0CA66C7E81BC4266D103 /* Frameworks */,
+				0A3262CA84844A88E8742860 /* Embed Foundation Extensions */,
+				810CEE71C26ACEEEEDF9B334 /* Embed ExtensionKit Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3145C5633CADA3ECE5A149BD /* PBXTargetDependency */,
+				E4C6E270AF277AECD8CEB4D9 /* PBXTargetDependency */,
+				3D179B63FCB36A5282358E52 /* PBXTargetDependency */,
+				CFAFD3B8FFD23F325DD321E7 /* PBXTargetDependency */,
+				72B5B1FA6DB1E106D73F1C46 /* PBXTargetDependency */,
+			);
+			name = Milo;
+			packageProductDependencies = (
+				28C02AC18D2A4E6B55F1E514 /* MiloCore */,
+			);
+			productName = Milo;
+			productReference = 2889EDD519451AB3AC17FAA5 /* Milo.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E0AED06878A4D7EAD5F8CB6A /* MiloWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F59BA34020BE5610AA20C762 /* Build configuration list for PBXNativeTarget "MiloWidgets" */;
+			buildPhases = (
+				B0A4DB74BD0CF009F5BC924C /* Sources */,
+				7A8AF211847E79F3736771AF /* Resources */,
+				436FBA5AD59623AE8F0DB904 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MiloWidgets;
+			packageProductDependencies = (
+				2C0307F0F58156ED216DC699 /* MiloCore */,
+			);
+			productName = MiloWidgets;
+			productReference = EC6B0DAAC350D28F4DDAD15B /* MiloWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3377B5FA48C1E1A8049276DC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					45BFCCE34E4F63EF9F8C2966 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					4AED26542CC7BB13B5A3AC76 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					6D587D3D2FEF4317083E4A60 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					74C53206968308C0B23E22F9 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					8561F94BC87E22B38E1C6CCC = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					E0AED06878A4D7EAD5F8CB6A = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 86AC46D9BED0151821C0F729 /* Build configuration list for PBXProject "Milo" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A9B3521FED6E58D41EAC77AB;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				AC6D4FA2A8AB8AECABD2DFD5 /* XCLocalSwiftPackageReference "MiloCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 6526C7249AAAFEFECBA5A333 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8561F94BC87E22B38E1C6CCC /* Milo */,
+				6D587D3D2FEF4317083E4A60 /* MiloMonitor */,
+				4AED26542CC7BB13B5A3AC76 /* MiloShield */,
+				74C53206968308C0B23E22F9 /* MiloShieldAction */,
+				45BFCCE34E4F63EF9F8C2966 /* MiloReport */,
+				E0AED06878A4D7EAD5F8CB6A /* MiloWidgets */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		041C4A2FA5FC20D9D1DEA5DF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				78E853FF000C96185AAAACE8 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1EA88AFDF8716F33837E8280 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01F9F72C696823815E9BE9E6 /* Assets.xcassets in Resources */,
+				51033D6867578AC029F33D39 /* Localizable.xcstrings in Resources */,
+				BBBF3087066563948591B6E5 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3B4140836A54B6C2EA9C8F5B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				057F7DE57A5C734235296D5A /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		449C904C435DEA040972E6D1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C72937A27D247F6148E03E6A /* Assets.xcassets in Resources */,
+				406BA101D700F99951AD77A9 /* InstrumentSerif-Italic.ttf in Resources */,
+				065C772D3A860C74DEF84777 /* InstrumentSerif-Regular.ttf in Resources */,
+				CC7F83A9CBBC64699D285862 /* Localizable.xcstrings in Resources */,
+				BAFAA5E56FD9C0387A117A15 /* PrivacyInfo.xcprivacy in Resources */,
+				2F246A4F569BFF01809F7AAF /* milo-notification.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7474539B4978F4502FA4DAC8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				51481EA5291DF921912CC866 /* Localizable.xcstrings in Resources */,
+				ACD2E060C5E39E6264D7088E /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7A8AF211847E79F3736771AF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				02A1BFBA94E96138E4455779 /* Localizable.xcstrings in Resources */,
+				067BEAB2439C89ED85E17AD3 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1346DF530E9148BE16C662FC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				16632A963BA3C58B3BF4E465 /* AppGroup.swift in Sources */,
+				00807081438B5C68D56866DD /* ScreenTimeKit.swift in Sources */,
+				F68B0B0CD2383EA6CE3BF7FB /* ShieldActionExtension.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		174DCE0CE3CA2826C9C8364E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7B96391A85470D130CDC8101 /* AppGroup.swift in Sources */,
+				6CF9BDAB5935AECF5A17BD83 /* ShieldConfigurationExtension.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4FCB14C44F1448565857CC96 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2F1C3CFEF454B99BC6BFC795 /* AppGroup.swift in Sources */,
+				ED560DA9B290C1F9D39AD8A6 /* MonitorExtension.swift in Sources */,
+				5FDF5486C8DE9E5F12ABB9E8 /* ScreenTimeKit.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0A4DB74BD0CF009F5BC924C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ADC72E3FE676E6021C41B893 /* AppGroup.swift in Sources */,
+				8BD41F3EB1E75CD38C76AD5B /* GemOutlines.swift in Sources */,
+				2CADCEA641C1C2A2302360F3 /* GemView.swift in Sources */,
+				48B01E1FC28527ED22B59D96 /* MiloView.swift in Sources */,
+				339FF21E17927260F0B57768 /* MiloWidgets.swift in Sources */,
+				F75F42244CF02211F160984F /* Palette.swift in Sources */,
+				A81294C7B3E3D427A3140C81 /* SharedIntents.swift in Sources */,
+				0B79C9A9F9B0438CD54CC3D4 /* Typography.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C8083C9BCC47CAD49AD7E89C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B756A19607272F81CC22BF8F /* AppGroup.swift in Sources */,
+				41CDECBB5A313731A90EB095 /* GemOutlines.swift in Sources */,
+				906D4AA25932894F7E23FB0B /* GemView.swift in Sources */,
+				4F8319316B73F6B3B3B9EE05 /* MiloReport.swift in Sources */,
+				FD13CA5CB122831E270D316D /* MiloView.swift in Sources */,
+				209FAA30EC5674C76B1E02A2 /* Palette.swift in Sources */,
+				1AD7359951F7C8AE0360B68E /* ReportContext.swift in Sources */,
+				DADB7F0C450F7668088F6505 /* TotalActivityReport.swift in Sources */,
+				1D4C88B3D78BE0ACFDB0BD7F /* TotalActivityView.swift in Sources */,
+				C36822926FAEB433056F13D2 /* Typography.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F93A834DD7F917580C201DF4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3159BA6BF88305994B3D3493 /* ActiveSessionView.swift in Sources */,
+				A56C197CF21997728CADC42A /* AppGroup.swift in Sources */,
+				A7077D439449E2C10FAFE8E0 /* AppRouter.swift in Sources */,
+				E432CA6A3609F09A41B0C243 /* AppSettings.swift in Sources */,
+				1FF6FA306624E7EBBB9AFC08 /* AppShortcuts.swift in Sources */,
+				16A4410A3587A950D1416087 /* BlockingService.swift in Sources */,
+				D3A097E79A78060D491DCDA6 /* BlocksViews.swift in Sources */,
+				E21A0A3D90AA592CA1303151 /* Brand.swift in Sources */,
+				D5DA9F4902A3242B586B7A56 /* DebugTools.swift in Sources */,
+				40595BAFD816A5F472E46052 /* EntitlementManager.swift in Sources */,
+				CFB73BB06543D621EBE2A32E /* FocusComponents.swift in Sources */,
+				790CB48CE47B66DA2B4410CB /* FocusSessionEngine.swift in Sources */,
+				CCFCA9FD747180879C9CF2A2 /* FocusView.swift in Sources */,
+				F824482982D3B29CFEC4ACEE /* GemOutlines.swift in Sources */,
+				A92078BCFC2E1704FF0D3122 /* GemView.swift in Sources */,
+				6964407ECD321BD67C7F8F11 /* MainTabView.swift in Sources */,
+				F8E9252229EE7A3AAC83A484 /* Metrics.swift in Sources */,
+				743BCB6DB50C1811CE51759A /* MiloApp.swift in Sources */,
+				6B1754614D5F881BA31CBF6E /* MiloTabView.swift in Sources */,
+				11C41154ABAC125DC01B0C9E /* MiloView.swift in Sources */,
+				671E66E082FA2C5C5A8F97ED /* Models.swift in Sources */,
+				251E8BCDF2661D43107669F9 /* NotificationService.swift in Sources */,
+				1C6ECE90366539283873C42D /* OnboardingFlow.swift in Sources */,
+				5E151DC5BF77C02B8D44DF16 /* Palette.swift in Sources */,
+				CAC77D57F397274C29E8F114 /* PaywallFlow.swift in Sources */,
+				F5F622A92A64A1ACAF210A9A /* PlanEditors.swift in Sources */,
+				6ED4D0FDC2B5535C81EDC2F9 /* PlanView.swift in Sources */,
+				6558360E4807E5B5793AC746 /* PlannerComponents.swift in Sources */,
+				3F8DB4671A83901960F6F349 /* QuickAddSheet.swift in Sources */,
+				9759934E26CCA9842CF839E7 /* ReportContext.swift in Sources */,
+				72A09F75FD441BD2B6D9C251 /* ReviewFlows.swift in Sources */,
+				B6DFFC51A0DB3661B0431381 /* RootView.swift in Sources */,
+				C513E0F78987F7EC8333E48E /* ScreenTimeKit.swift in Sources */,
+				CC22F786CFAD7DD0343BB4E9 /* SessionCompleteView.swift in Sources */,
+				FE7F190676F11179F5061D16 /* SettingsView.swift in Sources */,
+				0B8757DB00387F00761A3FD6 /* SharedIntents.swift in Sources */,
+				78977C16E682711B1BB50F14 /* SoundAndModes.swift in Sources */,
+				8B4065D120C092FB2DDF28FC /* SoundEngine.swift in Sources */,
+				99E850260BCE0FEC3FFAB1A3 /* StatsService.swift in Sources */,
+				1E16CFBE7F5C75CEF7210EFE /* Store.swift in Sources */,
+				ED2C18924C2697A10B3AB3D1 /* Surfaces.swift in Sources */,
+				B568839F606C6F9640F6D1C9 /* TaskDetailSheet.swift in Sources */,
+				E7A56DB771B118AA8BA0C5E2 /* TodayCards.swift in Sources */,
+				B11C4062016AE66504465E5D /* TodayView.swift in Sources */,
+				F7FF77DAA73DF5B617A7C483 /* Typography.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3145C5633CADA3ECE5A149BD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6D587D3D2FEF4317083E4A60 /* MiloMonitor */;
+			targetProxy = 0F4C1B22EB88D0F96522396E /* PBXContainerItemProxy */;
+		};
+		3D179B63FCB36A5282358E52 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 74C53206968308C0B23E22F9 /* MiloShieldAction */;
+			targetProxy = 85E684234C47E6E2CBD4AFE8 /* PBXContainerItemProxy */;
+		};
+		72B5B1FA6DB1E106D73F1C46 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E0AED06878A4D7EAD5F8CB6A /* MiloWidgets */;
+			targetProxy = 572DC74534C604D2A7A428E6 /* PBXContainerItemProxy */;
+		};
+		CFAFD3B8FFD23F325DD321E7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 45BFCCE34E4F63EF9F8C2966 /* MiloReport */;
+			targetProxy = 4A465D39ED66553DA41BC737 /* PBXContainerItemProxy */;
+		};
+		E4C6E270AF277AECD8CEB4D9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4AED26542CC7BB13B5A3AC76 /* MiloShield */;
+			targetProxy = 61B4C56F8E348E07066AF9FA /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0319167C4C15E0DED5432177 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_LANGUAGE = en;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				MILO_BUNDLE_PREFIX = com.yourname.milo;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		1A596754AD051CFD805A92AA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/MiloShieldAction/MiloShieldAction.entitlements;
+				INFOPLIST_FILE = Extensions/MiloShieldAction/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MILO_BUNDLE_PREFIX).shieldaction";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		42EA03C08DFBB53176194128 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_LANGUAGE = en;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				MILO_BUNDLE_PREFIX = com.yourname.milo;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		860568C912A6DA8340FA061B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/MiloShield/MiloShield.entitlements;
+				INFOPLIST_FILE = Extensions/MiloShield/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MILO_BUNDLE_PREFIX).shield";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		995C5A4D054D5E4182C34868 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				CODE_SIGN_ENTITLEMENTS = App/Milo.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Milo;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MILO_BUNDLE_PREFIX)";
+				PRODUCT_NAME = Milo;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A72DA25564392FC038700333 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/MiloShieldAction/MiloShieldAction.entitlements;
+				INFOPLIST_FILE = Extensions/MiloShieldAction/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MILO_BUNDLE_PREFIX).shieldaction";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B400D5FBC71562BD58A92C5E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/MiloReport/MiloReport.entitlements;
+				INFOPLIST_FILE = Extensions/MiloReport/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MILO_BUNDLE_PREFIX).report";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BE66C9447F7F91DD7A19CFD3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/MiloWidgets/MiloWidgets.entitlements;
+				INFOPLIST_FILE = Extensions/MiloWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MILO_BUNDLE_PREFIX).widgets";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) MILO_WIDGET_EXTENSION";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C75A3E5DA5F11320632F2DC4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/MiloMonitor/MiloMonitor.entitlements;
+				INFOPLIST_FILE = Extensions/MiloMonitor/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MILO_BUNDLE_PREFIX).monitor";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E4CBCA8F627F728ACE8E8027 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/MiloShield/MiloShield.entitlements;
+				INFOPLIST_FILE = Extensions/MiloShield/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MILO_BUNDLE_PREFIX).shield";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E99B520394359C9D74644B95 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/MiloMonitor/MiloMonitor.entitlements;
+				INFOPLIST_FILE = Extensions/MiloMonitor/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MILO_BUNDLE_PREFIX).monitor";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EB7792CBEE671D64BF8C47C1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				CODE_SIGN_ENTITLEMENTS = App/Milo.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Milo;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MILO_BUNDLE_PREFIX)";
+				PRODUCT_NAME = Milo;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F8583D4E6A5169F67BFB3EF7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/MiloReport/MiloReport.entitlements;
+				INFOPLIST_FILE = Extensions/MiloReport/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MILO_BUNDLE_PREFIX).report";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F9A429ED60E71D64A266BD60 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/MiloWidgets/MiloWidgets.entitlements;
+				INFOPLIST_FILE = Extensions/MiloWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MILO_BUNDLE_PREFIX).widgets";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) MILO_WIDGET_EXTENSION";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0855969890F805B52524880C /* Build configuration list for PBXNativeTarget "MiloShieldAction" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A596754AD051CFD805A92AA /* Debug */,
+				A72DA25564392FC038700333 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		523732D34988D44CE5EC93DA /* Build configuration list for PBXNativeTarget "MiloReport" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B400D5FBC71562BD58A92C5E /* Debug */,
+				F8583D4E6A5169F67BFB3EF7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		695781FD8BB61C3C5715B69F /* Build configuration list for PBXNativeTarget "MiloMonitor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E99B520394359C9D74644B95 /* Debug */,
+				C75A3E5DA5F11320632F2DC4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		86AC46D9BED0151821C0F729 /* Build configuration list for PBXProject "Milo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0319167C4C15E0DED5432177 /* Debug */,
+				42EA03C08DFBB53176194128 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DCE2B6787047DA75ED537135 /* Build configuration list for PBXNativeTarget "MiloShield" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E4CBCA8F627F728ACE8E8027 /* Debug */,
+				860568C912A6DA8340FA061B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DD8D5033639ADDB67101FA63 /* Build configuration list for PBXNativeTarget "Milo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				995C5A4D054D5E4182C34868 /* Debug */,
+				EB7792CBEE671D64BF8C47C1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F59BA34020BE5610AA20C762 /* Build configuration list for PBXNativeTarget "MiloWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BE66C9447F7F91DD7A19CFD3 /* Debug */,
+				F9A429ED60E71D64A266BD60 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		AC6D4FA2A8AB8AECABD2DFD5 /* XCLocalSwiftPackageReference "MiloCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = MiloCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		28C02AC18D2A4E6B55F1E514 /* MiloCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MiloCore;
+		};
+		2C0307F0F58156ED216DC699 /* MiloCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MiloCore;
+		};
+		2F30827609A9131A44FC457C /* MiloCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MiloCore;
+		};
+		62AB2D91B81B37BF3733C917 /* MiloCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MiloCore;
+		};
+		834ECFBF5CF65CCD59078B2A /* MiloCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MiloCore;
+		};
+		BA8634568D2BD562AAF1BD17 /* MiloCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MiloCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 3377B5FA48C1E1A8049276DC /* Project object */;
+}

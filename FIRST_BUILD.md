@@ -1,16 +1,12 @@
 # First build: step by step
 
-Milo was written without Xcode. These steps get you from clone to running app. Expect a handful of
-small compile fixes on the first build; the likely ones are listed at the bottom and in `KNOWN_RISKS.md`.
+## 1. Run a fresh clone in the simulator
+Open `Milo.xcodeproj` in Xcode 26 or later. Select the **Milo** scheme and an iPhone simulator running
+iOS 26 or later, then press **⌘R**. The project, shared scheme, Info.plists and entitlements are checked in.
+The simulator uses the bundled StoreKit configuration and requires no development team.
 
-## 1. Install the tools
-1. Install **Xcode 26** (or newer) from the Mac App Store and open it once so it installs its components.
-2. Install XcodeGen:
-   ```bash
-   brew install xcodegen
-   ```
-
-## 2. Set your Team ID and bundle prefix (one place)
+## 2. Configure signing for a physical iPhone
+Install XcodeGen (`brew install xcodegen`) if you need to regenerate the project.
 Open `project.yml`. At the very top, under `settings: base:`, edit:
 ```yaml
 DEVELOPMENT_TEAM: "ABCDE12345"          # your 10-character Team ID (Xcode › Settings › Accounts)
@@ -19,11 +15,11 @@ MILO_BUNDLE_PREFIX: com.yourname.milo   # your reverse-DNS prefix
 Everything derives from these: bundle IDs (`$(MILO_BUNDLE_PREFIX)`, `.monitor`, `.shield`, `.shieldaction`,
 `.report`, `.widgets`), the App Group (`group.$(MILO_BUNDLE_PREFIX)`) and every entitlements file.
 
-## 3. Generate the project
+## 3. Regenerate after changing the project spec
 ```bash
 xcodegen generate
 ```
-This writes `Milo.xcodeproj`, the Info.plists and the `.entitlements` files (they're generated, not checked in).
+Commit the regenerated project, shared scheme, Info.plists and entitlements along with any changes to `project.yml`.
 
 ## 4. Open and pick the StoreKit configuration
 1. `open Milo.xcodeproj`
