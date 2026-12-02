@@ -1,0 +1,29 @@
+name: Verify Milo simulator launch
+on:
+  push:
+    branches: [verify/milo-xcode-run]
+permissions:
+  contents: read
+jobs:
+  launch:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run Milo
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          device=$(xcrun simctl list devices available --json | python3 -c 'import json,sys; runtimes=json.load(sys.stdin)["devices"]; print(next(d["udid"] for key in sorted(runtimes, reverse=True) if ".iOS-" in key and int(key.split(".iOS-")[1].split("-")[0]) >= 26 for d in runtimes[key] if d["name"].startswith("iPhone")))')
+          xcrun simctl bootstatus "$device" -b > "$RUNNER_TEMP/boot.log" 2>&1 &
+          boot_pid=$!
+          xcodebuild -quiet -project Milo.xcodeproj -scheme Milo -configuration Debug -destination "id=$device" -derivedDataPath "$RUNNER_TEMP/MiloBuild" build
+          wait "$boot_pid"
+          app="$RUNNER_TEMP/MiloBuild/Build/Products/Debug-iphonesimulator/Milo.app"
+          bundle_id=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")
+          xcrun simctl install "$device" "$app"
+          launch=$(xcrun simctl launch "$device" "$bundle_id")
+          echo "$launch"
+          sleep 8
+          ps -p "${launch##* }" -o command= | grep -F '/Milo.app/Milo'
