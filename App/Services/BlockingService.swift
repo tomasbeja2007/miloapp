@@ -102,7 +102,8 @@ final class RealBlockingService: BlockingService {
 
     func requestAuthorization() async -> Bool {
         do {
-            try await AuthorizationCenter.shared.requestAuthorization(for: .individual)
+            let center = AuthorizationCenter.shared
+            try await center.requestAuthorization(for: .individual)
         } catch {
             return false
         }

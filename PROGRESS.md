@@ -44,14 +44,14 @@ Resume rule: find the first unchecked box and continue. Tick boxes as you go. Co
 - [x] MiloView(mood:size:) with breathing, blink, eye tracking, squash & stretch
 - [x] Floating glass tab bar
 - [x] DEBUG Component Gallery (Day / Dusk / Night)
-- [ ] Compile review (subagent)
+- [x] Compile review (subagent)
 
 ## M4 Data layer
 - [x] SwiftData models + schema + App Group container
 - [x] Repositories / services
 - [x] SharedState writer + widget snapshot writer
 - [x] DEBUG seed data + reseed/wipe
-- [ ] Compile review (subagent)
+- [x] Compile review (subagent)
 
 ## M5 Screens
 - [x] Today (week strip, groups, rows, carry-over, cards, long-press menu)
@@ -68,7 +68,7 @@ Resume rule: find the first unchecked box and continue. Tick boxes as you go. Co
 - [x] Settings
 - [x] Onboarding (14 screens)
 - [x] Paywall + downsell + EntitlementManager + root gating
-- [ ] Compile review (subagent)
+- [x] Compile review (subagent)
 
 ## M6 Screen Time
 - [x] BlockingService (real + mock)
@@ -76,31 +76,31 @@ Resume rule: find the first unchecked box and continue. Tick boxes as you go. Co
 - [x] MiloShield extension
 - [x] MiloShieldAction extension
 - [x] MiloReport extension
-- [ ] Compile review (subagent)
+- [x] Compile review (subagent)
 
 ## M7 Widgets, Live Activity, Control, App Intents
 - [x] Widgets (small next task, medium today, small start focus, lock screen)
 - [x] Live Activity + Dynamic Island (+5 min LiveActivityIntent)
 - [x] Control Center control
 - [x] App Shortcuts (start focus, add task, what's on today)
-- [ ] Compile review (subagent)
+- [x] Compile review (subagent)
 
 ## M8 Notifications + audio
 - [x] NotificationService (session end, block reminder, morning plan, weekly review, trial ending; categories)
 - [x] SoundEngine (AVAudioEngine brown/pink/white/rain; birds/lofi file slots)
-- [ ] Compile review (subagent)
+- [x] Compile review (subagent)
 
 ## M9 Polish
-- [ ] Empty states everywhere
-- [ ] Haptics everywhere (global toggle)
-- [ ] Every animation finished
-- [ ] Accessibility (VoiceOver, Dynamic Type, contrast, Reduce Motion/Transparency)
+- [x] Empty states everywhere
+- [x] Haptics everywhere (global toggle)
+- [x] Every animation finished
+- [x] Accessibility (VoiceOver, Dynamic Type, contrast, Reduce Motion/Transparency)
 - [x] String Catalog complete
 - [x] Privacy manifests
 - [x] App icon set
 
 ## M10 Blind-build verification
-- [ ] Consistency scripts (assets, colours, strings, product IDs, target membership)
-- [ ] Final strict compile review (subagent) + fixes
-- [ ] FIRST_BUILD.md, KNOWN_RISKS.md, README.md
-- [ ] Final report
+- [x] Consistency scripts (assets, colours, strings, product IDs, target membership)
+- [x] Final strict compile review (subagent) + fixes
+- [x] FIRST_BUILD.md, KNOWN_RISKS.md, README.md
+- [x] Final report

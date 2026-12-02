@@ -244,6 +244,9 @@
     "Anytime today works": {
       "extractionState": "manual"
     },
+    "App": {
+      "extractionState": "manual"
+    },
     "App lists": {
       "extractionState": "manual"
     },

@@ -123,7 +123,11 @@ final class FocusSessionEngine {
         session = s
         persist()
         rescheduleEnd()
-        SoundEngine.shared.resume()
+        if SoundEngine.shared.current == .off {
+            SoundEngine.shared.play(AppSettings.shared.focusSound, volume: AppSettings.shared.soundVolume)
+        } else {
+            SoundEngine.shared.resume()
+        }
         updateLiveActivity()
     }
 

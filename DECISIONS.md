@@ -24,3 +24,15 @@
 - Audio render blocks are created inside `nonisolated static` factories so Swift 6 doesn't infer MainActor isolation (which would trap on the audio thread).
 - Downsell product `milo.pro.annual.offer` = €29.99/yr with a pay-up-front introductory offer of €17.99 for the first year (StoreKit has no other way to express "€17.99 first year, then €29.99").
 - Streak "active day" = a completed focus session ≥ 5 min OR at least one task checked off that day.
+
+## Build & review
+- User profile (name, goals, persona, phone hours, onboarding flag) lives in UserDefaults via `AppSettings`, not SwiftData, so root gating can read it synchronously at launch.
+- Recurring tasks = `TaskSeries` templates plus per-day `TaskItem` instances, materialized when a day is viewed. Completion is per instance; moving or deleting one occurrence adds it to `skippedDays`.
+- Finished tasks settle to the bottom of their group after a 0.6 s delay, so the check animation reads first.
+- Carry-over only looks at yesterday's unfinished one-off tasks and asks at most once per day. Recurring instances are never carried.
+- "Touch Grass" shields every app category except Always allowed (`.all(except:)`) instead of a picked selection.
+- Built-in focus modes are seeded on first visit to Focus. They can be edited but not deleted.
+- Widgets show today's snapshot only. A stale snapshot from yesterday renders as an empty day until the app refreshes.
+- The String Catalog is seeded by `scripts/extract-strings.py` (562 keys); Xcode re-syncs it on each build.
+- XcodeGen couldn't be run here (building it from source in Docker was blocked by the sandbox), so `project.yml` was validated by `scripts/check-consistency.py` plus an independent review.
+- Three parallel compile reviewers (shared/extensions/project, services/core UI, features) stood in for the per-milestone review. Their fixes are merged and their uncertain items are in KNOWN_RISKS.md.

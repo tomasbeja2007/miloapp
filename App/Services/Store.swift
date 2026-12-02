@@ -48,9 +48,10 @@ enum TaskRepository {
     }
 
     static func tasks(from start: DayKey, through end: DayKey, in context: ModelContext = MiloStore.context) -> [TaskItem] {
+        // Filtered in memory: string range predicates aren't guaranteed to translate to the store.
         let a = start.storageString, b = end.storageString
-        let descriptor = FetchDescriptor<TaskItem>(predicate: #Predicate { $0.dayRaw >= a && $0.dayRaw <= b })
-        return (try? context.fetch(descriptor)) ?? []
+        let all = (try? context.fetch(FetchDescriptor<TaskItem>())) ?? []
+        return all.filter { $0.dayRaw >= a && $0.dayRaw <= b }
     }
 
     /// Creates today's instances for repeating series (idempotent).

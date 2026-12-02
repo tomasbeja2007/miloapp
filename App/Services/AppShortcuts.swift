@@ -6,7 +6,7 @@ import MiloCore
 /// "Add a task" from Shortcuts / Siri. Runs in the app process, so it can use SwiftData directly.
 nonisolated struct AddTaskIntent: AppIntent {
     static let title: LocalizedStringResource = "Add a task"
-    static let description = IntentDescription("Adds a task to today in Milo.")
+    static var description: IntentDescription { IntentDescription("Adds a task to today in Milo.") }
 
     @Parameter(title: "Task", requestValueDialog: "What's the one thing?")
     var text: String
@@ -35,13 +35,13 @@ nonisolated struct AddTaskIntent: AppIntent {
 /// "What's on today?" — reads the widget snapshot (always fresh in-app).
 nonisolated struct WhatsOnTodayIntent: AppIntent {
     static let title: LocalizedStringResource = "What's on today"
-    static let description = IntentDescription("Milo tells you what's left today.")
+    static var description: IntentDescription { IntentDescription("Milo tells you what's left today.") }
 
     init() {}
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let summary = await Self.summary()
-        return .result(dialog: IntentDialog(stringLiteral: summary))
+        return .result(dialog: "\(summary)")
     }
 
     @MainActor
