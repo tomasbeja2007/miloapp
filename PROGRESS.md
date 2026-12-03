@@ -104,3 +104,17 @@ Resume rule: find the first unchecked box and continue. Tick boxes as you go. Co
 - [x] Final strict compile review (subagent) + fixes
 - [x] FIRST_BUILD.md, KNOWN_RISKS.md, README.md
 - [x] Final report
+
+## M11 Purpose: "Spend your hours on what matters"
+- [x] Today: "Milo suggests" open priorities/goals (Add · Focus · Not today)
+- [x] MiloCore.GoalHours rollup (task → priority → goal) + tests
+- [x] FocusSession attribution (priorityID, goalID); MonthlyGoal.targetMinutes
+- [x] Focus: "Focusing on" picks a task, priority or goal; "Counts toward …"
+- [x] Plan: hours + Focus button per priority/goal; hours target in GoalEditor
+- [x] Session complete: "+25m toward X", optional "Mark it done"
+- [x] Milo tab: "Where your hours went" (this month)
+- [x] Weekly/monthly review: hours per priority/goal
+- [x] Onboarding: first goal + hours; paywall/summary copy
+- [x] Button audit: toggle labels, Touch Grass info, widget how-to, focus link reset
+- [x] Debug seed: attributed sessions + targets
+- [x] Compile review (subagent)

@@ -44,3 +44,13 @@
 
 ## Today: plan suggestions
 - Today (and future days) shows "Milo suggests": up to 3 open weekly priorities / monthly goals with nothing on that day yet. Add creates an Anytime task (linked to the priority; goals match by title since tasks have no goal relation). ✕ hides it for that day only.
+
+## M11 Purpose: goal hours
+- Product spine is "spend your hours on what matters": focus time rolls up task → weekly priority → monthly goal. Option 3 (daily rituals) parked for later.
+- Goal hours count a session toward the goal its priority feeds *now*, else the goal recorded at start, so linking later still moves hours.
+- Hours shown on goals/priorities are all-time for that item (they're scoped to a week/month by nature); the Milo tab card is strictly this calendar month.
+- An hours target is optional and separate from goal completion (the ring still rolls up priorities); it only draws a second bar.
+- Marking the task/priority done after a session is offered on the celebration screen but never required; Done/Another round always work.
+- Onboarding's first goal also creates this week's matching priority so Today and Focus suggest it from minute one.
+- Kept the hard paywall (no free tier); copy now sells the promise. Revisit if conversion suggests a freemium timer.
+- Custom MiloToggleStyle no longer draws its label (custom styles ignore .labelsHidden()); VoiceOver still reads it.

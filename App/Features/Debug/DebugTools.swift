@@ -27,6 +27,8 @@ enum SeedData {
 
         let goal = MonthlyGoal(title: "Hand in the thesis chapter", why: "So January is lighter", emoji: "📖", color: .butter, month: month, sortIndex: 0)
         let goal2 = MonthlyGoal(title: "Run 40 km this month", why: "", emoji: "🏃", color: .mint, month: month, sortIndex: 1)
+        goal.targetMinutes = 20 * 60
+        goal2.targetMinutes = 10 * 60
         context.insert(goal)
         context.insert(goal2)
 
@@ -74,6 +76,12 @@ enum SeedData {
             s.completed = true
             s.actualEnd = s.plannedEnd
             s.focusedSeconds = Double(m * 60)
+            // Goal hours: most sessions count toward a priority/goal; one stays unattributed ("Other focus").
+            switch offset % 3 {
+            case 0: s.priorityID = essay.id; s.goalID = goal.id; s.linkedTaskTitle = essay.title
+            case 1: s.goalID = goal2.id; s.linkedTaskTitle = goal2.title
+            default: break
+            }
             context.insert(s)
         }
 

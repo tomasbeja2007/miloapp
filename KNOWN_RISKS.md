@@ -68,3 +68,8 @@ web-category shields leaking from Touch Grass · string-range `#Predicate` repla
 non-Sendable static `IntentDescription` lets → computed vars · Live Activity “+5 min” when the app was launched in the
 background (engine now hydrates the session from the App Group) · paywall flashing for subscribers at launch (calm hold screen while
 StoreKit confirms, 3 s fallback) · a flaky MiloCore test comparing JSON-round-tripped `Date()`s.
+
+## M11 goal hours
+- `App/Models/Models.swift` FocusSession.priorityID/goalID and MonthlyGoal.targetMinutes are new optional attributes. SwiftData should migrate lightly (no VersionedSchema). If an existing dev install fails to open the store, delete the app once.
+- `FocusView.swift` "Focusing on" Menu uses `Section("…")` inside `Menu`; if a title doesn't render on some iOS build, it's cosmetic.
+- `HoursWentCard.swift` uses GeometryReader bars; check long goal titles truncate cleanly at the largest Dynamic Type sizes.
