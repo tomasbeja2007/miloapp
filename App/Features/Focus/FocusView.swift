@@ -241,7 +241,7 @@ struct FocusView: View {
         return n == 0 ? Text("Choose") : Text("^[\(n) app](inflect: true)")
     }
 
-    private func task(_ id: UUID) -> TaskItem? {
+    private func taskItem(_ id: UUID) -> TaskItem? {
         todaysTasks.first { $0.id == id } ?? (try? context.fetch(FetchDescriptor<TaskItem>(predicate: #Predicate { $0.id == id })).first)
     }
 
@@ -255,7 +255,7 @@ struct FocusView: View {
 
     private var targetTitle: String? {
         switch target {
-        case .task(let id): return task(id)?.title
+        case .task(let id): return taskItem(id)?.title
         case .priority(let id): return priority(id)?.title
         case .goal(let id): return goal(id)?.title
         case nil: return nil
@@ -266,7 +266,7 @@ struct FocusView: View {
     private var targetSubtitle: LocalizedStringKey? {
         switch target {
         case .task(let id):
-            guard let p = task(id)?.priority else { return nil }
+            guard let p = taskItem(id)?.priority else { return nil }
             return "Counts toward \(p.goal?.title ?? p.title)"
         case .priority(let id):
             guard let g = priority(id)?.goal else { return "Hours count toward this priority" }
@@ -282,7 +282,7 @@ struct FocusView: View {
     private func attribution() -> (taskID: UUID?, title: String?, priorityID: UUID?, goalID: UUID?) {
         switch target {
         case .task(let id):
-            let t = task(id)
+            let t = taskItem(id)
             return (id, t?.title, t?.priority?.id, t?.priority?.goal?.id)
         case .priority(let id):
             let p = priority(id)

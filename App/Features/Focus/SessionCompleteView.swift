@@ -68,7 +68,9 @@ struct SessionCompleteView: View {
                             Image(systemName: markedDone ? "checkmark.circle.fill" : "circle")
                                 .font(.system(size: 18, weight: .medium))
                                 .contentTransition(.symbolEffect(.replace))
-                            Text(markedDone ? "Marked done" : finishable)
+                            Group {
+                                if markedDone { Text("Marked done") } else { Text(finishable) }
+                            }
                                 .font(MiloType.body)
                                 .lineLimit(2)
                                 .multilineTextAlignment(.leading)

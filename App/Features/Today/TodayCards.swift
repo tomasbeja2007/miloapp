@@ -117,7 +117,7 @@ struct TodayCards: View {
     private var weekPriorityMinutes: Int {
         let ids = Set(priorities.map(\.id))
         let byPriority = GoalHours.minutesByPriority(sessions.map { $0.attributed(calendar: settings.calendar) })
-        return byPriority.filter { ids.contains($0.key) }.map(\.value).reduce(0, +)
+        return byPriority.filter { ids.contains($0.key) }.values.reduce(0, +)
     }
 
     private var prioritiesCard: some View {

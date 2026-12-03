@@ -937,6 +937,9 @@
     "Mark the goal complete": {
       "extractionState": "manual"
     },
+    "Marked done": {
+      "extractionState": "manual"
+    },
     "Maybe later": {
       "extractionState": "manual"
     },
