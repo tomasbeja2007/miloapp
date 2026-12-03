@@ -45,7 +45,8 @@ struct HoursWentCard: View {
     var body: some View {
         let data = lines
         let total = data.goals.map(\.minutes).reduce(0, +) + data.other
-        let scale = Double(max(1, data.goals.map { max($0.minutes, $0.target ?? 0) }.max() ?? 1, data.other))
+        let peak: Int = data.goals.map { max($0.minutes, $0.target ?? 0) }.max() ?? 1
+        let scale = Double(max(1, peak, data.other))
         VStack(alignment: .leading, spacing: Space.m) {
             HStack(alignment: .firstTextBaseline) {
                 Text("Where your hours went").font(MiloType.headline).foregroundStyle(Palette.ink)
@@ -119,10 +120,10 @@ struct HoursWentCard: View {
                     if let target, target > 0 {
                         // Target marker
                         Capsule().fill(track)
-                            .frame(width: geo.size.width * min(1, Double(target) / scale))
+                            .frame(width: geo.size.width * CGFloat(min(1, Double(target) / scale)))
                     }
                     Capsule().fill(fill)
-                        .frame(width: minutes == 0 ? 0 : max(8, geo.size.width * min(1, Double(minutes) / scale)))
+                        .frame(width: minutes == 0 ? 0 : max(8, geo.size.width * CGFloat(min(1, Double(minutes) / scale))))
                 }
             }
             .frame(height: 8)
