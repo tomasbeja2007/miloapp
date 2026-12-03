@@ -7,7 +7,7 @@ import MiloCore
 /// Earlier lines dim and drift upward as new ones fade in. Ends at the paywall (root gating).
 struct OnboardingFlow: View {
     enum Step: Int, CaseIterable {
-        case splash, name, goals, persona, phoneTime, reveal, projection, routinesMorning, routinesAfternoon, routinesEvening,
+        case splash, name, goals, persona, phoneTime, reveal, projection, firstGoal, routinesMorning, routinesAfternoon, routinesEvening,
              screenTime, apps, notifications, tutorial, summary
     }
 
@@ -21,6 +21,10 @@ struct OnboardingFlow: View {
     @State private var persona = ""
     @State private var hours: Double = 4
     @State private var routines: Set<String> = []
+    /// The first monthly goal ("where should those hours go?"). Empty = skipped.
+    @State private var firstGoal = ""
+    @State private var firstGoalHours = 10
+    @FocusState private var goalFocused: Bool
     @State private var selection = FamilyActivitySelection()
     @State private var showPicker = false
     @State private var lookAt: CGPoint = .zero
@@ -100,6 +104,7 @@ struct OnboardingFlow: View {
         case .phoneTime: phoneStep
         case .reveal: RevealStep(hours: hours) { go(.projection) }
         case .projection: projectionStep
+        case .firstGoal: firstGoalStep
         case .routinesMorning: routineStep(.morning, next: .routinesAfternoon)
         case .routinesAfternoon: routineStep(.afternoon, next: .routinesEvening)
         case .routinesEvening: routineStep(.evening, next: .screenTime)
@@ -142,7 +147,7 @@ struct OnboardingFlow: View {
 
     private var nameStep: some View {
         VStack(alignment: .leading, spacing: Space.l) {
-            Conversation(lines: ["Hi, I'm Milo.", "I'll help you plan gently and protect your focus.", "What should I call you?"])
+            Conversation(lines: ["Hi, I'm Milo.", "I'll help you spend your hours on what matters, and guard them from your phone.", "What should I call you?"])
             TextField("Your name", text: $name)
                 .font(MiloType.body)
                 .textContentType(.givenName)
@@ -293,7 +298,7 @@ struct OnboardingFlow: View {
             .padding(Space.l)
             .glassBackground()
             Spacer()
-            Button("Let's do it") { go(.routinesMorning) }
+            Button("Let's do it") { go(.firstGoal) }
                 .buttonStyle(GlowButtonStyle())
                 .padding(.bottom, Space.l)
         }
@@ -461,6 +466,71 @@ struct OnboardingFlow: View {
         .padding(.top, Space.l)
     }
 
+    private var goalIdeas: [String] {
+        switch persona {
+        case "student": return [String(localized: "Study for my exams"), String(localized: "Learn a language"), String(localized: "Read more")]
+        case "work": return [String(localized: "Ship a big project"), String(localized: "Learn a new skill"), String(localized: "Read more")]
+        case "creative": return [String(localized: "Finish a piece"), String(localized: "Practise every week"), String(localized: "Build a portfolio")]
+        case "founder": return [String(localized: "Launch the product"), String(localized: "Talk to customers"), String(localized: "Get fit")]
+        default: return [String(localized: "Read more"), String(localized: "Learn something new"), String(localized: "Get fit")]
+        }
+    }
+
+    private var firstGoalStep: some View {
+        let trimmed = firstGoal.trimmingCharacters(in: .whitespacesAndNewlines)
+        return VStack(alignment: .leading, spacing: Space.l) {
+            Conversation(lines: ["So where should those hours go?", "Pick one thing you want to make time for this month."])
+            VStack(alignment: .leading, spacing: Space.s) {
+                TextField("This month, I want to…", text: $firstGoal)
+                    .font(MiloType.body)
+                    .submitLabel(.done)
+                    .focused($goalFocused)
+                    .padding(.horizontal, Space.l)
+                    .frame(minHeight: 58)
+                    .glassBackground(radius: 29)
+                FlowLayout(spacing: Space.xs) {
+                    ForEach(goalIdeas, id: \.self) { idea in
+                        Chip(title: Text(verbatim: idea), isSelected: trimmed == idea) {
+                            withAnimation(Motion.chip) { firstGoal = idea }
+                            goalFocused = false
+                        }
+                    }
+                }
+            }
+            VStack(alignment: .leading, spacing: Space.xs) {
+                Text("Focus time to give it this month").microStyle().foregroundStyle(Palette.inkSecondary)
+                HStack(spacing: Space.xs) {
+                    ForEach([5, 10, 20], id: \.self) { h in
+                        Chip(title: Text("\(h)h"), isSelected: firstGoalHours == h) {
+                            withAnimation(Motion.chip) { firstGoalHours = h }
+                        }
+                    }
+                }
+                Text("About \(DurationText.short(minutes: firstGoalHours * 60 / 4)) a week. You can change it any time.")
+                    .font(MiloType.caption)
+                    .foregroundStyle(Palette.inkTertiary)
+            }
+            Spacer()
+            VStack(spacing: Space.xs) {
+                Button("Make time for it") {
+                    goalFocused = false
+                    go(.routinesMorning)
+                }
+                .buttonStyle(InkPillButtonStyle())
+                .disabled(trimmed.isEmpty)
+                .opacity(trimmed.isEmpty ? 0.45 : 1)
+                Button("I'll decide later") {
+                    firstGoal = ""
+                    goalFocused = false
+                    go(.routinesMorning)
+                }
+                .buttonStyle(GhostButtonStyle())
+            }
+            .padding(.bottom, Space.l)
+        }
+        .padding(.top, Space.l)
+    }
+
     private var summaryStep: some View {
         VStack(alignment: .leading, spacing: Space.l) {
             Text("Your plan is ready, \(settings.displayName).")
@@ -468,9 +538,14 @@ struct OnboardingFlow: View {
                 .foregroundStyle(Palette.ink)
                 .padding(.top, Space.l)
             VStack(alignment: .leading, spacing: 0) {
-                timelineRow(icon: "play.fill", title: "Today", detail: "Your first focus session", last: false)
+                let goal = firstGoal.trimmingCharacters(in: .whitespacesAndNewlines)
+                if goal.isEmpty {
+                    timelineRow(icon: "play.fill", title: "Today", detail: "Your first focus session", last: false)
+                } else {
+                    timelineRow(icon: "play.fill", title: "Today", detail: "Your first focus session toward \(goal)", last: false)
+                }
                 timelineRow(icon: "diamond", title: "Day 3", detail: "A streak, and your first gem", last: false)
-                timelineRow(icon: "sparkles", title: "Day 7", detail: "A calm weekly review together", last: true)
+                timelineRow(icon: "sparkles", title: "Day 7", detail: "We look at where your hours went", last: true)
             }
             .padding(Space.m)
             .glassBackground()
@@ -515,6 +590,20 @@ struct OnboardingFlow: View {
             let option = routineOptions(part).first { $0.1 == parts[1] }
             TaskRepository.add(title: parts[1], emoji: option?.0 ?? "✨", color: option?.2 ?? .lavender, day: today,
                                timeOfDay: part, durationMinutes: nil, recurrence: .daily, in: context)
+        }
+        let goalTitle = firstGoal.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !goalTitle.isEmpty {
+            // The first goal + this week's matching priority, so Today and Focus can suggest it straight away.
+            let emoji = EmojiGuess.emoji(for: goalTitle)
+            let goal = MonthlyGoal(title: goalTitle, why: "", emoji: emoji, color: .butter,
+                                   month: cal.monthStart(containing: today), sortIndex: 0)
+            goal.targetMinutes = firstGoalHours * 60
+            context.insert(goal)
+            let priority = WeeklyPriority(title: goalTitle, emoji: emoji, color: .lavender,
+                                          weekStart: cal.weekStart(containing: Date()), sortIndex: 0)
+            priority.goal = goal
+            context.insert(priority)
+            try? context.save()
         }
         settings.lastWeeklyReview = cal.weekStart(containing: Date()).storageString
         settings.lastMonthlyReview = cal.monthStart(containing: today).storageString

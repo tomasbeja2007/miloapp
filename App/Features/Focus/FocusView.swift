@@ -12,12 +12,14 @@ struct FocusView: View {
     @Environment(\.modelContext) private var context
     @Query(sort: \FocusMode.sortIndex) private var modes: [FocusMode]
     @Query private var todaysTasks: [TaskItem]
+    @Query private var weekPriorities: [WeeklyPriority]
+    @Query private var monthGoals: [MonthlyGoal]
 
     @State private var minutes = AppSettings.shared.focusMinutes
     @State private var selectedModeID: UUID?
     @State private var hardMode = AppSettings.shared.focusHardMode
     @State private var blocksApps = true
-    @State private var linkedTaskID: UUID?
+    @State private var target: FocusTarget?
     @State private var selection = FamilyActivitySelection()
     @State private var showPicker = false
     @State private var showSounds = false
@@ -27,10 +29,16 @@ struct FocusView: View {
     @State private var editingBlock: BlockSchedule?
     @State private var creatingBlock = false
     @State private var showAuthPrimer = false
+    @State private var showAllBlockedInfo = false
 
     init() {
         let today = AppSettings.shared.calendar.day(Date()).storageString
         _todaysTasks = Query(filter: #Predicate<TaskItem> { $0.dayRaw == today && $0.isDone == false }, sort: \TaskItem.sortIndex)
+        let cal = AppSettings.shared.calendar
+        let week = cal.weekStart(containing: Date()).storageString
+        let month = cal.monthStart(containing: cal.day(Date())).storageString
+        _weekPriorities = Query(filter: #Predicate<WeeklyPriority> { $0.weekStartRaw == week }, sort: \WeeklyPriority.sortIndex)
+        _monthGoals = Query(filter: #Predicate<MonthlyGoal> { $0.monthRaw == month }, sort: \MonthlyGoal.sortIndex)
     }
 
     private var selectedMode: FocusMode? { modes.first { $0.id == selectedModeID } }
@@ -70,8 +78,17 @@ struct FocusView: View {
         .sheet(item: $editingBlock) { BlockEditor(block: $0) }
         .sheet(isPresented: $creatingBlock) { BlockEditor(block: nil) }
         .sheet(isPresented: $showAuthPrimer) { ScreenTimePrimerSheet() }
+        .alert("This mode rests every app", isPresented: $showAllBlockedInfo) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Everything pauses except your Always allowed apps. Change that list in Settings › Apps.")
+        }
         .onAppear(perform: setup)
-        .onChange(of: router.focusTaskID) { _, id in if let id { linkedTaskID = id } }
+        .onChange(of: router.focusTarget) { _, new in
+            guard let new else { return }
+            target = new
+            router.focusTarget = nil
+        }
         .onChange(of: modes.count) { _, _ in
             // Built-in modes arrive on the next @Query update after seeding on first launch.
             if selectedModeID == nil, let first = modes.first(where: { $0.name == String(localized: "Quick Sprint") }) ?? modes.first {
@@ -169,18 +186,34 @@ struct FocusView: View {
 
     private var options: some View {
         OptionGroup {
-            OptionRow(title: "Focusing on", systemImage: "checkmark.square", color: .lavender) {
+            OptionRow(title: "Focusing on", systemImage: "scope", color: .lavender,
+                      subtitle: targetSubtitle) {
                 Menu {
-                    Button("Nothing specific") { linkedTaskID = nil }
-                    ForEach(todaysTasks) { t in Button(t.emoji + " " + t.title) { linkedTaskID = t.id } }
+                    Button("Nothing specific") { target = nil }
+                    if !monthGoals.isEmpty {
+                        Section("This month's goals") {
+                            ForEach(monthGoals) { g in Button(g.emoji + " " + g.title) { target = .goal(g.id) } }
+                        }
+                    }
+                    if !weekPriorities.isEmpty {
+                        Section("This week's priorities") {
+                            ForEach(weekPriorities) { p in Button(p.emoji + " " + p.title) { target = .priority(p.id) } }
+                        }
+                    }
+                    if !todaysTasks.isEmpty {
+                        Section("Today's tasks") {
+                            ForEach(todaysTasks) { t in Button(t.emoji + " " + t.title) { target = .task(t.id) } }
+                        }
+                    }
                 } label: {
-                    ValueCapsule(text: linkedTaskTitle.map { Text(verbatim: $0) } ?? Text("Optional"))
+                    ValueCapsule(text: targetTitle.map { Text(verbatim: $0) } ?? Text("Optional"))
+                        .frame(maxWidth: 150, alignment: .trailing)
                 }
             }
             OptionRow(title: "Blocked apps", systemImage: "shield.lefthalf.filled", color: .mint) {
                 Button {
                     if !screenTime.isAuthorized { showAuthPrimer = true }
-                    else if selectedMode?.blocksEverything == true { }
+                    else if selectedMode?.blocksEverything == true { showAllBlockedInfo = true }
                     else { showPicker = true }
                 } label: {
                     ValueCapsule(text: blockedLabel)
@@ -208,9 +241,57 @@ struct FocusView: View {
         return n == 0 ? Text("Choose") : Text("^[\(n) app](inflect: true)")
     }
 
-    private var linkedTaskTitle: String? {
-        guard let id = linkedTaskID else { return nil }
-        return todaysTasks.first { $0.id == id }?.title ?? (try? context.fetch(FetchDescriptor<TaskItem>(predicate: #Predicate { $0.id == id })).first?.title)
+    private func task(_ id: UUID) -> TaskItem? {
+        todaysTasks.first { $0.id == id } ?? (try? context.fetch(FetchDescriptor<TaskItem>(predicate: #Predicate { $0.id == id })).first)
+    }
+
+    private func priority(_ id: UUID) -> WeeklyPriority? {
+        weekPriorities.first { $0.id == id } ?? (try? context.fetch(FetchDescriptor<WeeklyPriority>(predicate: #Predicate { $0.id == id })).first)
+    }
+
+    private func goal(_ id: UUID) -> MonthlyGoal? {
+        monthGoals.first { $0.id == id } ?? (try? context.fetch(FetchDescriptor<MonthlyGoal>(predicate: #Predicate { $0.id == id })).first)
+    }
+
+    private var targetTitle: String? {
+        switch target {
+        case .task(let id): return task(id)?.title
+        case .priority(let id): return priority(id)?.title
+        case .goal(let id): return goal(id)?.title
+        case nil: return nil
+        }
+    }
+
+    /// Where the hours will count: "Counts toward Finance" (the goal or priority above the target).
+    private var targetSubtitle: LocalizedStringKey? {
+        switch target {
+        case .task(let id):
+            guard let p = task(id)?.priority else { return nil }
+            return "Counts toward \(p.goal?.title ?? p.title)"
+        case .priority(let id):
+            guard let g = priority(id)?.goal else { return "Hours count toward this priority" }
+            return "Counts toward \(g.title)"
+        case .goal:
+            return "Hours count toward this goal"
+        case nil:
+            return monthGoals.isEmpty && weekPriorities.isEmpty ? nil : "Pick a goal to count the hours"
+        }
+    }
+
+    /// Resolves the target into the session's title and goal-hours attribution.
+    private func attribution() -> (taskID: UUID?, title: String?, priorityID: UUID?, goalID: UUID?) {
+        switch target {
+        case .task(let id):
+            let t = task(id)
+            return (id, t?.title, t?.priority?.id, t?.priority?.goal?.id)
+        case .priority(let id):
+            let p = priority(id)
+            return (nil, p?.title, p?.id, p?.goal?.id)
+        case .goal(let id):
+            return (nil, goal(id)?.title, nil, goal(id)?.id)
+        case nil:
+            return (nil, nil, nil, nil)
+        }
     }
 
     // MARK: Actions
@@ -221,7 +302,10 @@ struct FocusView: View {
             selectedModeID = first.id
         }
         selection = selectedMode.flatMap { $0.usesDistractingSelection ? nil : ScreenTime.decode($0.selectionData) } ?? screenTime.distracting
-        if let id = router.focusTaskID { linkedTaskID = id }
+        if let pending = router.focusTarget {
+            target = pending
+            router.focusTarget = nil
+        }
     }
 
     private func select(_ mode: FocusMode) {
@@ -247,6 +331,7 @@ struct FocusView: View {
 
     private func start() {
         let mode = selectedMode
+        let link = attribution()
         let config = FocusConfig(
             modeName: mode?.name ?? String(localized: "Focus"),
             modeEmoji: mode?.emoji ?? "🌿",
@@ -255,13 +340,14 @@ struct FocusView: View {
             blocksApps: blocking,
             blocksEverything: mode?.blocksEverything ?? false,
             selection: blocking ? selection : nil,
-            linkedTaskID: linkedTaskID,
-            linkedTaskTitle: linkedTaskTitle,
+            linkedTaskID: link.taskID,
+            linkedTaskTitle: link.title,
+            priorityID: link.priorityID,
+            goalID: link.goalID,
             sound: settings.focusSound)
         settings.focusMinutes = minutes
         Haptics.impact(1, style: .heavy)
         engine.start(config)
-        router.focusTaskID = nil
     }
 }
 

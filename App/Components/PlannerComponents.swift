@@ -401,18 +401,19 @@ struct MiloToggleStyle: ToggleStyle {
             withAnimation(Motion.chip) { configuration.isOn.toggle() }
             Haptics.selection()
         } label: {
-            HStack {
-                configuration.label
-                ZStack(alignment: configuration.isOn ? .trailing : .leading) {
-                    Capsule().fill(configuration.isOn ? Palette.on : Palette.hairline)
-                        .frame(width: 51, height: 31)
-                    Circle()
-                        .fill(configuration.isOn ? Palette.onInk : Color.white)
-                        .shadow(color: .black.opacity(0.15), radius: 3, y: 1)
-                        .frame(width: 27, height: 27)
-                        .padding(2)
-                }
+            // The label is never drawn: every Milo toggle sits in a row that already names it
+            // (custom styles ignore .labelsHidden(), which left "Block apps" squeezed beside the switch).
+            // VoiceOver still reads it through the accessibility representation below.
+            ZStack(alignment: configuration.isOn ? .trailing : .leading) {
+                Capsule().fill(configuration.isOn ? Palette.on : Palette.hairline)
+                    .frame(width: 51, height: 31)
+                Circle()
+                    .fill(configuration.isOn ? Palette.onInk : Color.white)
+                    .shadow(color: .black.opacity(0.15), radius: 3, y: 1)
+                    .frame(width: 27, height: 27)
+                    .padding(2)
             }
+            .contentShape(Capsule())
         }
         .buttonStyle(.plain)
         // Explicit .switch so the representation doesn't re-enter MiloToggleStyle.

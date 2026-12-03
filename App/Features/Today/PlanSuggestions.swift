@@ -9,6 +9,7 @@ struct PlanSuggestions: View {
     let calendar: MiloCalendar
 
     @Environment(AppSettings.self) private var settings
+    @Environment(AppRouter.self) private var router
     @Environment(\.modelContext) private var context
     @Query private var priorities: [WeeklyPriority]
     @Query private var goals: [MonthlyGoal]
@@ -102,11 +103,11 @@ struct PlanSuggestions: View {
         case .priority(let p):
             SuggestionRow(title: p.title, symbol: p.emoji, color: p.color,
                           subtitle: "This week's priority", subtitleSymbol: "sparkles",
-                          onAdd: { add(p) }, onDismiss: { dismiss(p.id) })
+                          onAdd: { add(p) }, onFocus: { router.openFocus(target: .priority(p.id)) }, onDismiss: { dismiss(p.id) })
         case .goal(let g):
             SuggestionRow(title: g.title, symbol: g.emoji, color: g.color,
                           subtitle: "This month's goal", subtitleSymbol: "leaf",
-                          onAdd: { add(g) }, onDismiss: { dismiss(g.id) })
+                          onAdd: { add(g) }, onFocus: { router.openFocus(target: .goal(g.id)) }, onDismiss: { dismiss(g.id) })
         }
     }
 
@@ -144,6 +145,7 @@ private struct SuggestionRow: View {
     var subtitle: LocalizedStringKey
     var subtitleSymbol: String
     var onAdd: () -> Void
+    var onFocus: () -> Void
     var onDismiss: () -> Void
 
     var body: some View {
@@ -162,6 +164,16 @@ private struct SuggestionRow: View {
             }
             .accessibilityElement(children: .combine)
             Spacer(minLength: Space.xs)
+            Button(action: onFocus) {
+                Image(systemName: "play.fill")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(Palette.ink)
+                    .frame(width: 36, height: 36)
+                    .background(Circle().fill(Palette.valueCapsule))
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text("Focus on \(title) now"))
             Button(action: onAdd) {
                 HStack(spacing: 4) {
                     Image(systemName: "plus").font(.system(size: 12, weight: .bold))

@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 import MiloCore
 
 /// Celebration after a finished session: Milo cheering, stats, streak, any new gem, Done / Another round.
@@ -7,7 +8,12 @@ struct SessionCompleteView: View {
     @Environment(FocusSessionEngine.self) private var engine
     @Environment(MilestoneService.self) private var milestones
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var context
     @State private var confetti = 0
+    /// Optional wrap-up: the user may mark what they worked on as done. Never required to leave.
+    @State private var markedDone = false
+    /// Gems earned by marking done here; revealed after the celebration closes.
+    @State private var earnedHere: [MilestoneID] = []
     @State private var mood: MiloMood = .proud
     @State private var appeared = false
 
@@ -23,9 +29,20 @@ struct SessionCompleteView: View {
                     Text("That's ^[\(summary.focusedMinutes) minute](inflect: true) of real focus.")
                         .font(MiloType.displayL)
                         .multilineTextAlignment(.center)
-                    Text("Nicely done.")
-                        .font(MiloType.callout)
-                        .foregroundStyle(Palette.duskTextSecondary)
+                    if let title = summary.towardTitle {
+                        Text("+\(DurationText.short(minutes: summary.focusedMinutes)) toward \(title)")
+                            .font(MiloType.headline)
+                            .multilineTextAlignment(.center)
+                        if let total = summary.towardTotalMinutes, total > summary.focusedMinutes {
+                            Text("\(DurationText.short(minutes: total)) on it so far.")
+                                .font(MiloType.callout)
+                                .foregroundStyle(Palette.duskTextSecondary)
+                        }
+                    } else {
+                        Text("Nicely done.")
+                            .font(MiloType.callout)
+                            .foregroundStyle(Palette.duskTextSecondary)
+                    }
                 }
                 .padding(.horizontal, Space.l)
                 HStack(spacing: Space.s) {
@@ -44,6 +61,29 @@ struct SessionCompleteView: View {
                     }
                     .padding(Space.m)
                     .glassBackground()
+                }
+                if let finishable {
+                    Button { markDone() } label: {
+                        HStack(spacing: Space.xs) {
+                            Image(systemName: markedDone ? "checkmark.circle.fill" : "circle")
+                                .font(.system(size: 18, weight: .medium))
+                                .contentTransition(.symbolEffect(.replace))
+                            Text(markedDone ? "Marked done" : finishable)
+                                .font(MiloType.body)
+                                .lineLimit(2)
+                                .multilineTextAlignment(.leading)
+                            Spacer(minLength: 0)
+                            if !markedDone {
+                                Text("Optional").font(MiloType.caption).foregroundStyle(Palette.duskTextSecondary)
+                            }
+                        }
+                        .padding(.horizontal, Space.m)
+                        .frame(minHeight: 52)
+                        .glassBackground(radius: Radius.row)
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(markedDone)
+                    .accessibilityHint(Text("Optional. You can also just tap Done."))
                 }
                 Spacer()
                 Button("Done") { close(again: false) }
@@ -68,10 +108,39 @@ struct SessionCompleteView: View {
         }
     }
 
+    /// "Finished Study?" when the session was on a task (or a priority) that isn't done yet.
+    private var finishable: LocalizedStringKey? {
+        if let id = summary.linkedTaskID,
+           let task = try? context.fetch(FetchDescriptor<TaskItem>(predicate: #Predicate { $0.id == id })).first {
+            if task.isDone && !markedDone { return nil }
+            return "Finished \(task.title)? Mark it done"
+        }
+        if let id = summary.priorityID,
+           let priority = try? context.fetch(FetchDescriptor<WeeklyPriority>(predicate: #Predicate { $0.id == id })).first {
+            if priority.manualDone && !markedDone { return nil }
+            return "Wrapped up \(priority.title) for the week? Mark it done"
+        }
+        return nil
+    }
+
+    private func markDone() {
+        if let id = summary.linkedTaskID,
+           let task = try? context.fetch(FetchDescriptor<TaskItem>(predicate: #Predicate { $0.id == id })).first {
+            TaskRepository.setDone(task, true)
+        } else if let id = summary.priorityID,
+                  let priority = try? context.fetch(FetchDescriptor<WeeklyPriority>(predicate: #Predicate { $0.id == id })).first {
+            priority.manualDone = true
+            MiloStore.save()
+        }
+        withAnimation(Motion.check) { markedDone = true }
+        Haptics.success()
+        earnedHere += MilestoneService.shared.evaluate(queueReveal: false)
+    }
+
     private func close(again: Bool) {
         let config = summary.config
         // Let the gem reveal follow once the celebration is gone.
-        milestones.pendingReveal.append(contentsOf: summary.newMilestones)
+        milestones.pendingReveal.append(contentsOf: summary.newMilestones + earnedHere)
         engine.dismissCompletion()
         dismiss()
         if again, let config {

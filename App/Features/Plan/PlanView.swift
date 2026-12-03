@@ -111,6 +111,8 @@ struct WeekPrioritiesSection: View {
     var onEdit: (WeeklyPriority) -> Void
     var onAdd: () -> Void
     @Query private var priorities: [WeeklyPriority]
+    @Query private var sessions: [FocusSession]
+    @Environment(AppRouter.self) private var router
     @State private var pulse = 0
 
     init(weekStart: DayKey, calendar: MiloCalendar, onEdit: @escaping (WeeklyPriority) -> Void, onAdd: @escaping () -> Void) {
@@ -157,8 +159,13 @@ struct WeekPrioritiesSection: View {
         .miloFeedback(.success, trigger: pulse)
     }
 
+    private var minutesByPriority: [UUID: Int] {
+        GoalHours.minutesByPriority(sessions.map { $0.attributed(calendar: calendar) })
+    }
+
     private func row(_ p: WeeklyPriority) -> some View {
         let progress = p.progress
+        let minutes = minutesByPriority[p.id] ?? 0
         return HStack(spacing: Space.s) {
             TaskSymbolView(symbol: p.emoji, color: p.color, size: 40)
             VStack(alignment: .leading, spacing: 8) {
@@ -174,6 +181,33 @@ struct WeekPrioritiesSection: View {
                         .foregroundStyle(Palette.inkSecondary)
                 }
                 ProgressBar(value: progress.fraction, tint: progress.isComplete ? Palette.success : Palette.progress)
+                if minutes > 0 || p.goal != nil {
+                    HStack(spacing: 4) {
+                        if minutes > 0 {
+                            Image(systemName: "timer").font(.system(size: 10, weight: .semibold))
+                            Text("\(DurationText.short(minutes: minutes)) focused")
+                        }
+                        if let goal = p.goal {
+                            if minutes > 0 { Text(verbatim: "·") }
+                            Text(verbatim: "\(goal.emoji) \(goal.title)").lineLimit(1)
+                        }
+                    }
+                    .font(MiloType.caption)
+                    .foregroundStyle(Palette.inkSecondary)
+                }
+            }
+            if !progress.isComplete {
+                Button { router.openFocus(target: .priority(p.id)) } label: {
+                    Image(systemName: "play.fill")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(Palette.ink)
+                        .frame(width: 32, height: 32)
+                        .background(Circle().fill(Palette.valueCapsule))
+                        .frame(width: 40, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("Focus on \(p.title)"))
             }
             Button {
                 withAnimation(Motion.check) { p.manualDone.toggle() }
@@ -193,6 +227,7 @@ struct WeekPrioritiesSection: View {
         .onTapGesture { onEdit(p) }
         .accessibilityElement(children: .combine)
         .accessibilityAction(named: Text("Edit")) { onEdit(p) }
+        .accessibilityAction(named: Text("Focus on this")) { router.openFocus(target: .priority(p.id)) }
     }
 }
 
@@ -204,6 +239,9 @@ struct MonthGoalsSection: View {
     var onEdit: (MonthlyGoal) -> Void
     var onAdd: () -> Void
     @Query private var goals: [MonthlyGoal]
+    @Query private var sessions: [FocusSession]
+    @Query private var allPriorities: [WeeklyPriority]
+    @Environment(AppRouter.self) private var router
 
     init(month: DayKey, calendar: MiloCalendar, onEdit: @escaping (MonthlyGoal) -> Void, onAdd: @escaping () -> Void) {
         self.month = month
@@ -237,16 +275,27 @@ struct MonthGoalsSection: View {
                            actionTitle: "Add a goal", action: onAdd)
                     .glassBackground()
             }
+            let minutes = minutesByGoal
             ForEach(goals) { goal in
-                Button { onEdit(goal) } label: { card(goal) }
-                    .buttonStyle(.plain)
+                card(goal, minutes: minutes[goal.id] ?? 0)
+                    .contentShape(RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
+                    .onTapGesture { onEdit(goal) }
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityAction(named: Text("Edit")) { onEdit(goal) }
             }
         }
     }
 
-    private func card(_ goal: MonthlyGoal) -> some View {
+    private var minutesByGoal: [UUID: Int] {
+        var links: [UUID: UUID] = [:]
+        for p in allPriorities { if let g = p.goal?.id { links[p.id] = g } }
+        return GoalHours.minutesByGoal(sessions.map { $0.attributed(calendar: calendar) }, priorityGoal: links)
+    }
+
+    private func card(_ goal: MonthlyGoal, minutes: Int) -> some View {
         let weeks = calendar.weekStarts(inMonthOf: month)
         let fed = Set(goal.priorities.map(\.weekStartRaw))
+        let hoursFraction = GoalHours.fraction(minutes: minutes, targetMinutes: goal.targetMinutes)
         return VStack(alignment: .leading, spacing: Space.s) {
             HStack(spacing: Space.s) {
                 TaskSymbolView(symbol: goal.emoji, color: goal.color, size: 40)
@@ -259,6 +308,38 @@ struct MonthGoalsSection: View {
                 Spacer()
                 ProgressRing(value: goal.progress, lineWidth: 5, tint: goal.isComplete ? Palette.success : Palette.progress)
                     .frame(width: 40, height: 40)
+            }
+            HStack(spacing: Space.s) {
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(spacing: 4) {
+                        Image(systemName: "timer").font(.system(size: 11, weight: .semibold))
+                        if let target = goal.targetMinutes, target > 0 {
+                            Text("\(DurationText.short(minutes: minutes)) of \(DurationText.short(minutes: target)) focused")
+                        } else if minutes > 0 {
+                            Text("\(DurationText.short(minutes: minutes)) focused")
+                        } else {
+                            Text("No focus hours yet")
+                        }
+                    }
+                    .font(MiloType.caption)
+                    .foregroundStyle(Palette.inkSecondary)
+                    if let hoursFraction {
+                        ProgressBar(value: hoursFraction, tint: hoursFraction >= 1 ? Palette.success : Palette.progress)
+                    }
+                }
+                Spacer(minLength: Space.xs)
+                if !goal.isComplete {
+                    Button { router.openFocus(target: .goal(goal.id)) } label: {
+                        Label("Focus", systemImage: "play.fill")
+                            .font(MiloType.chip)
+                            .foregroundStyle(Palette.inkPillText)
+                            .padding(.horizontal, 14)
+                            .frame(minHeight: 36)
+                            .background(Capsule().fill(Palette.inkPill))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text("Focus on \(goal.title)"))
+                }
             }
             HStack(spacing: 6) {
                 ForEach(Array(weeks.enumerated()), id: \.offset) { index, w in

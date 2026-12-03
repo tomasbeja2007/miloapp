@@ -4,7 +4,22 @@
     "%@ block until %@.": {
       "extractionState": "manual"
     },
+    "%@ focused": {
+      "extractionState": "manual"
+    },
     "%@ for the first year, then %@. Auto-renews until cancelled.": {
+      "extractionState": "manual"
+    },
+    "%@ hours": {
+      "extractionState": "manual"
+    },
+    "%@ of %@ focused": {
+      "extractionState": "manual"
+    },
+    "%@ of %@ went to your goals.": {
+      "extractionState": "manual"
+    },
+    "%@ on it so far.": {
       "extractionState": "manual"
     },
     "%@ starts in 10 minutes. Wrap up what you're on.": {
@@ -32,6 +47,9 @@
       "extractionState": "manual"
     },
     "%@/year": {
+      "extractionState": "manual"
+    },
+    "%@h": {
       "extractionState": "manual"
     },
     "%lld day streak": {
@@ -73,6 +91,9 @@
     "%lldh × 365 = %lld hours ÷ 24 ≈ %lld days. Based on your own estimate and 16 waking hours a day, not a study.": {
       "extractionState": "manual"
     },
+    "+%@ toward %@": {
+      "extractionState": "manual"
+    },
     "+5 min": {
       "extractionState": "manual"
     },
@@ -101,9 +122,6 @@
       "extractionState": "manual"
     },
     "8h+": {
-      "extractionState": "manual"
-    },
-    "A calm weekly review together": {
       "extractionState": "manual"
     },
     "A clear day.": {
@@ -151,6 +169,9 @@
     "About": {
       "extractionState": "manual"
     },
+    "About %@ a week. You can change it any time.": {
+      "extractionState": "manual"
+    },
     "About %lld days": {
       "extractionState": "manual"
     },
@@ -176,6 +197,9 @@
       "extractionState": "manual"
     },
     "Add a task": {
+      "extractionState": "manual"
+    },
+    "Add a widget": {
       "extractionState": "manual"
     },
     "Add as": {
@@ -325,6 +349,9 @@
     "Brown noise": {
       "extractionState": "manual"
     },
+    "Build a portfolio": {
+      "extractionState": "manual"
+    },
     "Butter": {
       "extractionState": "manual"
     },
@@ -413,6 +440,9 @@
       "extractionState": "manual"
     },
     "Couldn't reach the App Store. Check your connection and try again.": {
+      "extractionState": "manual"
+    },
+    "Counts toward %@": {
       "extractionState": "manual"
     },
     "Custom days": {
@@ -559,6 +589,9 @@
     "Every week": {
       "extractionState": "manual"
     },
+    "Everything pauses except your Always allowed apps. Change that list in Settings › Apps.": {
+      "extractionState": "manual"
+    },
     "Everything's done. Go enjoy the rest of today.": {
       "extractionState": "manual"
     },
@@ -571,6 +604,9 @@
     "Fifty hours. You've built something here.": {
       "extractionState": "manual"
     },
+    "Finish a piece": {
+      "extractionState": "manual"
+    },
     "Finish essay draft": {
       "extractionState": "manual"
     },
@@ -581,6 +617,9 @@
       "extractionState": "manual"
     },
     "Finish your first focus session.": {
+      "extractionState": "manual"
+    },
+    "Finished %@? Mark it done": {
       "extractionState": "manual"
     },
     "First Step": {
@@ -613,6 +652,21 @@
     "Focus minutes per day this week": {
       "extractionState": "manual"
     },
+    "Focus on %@": {
+      "extractionState": "manual"
+    },
+    "Focus on %@ now": {
+      "extractionState": "manual"
+    },
+    "Focus on this": {
+      "extractionState": "manual"
+    },
+    "Focus time to give it this month": {
+      "extractionState": "manual"
+    },
+    "Focus time you want to give it": {
+      "extractionState": "manual"
+    },
     "Focusing on": {
       "extractionState": "manual"
     },
@@ -622,13 +676,19 @@
     "Forest": {
       "extractionState": "manual"
     },
-    "Full access: planner, focus, blocks and gems.": {
+    "Full access: goals, focus hours, app blocking and your weekly review.": {
       "extractionState": "manual"
     },
     "Future you is rooting for you.": {
       "extractionState": "manual"
     },
     "Gates": {
+      "extractionState": "manual"
+    },
+    "Get fit": {
+      "extractionState": "manual"
+    },
+    "Give this month a goal and I'll show where your focus goes.": {
       "extractionState": "manual"
     },
     "Glass of water": {
@@ -644,6 +704,9 @@
       "extractionState": "manual"
     },
     "Good morning": {
+      "extractionState": "manual"
+    },
+    "Got it": {
       "extractionState": "manual"
     },
     "Got it.": {
@@ -697,6 +760,15 @@
     "Hold to leave": {
       "extractionState": "manual"
     },
+    "Hours count toward this goal": {
+      "extractionState": "manual"
+    },
+    "Hours count toward this priority": {
+      "extractionState": "manual"
+    },
+    "Hours this month": {
+      "extractionState": "manual"
+    },
     "How do you like to wind down?": {
       "extractionState": "manual"
     },
@@ -709,7 +781,10 @@
     "I really need to stop": {
       "extractionState": "manual"
     },
-    "I'll help you plan gently and protect your focus.": {
+    "I'll decide later": {
+      "extractionState": "manual"
+    },
+    "I'll help you spend your hours on what matters, and guard them from your phone.": {
       "extractionState": "manual"
     },
     "I'll remind you before your trial ends.": {
@@ -742,7 +817,10 @@
     "Keep going": {
       "extractionState": "manual"
     },
-    "Last month": {
+    "Keep your next task and a one-tap focus button on your Home Screen.": {
+      "extractionState": "manual"
+    },
+    "Last month · where your hours went": {
       "extractionState": "manual"
     },
     "Last thing.": {
@@ -751,7 +829,19 @@
     "Last week": {
       "extractionState": "manual"
     },
+    "Launch the product": {
+      "extractionState": "manual"
+    },
     "Lavender": {
+      "extractionState": "manual"
+    },
+    "Learn a language": {
+      "extractionState": "manual"
+    },
+    "Learn a new skill": {
+      "extractionState": "manual"
+    },
+    "Learn something new": {
       "extractionState": "manual"
     },
     "Length": {
@@ -821,6 +911,9 @@
       "extractionState": "manual"
     },
     "Make the bed": {
+      "extractionState": "manual"
+    },
+    "Make time for it": {
       "extractionState": "manual"
     },
     "Manage": {
@@ -994,6 +1087,9 @@
     "No duration": {
       "extractionState": "manual"
     },
+    "No focus hours yet": {
+      "extractionState": "manual"
+    },
     "No judgement. Phones are designed to be hard to put down.": {
       "extractionState": "manual"
     },
@@ -1015,6 +1111,9 @@
     "No surprises: you can manage or cancel anytime in Settings.": {
       "extractionState": "manual"
     },
+    "No target": {
+      "extractionState": "manual"
+    },
     "No trial": {
       "extractionState": "manual"
     },
@@ -1022,6 +1121,9 @@
       "extractionState": "manual"
     },
     "None": {
+      "extractionState": "manual"
+    },
+    "Not done": {
       "extractionState": "manual"
     },
     "Not now": {
@@ -1052,6 +1154,9 @@
       "extractionState": "manual"
     },
     "Notifications": {
+      "extractionState": "manual"
+    },
+    "OK": {
       "extractionState": "manual"
     },
     "Off": {
@@ -1087,7 +1192,13 @@
     "Optional": {
       "extractionState": "manual"
     },
+    "Optional. You can also just tap Done.": {
+      "extractionState": "manual"
+    },
     "Options": {
+      "extractionState": "manual"
+    },
+    "Other focus": {
       "extractionState": "manual"
     },
     "Outline": {
@@ -1114,6 +1225,9 @@
     "Pick a few. They'll become gentle daily tasks.": {
       "extractionState": "manual"
     },
+    "Pick one thing you want to make time for this month.": {
+      "extractionState": "manual"
+    },
     "Pick three. Five at most.": {
       "extractionState": "manual"
     },
@@ -1133,6 +1247,9 @@
       "extractionState": "manual"
     },
     "Planning ahead": {
+      "extractionState": "manual"
+    },
+    "Practise every week": {
       "extractionState": "manual"
     },
     "Press and hold to start a %lld minute session": {
@@ -1175,6 +1292,9 @@
       "extractionState": "manual"
     },
     "Read a book": {
+      "extractionState": "manual"
+    },
+    "Read more": {
       "extractionState": "manual"
     },
     "Reading": {
@@ -1264,6 +1384,9 @@
     "Screen time today": {
       "extractionState": "manual"
     },
+    "Search for Milo and pick a size.": {
+      "extractionState": "manual"
+    },
     "See all": {
       "extractionState": "manual"
     },
@@ -1276,10 +1399,16 @@
     "Sessions that block apps run for at least 15 minutes.": {
       "extractionState": "manual"
     },
+    "Set a goal": {
+      "extractionState": "manual"
+    },
     "Settings": {
       "extractionState": "manual"
     },
     "Seven days in a row. Milo is keeping this one somewhere safe.": {
+      "extractionState": "manual"
+    },
+    "Ship a big project": {
       "extractionState": "manual"
     },
     "Short walk": {
@@ -1318,6 +1447,9 @@
     "Small caps": {
       "extractionState": "manual"
     },
+    "So where should those hours go?": {
+      "extractionState": "manual"
+    },
     "Something new…": {
       "extractionState": "manual"
     },
@@ -1343,6 +1475,9 @@
       "extractionState": "manual"
     },
     "Start a session before 9am.": {
+      "extractionState": "manual"
+    },
+    "Start a session on a goal and it'll fill in here.": {
       "extractionState": "manual"
     },
     "Start focus": {
@@ -1399,10 +1534,19 @@
     "Study Time": {
       "extractionState": "manual"
     },
+    "Study for my exams": {
+      "extractionState": "manual"
+    },
     "Sunday": {
       "extractionState": "manual"
     },
     "System": {
+      "extractionState": "manual"
+    },
+    "Talk to customers": {
+      "extractionState": "manual"
+    },
+    "Tap Edit, then Add Widget.": {
       "extractionState": "manual"
     },
     "Task": {
@@ -1450,7 +1594,13 @@
     "This app is resting while you focus.": {
       "extractionState": "manual"
     },
+    "This mode rests every app": {
+      "extractionState": "manual"
+    },
     "This month's goal": {
+      "extractionState": "manual"
+    },
+    "This month's goals": {
       "extractionState": "manual"
     },
     "This month, I want to…": {
@@ -1462,7 +1612,13 @@
     "This week": {
       "extractionState": "manual"
     },
+    "This week · %@ focused": {
+      "extractionState": "manual"
+    },
     "This week's emergency unlock has been used.": {
+      "extractionState": "manual"
+    },
+    "This week's priorities": {
       "extractionState": "manual"
     },
     "This week's priority": {
@@ -1480,6 +1636,9 @@
     "Today": {
       "extractionState": "manual"
     },
+    "Today's tasks": {
+      "extractionState": "manual"
+    },
     "Today's tasks, checkable from your Home Screen.": {
       "extractionState": "manual"
     },
@@ -1487,6 +1646,9 @@
       "extractionState": "manual"
     },
     "Touch Grass": {
+      "extractionState": "manual"
+    },
+    "Touch and hold an empty spot on your Home Screen.": {
       "extractionState": "manual"
     },
     "Trial ends %@": {
@@ -1526,6 +1688,9 @@
       "extractionState": "manual"
     },
     "Wake up gently": {
+      "extractionState": "manual"
+    },
+    "We look at where your hours went": {
       "extractionState": "manual"
     },
     "Week": {
@@ -1585,6 +1750,9 @@
     "What's one thing that would make it count?": {
       "extractionState": "manual"
     },
+    "Where your hours went": {
+      "extractionState": "manual"
+    },
     "Which apps pull you away the most?": {
       "extractionState": "manual"
     },
@@ -1606,6 +1774,9 @@
     "Workout": {
       "extractionState": "manual"
     },
+    "Wrapped up %@ for the week? Mark it done": {
+      "extractionState": "manual"
+    },
     "You can't end early": {
       "extractionState": "manual"
     },
@@ -1625,6 +1796,9 @@
       "extractionState": "manual"
     },
     "Your first focus session": {
+      "extractionState": "manual"
+    },
+    "Your first focus session toward %@": {
       "extractionState": "manual"
     },
     "Your free week ends in 2 days": {

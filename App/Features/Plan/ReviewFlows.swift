@@ -98,10 +98,14 @@ struct WeeklyReviewFlow: View {
                 StatTile(value: "\(stats.tasksDoneThisWeek)", label: "done")
                 StatTile(value: "\(done.count)", label: "priorities")
             }
-            ForEach(done) { p in
-                Label(p.title, systemImage: "checkmark.circle.fill")
-                    .font(MiloType.body)
-                    .foregroundStyle(Palette.success)
+            if !lastWeekPriorities.isEmpty {
+                let minutes = GoalHours.minutesByPriority(GoalHoursService.attributed(context: context, calendar: calendar))
+                Text("Where your hours went").microStyle().foregroundStyle(Palette.inkSecondary)
+                VStack(spacing: Space.xs) {
+                    ForEach(lastWeekPriorities) { p in
+                        HoursLine(emoji: p.emoji, title: p.title, minutes: minutes[p.id] ?? 0, isComplete: p.progress.isComplete)
+                    }
+                }
             }
         }
     }
@@ -231,11 +235,14 @@ struct MonthlyReviewFlow: View {
                 if lastGoals.isEmpty {
                     Text("A fresh start. No catching up needed.").font(MiloType.callout).foregroundStyle(Palette.inkSecondary)
                 } else {
-                    Text("Last month").microStyle().foregroundStyle(Palette.inkSecondary)
-                    ForEach(lastGoals) { g in
-                        Label(g.title, systemImage: g.isComplete ? "checkmark.circle.fill" : "circle.dashed")
-                            .font(MiloType.body)
-                            .foregroundStyle(g.isComplete ? Palette.success : Palette.inkSecondary)
+                    Text("Last month · where your hours went").microStyle().foregroundStyle(Palette.inkSecondary)
+                    let minutes = GoalHours.minutesByGoal(GoalHoursService.attributed(context: context, calendar: calendar),
+                                                          priorityGoal: GoalHoursService.priorityGoalLinks(context: context))
+                    VStack(spacing: Space.xs) {
+                        ForEach(lastGoals) { g in
+                            HoursLine(emoji: g.emoji, title: g.title, minutes: minutes[g.id] ?? 0, isComplete: g.isComplete,
+                                      target: g.targetMinutes)
+                        }
                     }
                 }
             } else {
@@ -282,6 +289,42 @@ struct MonthlyReviewFlow: View {
         settings.lastMonthlyReview = month.storageString
         MiloStore.save()
         dismiss()
+    }
+}
+
+/// "📚 Finance · 2h 15m ✓" — a review line showing time given to a priority or goal.
+struct HoursLine: View {
+    var emoji: String
+    var title: String
+    var minutes: Int
+    var isComplete: Bool
+    var target: Int? = nil
+
+    var body: some View {
+        HStack(spacing: Space.s) {
+            Text(verbatim: emoji).font(.system(size: 20))
+            Text(verbatim: title)
+                .font(MiloType.body)
+                .foregroundStyle(Palette.ink)
+                .lineLimit(2)
+            Spacer(minLength: Space.xs)
+            Group {
+                if let target, target > 0 {
+                    Text("\(DurationText.short(minutes: minutes)) / \(DurationText.short(minutes: target))")
+                } else {
+                    Text(verbatim: DurationText.short(minutes: minutes))
+                }
+            }
+            .font(MiloType.count)
+            .foregroundStyle(Palette.inkSecondary)
+            Image(systemName: isComplete ? "checkmark.circle.fill" : "circle.dashed")
+                .foregroundStyle(isComplete ? Palette.success : Palette.inkTertiary)
+                .accessibilityLabel(Text(isComplete ? "Done" : "Not done"))
+        }
+        .padding(.horizontal, Space.m)
+        .frame(minHeight: 48)
+        .glassBackground(radius: Radius.row)
+        .accessibilityElement(children: .combine)
     }
 }
 

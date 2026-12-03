@@ -35,6 +35,7 @@ struct MiloTabView: View {
                     }
                     hero
                     stats
+                    HoursWentCard(calendar: calendar)
                     chart
                     screenTimeCard
                     gems

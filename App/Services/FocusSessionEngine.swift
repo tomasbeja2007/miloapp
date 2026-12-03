@@ -5,6 +5,13 @@ import ActivityKit
 import FamilyControls
 import MiloCore
 
+/// What a session is for: a task, a weekly priority or a monthly goal ("Focusing on").
+enum FocusTarget: Hashable {
+    case task(UUID)
+    case priority(UUID)
+    case goal(UUID)
+}
+
 /// What the user chose on the focus setup screen.
 struct FocusConfig {
     var modeName: String
@@ -16,6 +23,9 @@ struct FocusConfig {
     var selection: FamilyActivitySelection?
     var linkedTaskID: UUID?
     var linkedTaskTitle: String?
+    /// Goal-hours attribution (resolved from the target when the session starts).
+    var priorityID: UUID? = nil
+    var goalID: UUID? = nil
     var sound: FocusSound
 }
 
@@ -28,6 +38,12 @@ struct SessionSummary: Identifiable {
     var modeName: String
     var blockedCount: Int
     var config: FocusConfig?
+    /// "+25 min toward Finance": what the session was for and its running total.
+    var towardTitle: String? = nil
+    var towardTotalMinutes: Int? = nil
+    /// Offered (never required) on the celebration screen: mark the linked task or priority done.
+    var linkedTaskID: UUID? = nil
+    var priorityID: UUID? = nil
 }
 
 /// Owns the running session. All timing is derived from stored Dates (SessionClock), never a ticking counter,
@@ -103,6 +119,8 @@ final class FocusSessionEngine {
                                   modeEmoji: config.modeEmoji, hardMode: new.hardMode)
         record.linkedTaskID = config.linkedTaskID
         record.linkedTaskTitle = config.linkedTaskTitle
+        record.priorityID = config.priorityID
+        record.goalID = config.goalID
         record.blockedCount = config.selection.map(SelectionVault.count) ?? 0
         MiloStore.context.insert(record)
         try? MiloStore.context.save()
@@ -173,9 +191,15 @@ final class FocusSessionEngine {
         let cal = AppSettings.shared.calendar
         let new = MilestoneService.shared.evaluate(queueReveal: false)
         let streak = StatsService.quick(context: MiloStore.context, calendar: cal).streak
+        let config = lastConfig
+        // Read from the saved record so a session that ended while the app was closed still credits its goal.
+        let toward = GoalHoursService.toward(sessionID: s.id, context: MiloStore.context, calendar: cal)
         completion = SessionSummary(focusedMinutes: max(1, Int((s.clock.elapsedFocus(at: end) / 60).rounded())),
                                     streak: streak, newMilestones: new, modeName: s.modeName,
-                                    blockedCount: lastConfig?.selection.map(SelectionVault.count) ?? 0, config: lastConfig)
+                                    blockedCount: config?.selection.map(SelectionVault.count) ?? 0, config: config,
+                                    towardTitle: toward?.title, towardTotalMinutes: toward?.minutes,
+                                    linkedTaskID: config?.linkedTaskID ?? GoalHoursService.record(sessionID: s.id, context: MiloStore.context)?.linkedTaskID,
+                                    priorityID: toward?.priorityID)
         Haptics.success()
     }
 

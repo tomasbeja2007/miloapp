@@ -167,6 +167,8 @@ final class MonthlyGoal {
     var manualDone: Bool = false
     var sortIndex: Int = 0
     var createdAt: Date = Date()
+    /// Optional "hours I want to give this" for the month, in minutes.
+    var targetMinutes: Int?
 
     @Relationship(deleteRule: .nullify, inverse: \WeeklyPriority.goal)
     var priorities: [WeeklyPriority] = []
@@ -245,6 +247,9 @@ final class FocusSession {
     var pauses: Int = 0
     var focusedSeconds: Double = 0
     var blockedCount: Int = 0
+    /// What the time went toward (added for goal hours; optional so existing stores migrate lightly).
+    var priorityID: UUID?
+    var goalID: UUID?
 
     init(id: UUID, startedAt: Date, plannedEnd: Date, modeName: String, modeEmoji: String, hardMode: Bool) {
         self.id = id
@@ -256,6 +261,10 @@ final class FocusSession {
     }
 
     var focusedMinutes: Int { Int((focusedSeconds / 60).rounded()) }
+
+    func attributed(calendar: MiloCalendar) -> AttributedFocus {
+        AttributedFocus(seconds: focusedSeconds, day: calendar.day(startedAt), priorityID: priorityID, goalID: goalID)
+    }
 }
 
 /// Recurring blocking schedule ("Study Time · Mon–Fri · 09:00–12:00").

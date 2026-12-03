@@ -122,7 +122,7 @@ struct PriorityEditor: View {
     }
 }
 
-/// Create / edit a monthly goal: title, why, emoji, colour, done.
+/// Create / edit a monthly goal: title, why, emoji, colour, hours target, done.
 struct GoalEditor: View {
     let goal: MonthlyGoal?
     let month: DayKey
@@ -133,6 +133,7 @@ struct GoalEditor: View {
     @State private var why = ""
     @State private var emoji = "🌱"
     @State private var color: ColorKey = .butter
+    @State private var targetHours: Int?
     @State private var done = false
     @State private var confirmDelete = false
 
@@ -153,6 +154,17 @@ struct GoalEditor: View {
                     .glassBackground()
                 EmojiColorPicker(emoji: $emoji, color: $color)
                 OptionGroup {
+                    OptionRow(title: "Hours this month", systemImage: "timer", color: .lavender,
+                              subtitle: "Focus time you want to give it") {
+                        Menu {
+                            Button("No target") { targetHours = nil }
+                            ForEach(GoalHours.targetChoicesHours, id: \.self) { h in
+                                Button("\(h) hours") { targetHours = h }
+                            }
+                        } label: {
+                            ValueCapsule(text: targetHours.map { Text("\($0)h") } ?? Text("No target"))
+                        }
+                    }
                     OptionRow(title: "Done", systemImage: "checkmark", color: .mint, subtitle: "Mark the goal complete") {
                         Toggle("Done", isOn: $done).labelsHidden().toggleStyle(MiloToggleStyle())
                     }
@@ -190,6 +202,7 @@ struct GoalEditor: View {
             why = goal.why
             emoji = goal.emoji
             color = goal.color
+            targetHours = goal.targetMinutes.map { $0 / 60 }
             done = goal.manualDone
         }
         .confirmationDialog("Delete this goal?", isPresented: $confirmDelete, titleVisibility: .visible) {
@@ -217,6 +230,7 @@ struct GoalEditor: View {
         target.why = why.trimmingCharacters(in: .whitespacesAndNewlines)
         target.emoji = emoji
         target.color = color
+        target.targetMinutes = targetHours.map { $0 * 60 }
         target.manualDone = done
         MiloStore.save()
         MilestoneService.shared.evaluate()

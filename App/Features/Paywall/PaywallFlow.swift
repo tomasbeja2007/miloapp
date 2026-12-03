@@ -99,7 +99,7 @@ struct PaywallFlow: View {
 
     private var timeline: some View {
         VStack(alignment: .leading, spacing: 0) {
-            timelineRow(icon: "checkmark", title: "Today", detail: "Full access: planner, focus, blocks and gems.", last: false)
+            timelineRow(icon: "checkmark", title: "Today", detail: "Full access: goals, focus hours, app blocking and your weekly review.", last: false)
             timelineRow(icon: "bell", title: "Day 5", detail: "I'll remind you before your trial ends.", last: false)
             timelineRow(icon: "sparkles", title: "Day 7", detail: "Billing starts. Cancel anytime before.", last: true)
         }

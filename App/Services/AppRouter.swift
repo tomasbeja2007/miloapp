@@ -15,8 +15,8 @@ final class AppRouter {
     var showQuickAdd = false
     /// Day + part of day to pre-fill quick add (from a group's dashed add row).
     var quickAddPreset: QuickAddPreset?
-    /// A task to pre-link on the focus setup screen.
-    var focusTaskID: UUID?
+    /// What to pre-select as "Focusing on" on the focus setup screen.
+    var focusTarget: FocusTarget?
     var showWeeklyReview = false
     var showMonthlyReview = false
 
@@ -26,7 +26,11 @@ final class AppRouter {
     }
 
     func openFocus(taskID: UUID? = nil) {
-        focusTaskID = taskID
+        openFocus(target: taskID.map(FocusTarget.task))
+    }
+
+    func openFocus(target: FocusTarget?) {
+        focusTarget = target
         tab = .focus
     }
 

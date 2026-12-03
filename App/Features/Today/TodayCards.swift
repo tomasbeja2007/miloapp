@@ -9,6 +9,8 @@ struct TodayCards: View {
     @Environment(ScreenTime.self) private var screenTime
     @Query private var priorities: [WeeklyPriority]
     @Query private var blocks: [BlockSchedule]
+    @Query private var sessions: [FocusSession]
+    @State private var showWidgetHelp = false
 
     init() {
         let week = AppSettings.shared.calendar.weekStart(containing: Date()).storageString
@@ -45,6 +47,11 @@ struct TodayCards: View {
             }
             .scrollTargetBehavior(.viewAligned)
             .scrollClipDisabled()
+        }
+        .sheet(isPresented: $showWidgetHelp) {
+            WidgetHelpSheet {
+                withAnimation(Motion.screen) { settings.dismissedNudges.append(Nudge.widget.rawValue) }
+            }
         }
     }
 
@@ -106,6 +113,13 @@ struct TodayCards: View {
         }
     }
 
+    /// Focus minutes this week that went toward this week's priorities.
+    private var weekPriorityMinutes: Int {
+        let ids = Set(priorities.map(\.id))
+        let byPriority = GoalHours.minutesByPriority(sessions.map { $0.attributed(calendar: settings.calendar) })
+        return byPriority.filter { ids.contains($0.key) }.map(\.value).reduce(0, +)
+    }
+
     private var prioritiesCard: some View {
         let done = priorities.filter { $0.progress.isComplete }.count
         let avg = priorities.map { $0.progress.fraction }.reduce(0, +) / Double(max(1, priorities.count))
@@ -123,7 +137,18 @@ struct TodayCards: View {
                         .foregroundStyle(ColorKey.lavender.text)
                 }
                 Spacer(minLength: 0)
-                Text("This week").font(MiloType.caption).foregroundStyle(ColorKey.lavender.text)
+                let minutes = weekPriorityMinutes
+                Group {
+                    if minutes > 0 {
+                        Text("This week · \(DurationText.short(minutes: minutes)) focused")
+                    } else {
+                        Text("This week")
+                    }
+                }
+                .font(MiloType.caption)
+                .foregroundStyle(ColorKey.lavender.text)
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
                 Text("Priorities").font(MiloType.headline).foregroundStyle(Palette.ink)
                 ProgressBar(value: avg)
             }
@@ -183,7 +208,7 @@ struct TodayCards: View {
         case .apps, .block:
             router.tab = .focus
         case .widget:
-            withAnimation(Motion.screen) { settings.dismissedNudges.append(Nudge.widget.rawValue) }
+            showWidgetHelp = true
         }
     }
 }
@@ -203,6 +228,56 @@ enum RelativeSpanText {
         case .minutes: return Text("Starts in \(span.value)m")
         case .hours: return Text("Starts in \(span.value)h")
         case .days: return Text("Starts in \(span.value)d")
+        }
+    }
+}
+
+/// How to add Milo to the Home Screen (apps can't add widgets themselves).
+struct WidgetHelpSheet: View {
+    var onDone: () -> Void
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.l) {
+            SheetHeader(title: "Add a widget", onClose: { dismiss() })
+            HStack(spacing: Space.s) {
+                MiloView(mood: .wave, size: 64)
+                Text("Keep your next task and a one-tap focus button on your Home Screen.")
+                    .font(MiloType.callout)
+                    .foregroundStyle(Palette.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            VStack(alignment: .leading, spacing: Space.m) {
+                step(1, "Touch and hold an empty spot on your Home Screen.")
+                step(2, "Tap Edit, then Add Widget.")
+                step(3, "Search for Milo and pick a size.")
+            }
+            .padding(Space.m)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .glassBackground()
+            Spacer(minLength: 0)
+            Button("Got it") {
+                onDone()
+                dismiss()
+            }
+            .buttonStyle(InkPillButtonStyle())
+        }
+        .padding(Space.margin)
+        .background(OrbGlowBackground())
+        .miloSheet([.medium, .large])
+    }
+
+    private func step(_ n: Int, _ text: LocalizedStringKey) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: Space.s) {
+            Text(verbatim: "\(n)")
+                .font(MiloType.count)
+                .foregroundStyle(ColorKey.peach.text)
+                .frame(width: 26, height: 26)
+                .background(Circle().fill(ColorKey.peach.background))
+            Text(text)
+                .font(MiloType.body)
+                .foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 }

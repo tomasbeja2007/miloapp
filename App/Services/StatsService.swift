@@ -100,6 +100,52 @@ enum StatsService {
     }
 }
 
+/// Goal hours: where focus time went, per weekly priority and monthly goal (maths in MiloCore.GoalHours).
+enum GoalHoursService {
+    struct Toward {
+        var title: String
+        var minutes: Int
+        var priorityID: UUID?
+        var linkedTaskID: UUID?
+    }
+
+    static func attributed(context: ModelContext, calendar: MiloCalendar) -> [AttributedFocus] {
+        StatsService.sessions(context: context).map { $0.attributed(calendar: calendar) }
+    }
+
+    /// Current priority → goal links.
+    static func priorityGoalLinks(context: ModelContext) -> [UUID: UUID] {
+        let all = (try? context.fetch(FetchDescriptor<WeeklyPriority>())) ?? []
+        var links: [UUID: UUID] = [:]
+        for p in all { if let g = p.goal?.id { links[p.id] = g } }
+        return links
+    }
+
+    /// What a finished session counted toward, with its running total ("1h 15m on it so far").
+    static func record(sessionID: UUID, context: ModelContext) -> FocusSession? {
+        let descriptor = FetchDescriptor<FocusSession>(predicate: #Predicate { $0.id == sessionID })
+        return try? context.fetch(descriptor).first
+    }
+
+    static func toward(sessionID: UUID, context: ModelContext, calendar: MiloCalendar) -> Toward? {
+        guard let record = record(sessionID: sessionID, context: context) else { return nil }
+        let sessions = attributed(context: context, calendar: calendar)
+        if let pid = record.priorityID {
+            let pd = FetchDescriptor<WeeklyPriority>(predicate: #Predicate { $0.id == pid })
+            guard let priority = try? context.fetch(pd).first else { return nil }
+            return Toward(title: priority.title, minutes: GoalHours.minutesByPriority(sessions)[pid] ?? 0,
+                          priorityID: pid, linkedTaskID: record.linkedTaskID)
+        }
+        if let gid = record.goalID {
+            let gd = FetchDescriptor<MonthlyGoal>(predicate: #Predicate { $0.id == gid })
+            guard let goal = try? context.fetch(gd).first else { return nil }
+            let minutes = GoalHours.minutesByGoal(sessions, priorityGoal: priorityGoalLinks(context: context))[gid] ?? 0
+            return Toward(title: goal.title, minutes: minutes, priorityID: nil, linkedTaskID: record.linkedTaskID)
+        }
+        return nil
+    }
+}
+
 struct DayMinutes: Identifiable, Hashable {
     var day: DayKey
     var minutes: Int

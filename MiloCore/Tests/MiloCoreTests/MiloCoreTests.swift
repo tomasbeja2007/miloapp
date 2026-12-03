@@ -443,3 +443,51 @@ private func day(_ y: Int, _ m: Int, _ d: Int) -> DayKey { DayKey(year: y, month
         #expect(ScreenTimeNames.blockID(fromActivity: ScreenTimeNames.blockActivity(id)) == id)
     }
 }
+
+// MARK: - Goal hours
+
+@Suite struct GoalHoursTests {
+    let finance = UUID(), study = UUID(), goalMoney = UUID(), goalOther = UUID()
+
+    @Test func minutesRollUpPerPriority() {
+        let sessions = [
+            AttributedFocus(seconds: 25 * 60, day: day(2026, 12, 2), priorityID: finance),
+            AttributedFocus(seconds: 50 * 60, day: day(2026, 12, 3), priorityID: finance),
+            AttributedFocus(seconds: 30 * 60, day: day(2026, 12, 3), priorityID: study),
+            AttributedFocus(seconds: 10 * 60, day: day(2026, 12, 3)),
+        ]
+        let m = GoalHours.minutesByPriority(sessions)
+        #expect(m[finance] == 75)
+        #expect(m[study] == 30)
+        #expect(m.count == 2)
+    }
+
+    @Test func goalUsesCurrentPriorityLinkThenRecordedGoal() {
+        let sessions = [
+            // Priority linked to a goal after the session ran: still counts toward the goal.
+            AttributedFocus(seconds: 60 * 60, day: day(2026, 12, 2), priorityID: finance),
+            // Focus straight on a goal.
+            AttributedFocus(seconds: 30 * 60, day: day(2026, 12, 2), goalID: goalMoney),
+            // Recorded goal, but the priority now feeds another goal: the current link wins.
+            AttributedFocus(seconds: 15 * 60, day: day(2026, 12, 2), priorityID: study, goalID: goalMoney),
+            AttributedFocus(seconds: 20 * 60, day: day(2026, 12, 2)),
+        ]
+        let links = [finance: goalMoney, study: goalOther]
+        let g = GoalHours.minutesByGoal(sessions, priorityGoal: links)
+        #expect(g[goalMoney] == 90)
+        #expect(g[goalOther] == 15)
+        #expect(GoalHours.otherMinutes(sessions, goals: [goalMoney], priorityGoal: links) == 35)
+    }
+
+    @Test func filterAndTargets() {
+        let sessions = [
+            AttributedFocus(seconds: 600, day: day(2026, 11, 30), goalID: goalMoney),
+            AttributedFocus(seconds: 600, day: day(2026, 12, 1), goalID: goalMoney),
+        ]
+        #expect(GoalHours.filter(sessions, from: day(2026, 12, 1), through: day(2026, 12, 31)).count == 1)
+        #expect(GoalHours.fraction(minutes: 300, targetMinutes: 600) == 0.5)
+        #expect(GoalHours.fraction(minutes: 900, targetMinutes: 600) == 1)
+        #expect(GoalHours.fraction(minutes: 10, targetMinutes: nil) == nil)
+        #expect(GoalHours.fraction(minutes: 10, targetMinutes: 0) == nil)
+    }
+}
