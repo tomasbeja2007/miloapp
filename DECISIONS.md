@@ -41,3 +41,6 @@
 - Intents that run with the app in the background (e.g. “+5 min”) hydrate the running session from the App Group before acting.
 - At launch, a calm Milo hold screen shows while StoreKit confirms entitlements (≤ 3 s), so subscribers never see the paywall flash.
 - Identifiers and the release checklist are in `docs/Milo-Identifiers-and-Checklist.pdf` (source: `docs/identifiers.html`).
+
+## Today: plan suggestions
+- Today (and future days) shows "Milo suggests": up to 3 open weekly priorities / monthly goals with nothing on that day yet. Add creates an Anytime task (linked to the priority; goals match by title since tasks have no goal relation). ✕ hides it for that day only.

@@ -82,6 +82,10 @@ struct TodayView: View {
                         CarryOverCard(count: carryOver.count, bring: bringCarryOver, letGo: letGoCarryOver)
                             .transition(.move(edge: .top).combined(with: .opacity))
                     }
+                    if selectedDay >= today {
+                        PlanSuggestions(day: selectedDay, calendar: calendar)
+                            .id(selectedDay)
+                    }
                     DayTaskList(day: selectedDay, calendar: calendar, onEdit: { editingTask = $0 }, onGroupFinished: groupFinished)
                         .id(selectedDay)
                 }

@@ -31,6 +31,7 @@ final class AppSettings {
         static let lastCarryOverPrompt = "milo.carryOver.lastPrompt"
         static let downsellShown = "milo.paywall.downsellShown"
         static let dismissedNudges = "milo.today.dismissedNudges"
+        static let dismissedSuggestions = "milo.today.dismissedSuggestions"
         static let debugBypassPaywall = "milo.debug.bypassPaywall"
         static let lastSeenMilestoneCheck = "milo.milestones.lastCheck"
     }
@@ -78,6 +79,8 @@ final class AppSettings {
     var lastCarryOverPrompt: String { didSet { defaults.set(lastCarryOverPrompt, forKey: Keys.lastCarryOverPrompt) } }
     var downsellShown: Bool { didSet { defaults.set(downsellShown, forKey: Keys.downsellShown) } }
     var dismissedNudges: [String] { didSet { defaults.set(dismissedNudges, forKey: Keys.dismissedNudges) } }
+    /// "yyyy-MM-dd|<uuid>" — plan suggestions waved off for a given day.
+    var dismissedSuggestions: [String] { didSet { defaults.set(dismissedSuggestions, forKey: Keys.dismissedSuggestions) } }
     var debugBypassPaywall: Bool { didSet { defaults.set(debugBypassPaywall, forKey: Keys.debugBypassPaywall) } }
 
     init(defaults: UserDefaults = .standard) {
@@ -104,6 +107,7 @@ final class AppSettings {
         lastCarryOverPrompt = defaults.string(forKey: Keys.lastCarryOverPrompt) ?? ""
         downsellShown = defaults.bool(forKey: Keys.downsellShown)
         dismissedNudges = defaults.stringArray(forKey: Keys.dismissedNudges) ?? []
+        dismissedSuggestions = defaults.stringArray(forKey: Keys.dismissedSuggestions) ?? []
         debugBypassPaywall = defaults.bool(forKey: Keys.debugBypassPaywall)
     }
 
