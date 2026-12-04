@@ -52,8 +52,8 @@ judgment calls in `DECISIONS.md`, risks in `KNOWN_RISKS.md`, visual spec in `DES
   inconsistent radii, gradients everywhere, emoji overload.
 - Voice: Milo is warm, brief, second person, few exclamation marks, **never guilt**, no productivity-bro tone.
   All copy original — never copied from Opal or Tiimo. No made-up statistics.
-- Milo the mascot: ORIGINAL pearly pebble-creature with iridescent opal sheen, kind eyes, rosy cheeks,
-  stubby arms, a sprout on his head that grows leaves with the streak. Not a purple blob with sunglasses.
+- Milo the mascot (v2): ORIGINAL round, mochi-soft pearl (pearl white, warm cream base, faint opal tint), dot eyes,
+  rosy cheeks, little round side nubs; the streak shows as soft gold rays → glow (no sprout). Not a purple blob with sunglasses.
   `MiloView(mood:size:)` from Shapes/Paths; moods: idle, happy, cheering, proud, sleepy, meditating, curious,
   wave, supportive.
 

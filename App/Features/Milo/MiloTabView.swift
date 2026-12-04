@@ -122,13 +122,21 @@ struct MiloTabView: View {
                 Text("This week").font(MiloType.caption).foregroundStyle(Palette.inkSecondary)
             }
             let data = week?.minutesPerDay ?? []
+            // Fixed scale: the week's busiest day, but never less than an hour, so one short session
+            // doesn't fill the chart. Explicit yStart/yEnd keeps the track and the bar from stacking.
+            let scaleMax = Double(FocusChartScale.maximum(for: data.map(\.minutes)))
             Chart(data) { item in
-                BarMark(x: .value("Day", item.day.date(in: calendar.calendar), unit: .day),
-                        y: .value("Minutes", max(item.minutes, 2)))
-                    .foregroundStyle(LinearGradient(colors: [Palette.progress, Palette.progress.opacity(0.55)], startPoint: .top, endPoint: .bottom))
+                let x = item.day.date(in: calendar.calendar)
+                BarMark(x: .value("Day", x, unit: .day), yStart: .value("Start", 0), yEnd: .value("Track", scaleMax))
+                    .foregroundStyle(Palette.hairline)
                     .cornerRadius(8, style: .continuous)
-                    .opacity(item.minutes == 0 ? 0.35 : 1)
+                if item.minutes > 0 {
+                    BarMark(x: .value("Day", x, unit: .day), yStart: .value("Start", 0), yEnd: .value("Minutes", Double(item.minutes)))
+                        .foregroundStyle(LinearGradient(colors: [Palette.progress, Palette.progress.opacity(0.55)], startPoint: .top, endPoint: .bottom))
+                        .cornerRadius(8, style: .continuous)
+                }
             }
+            .chartYScale(domain: 0...scaleMax)
             .chartXAxis {
                 AxisMarks(values: .stride(by: .day)) { _ in
                     AxisValueLabel(format: .dateTime.weekday(.narrow), centered: true)
@@ -148,7 +156,18 @@ struct MiloTabView: View {
 
     @ViewBuilder
     private var screenTimeCard: some View {
-        if screenTime.isAuthorized && !screenTime.service.isMock {
+        #if targetEnvironment(simulator)
+        VStack(alignment: .leading, spacing: Space.xs) {
+            Text("Screen time today").font(MiloType.headline).foregroundStyle(Palette.ink)
+            Text("Shows on a real iPhone with Screen Time connected (not available in the Simulator).")
+                .font(MiloType.caption)
+                .foregroundStyle(Palette.inkSecondary)
+        }
+        .padding(Space.m)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassBackground()
+        #else
+        if screenTime.isAuthorized {
             VStack(alignment: .leading, spacing: Space.s) {
                 Text("Screen time today").font(MiloType.headline).foregroundStyle(Palette.ink)
                 DeviceActivityReport(.totalActivity, filter: todayFilter)
@@ -158,17 +177,22 @@ struct MiloTabView: View {
             .glassBackground()
         } else if screenTime.wasRevoked {
             ReconnectCard()
-        } else if screenTime.service.isMock {
+        } else {
             VStack(alignment: .leading, spacing: Space.xs) {
                 Text("Screen time today").font(MiloType.headline).foregroundStyle(Palette.ink)
-                Text("Shows on a real iPhone with Screen Time connected (not available in the Simulator).")
+                Text("Connect Screen Time to see where today went. It stays on your phone.")
                     .font(MiloType.caption)
                     .foregroundStyle(Palette.inkSecondary)
+                Button("Connect Screen Time") { Task { _ = await screenTime.requestAuthorization() } }
+                    .buttonStyle(InkPillButtonStyle(height: 40))
+                    .fixedSize()
+                    .padding(.top, 4)
             }
             .padding(Space.m)
             .frame(maxWidth: .infinity, alignment: .leading)
             .glassBackground()
         }
+        #endif
     }
 
     private var todayFilter: DeviceActivityFilter {

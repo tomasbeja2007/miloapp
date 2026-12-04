@@ -71,6 +71,17 @@ public enum Streaks {
         return previous.days(to: today, calendar: calendar) - 1 >= minGap
     }
 
+    /// True if, anywhere in the history, activity resumed after at least `minGap` inactive days.
+    /// (Gems are evaluated at arbitrary moments, so "today is a comeback" alone was easy to miss.)
+    public static func hadComeback(activeDays: Set<DayKey>, minGap: Int = 3, calendar: Calendar) -> Bool {
+        let sorted = activeDays.sorted()
+        guard sorted.count >= 2 else { return false }
+        for i in 1..<sorted.count where sorted[i - 1].days(to: sorted[i], calendar: calendar) - 1 >= minGap {
+            return true
+        }
+        return false
+    }
+
     /// Whether the streak was broken: the user had a streak that ended before yesterday.
     public static func wasBroken(activeDays: Set<DayKey>, today: DayKey, calendar: Calendar) -> Bool {
         guard current(activeDays: activeDays, today: today, calendar: calendar) == 0 else { return false }
@@ -132,6 +143,18 @@ public enum Rollups {
 
     /// Whether another weekly priority can be added.
     public static func canAddPriority(currentCount: Int) -> Bool { currentCount < maxWeeklyPriorities }
+}
+
+// MARK: - Focus chart
+
+public enum FocusChartScale {
+    /// Never scale below an hour, so one short session doesn't fill the chart.
+    public static let minimumMinutes = 60
+
+    /// Top of the y-axis: the week's busiest day, or an hour, whichever is larger.
+    public static func maximum(for minutesPerDay: [Int]) -> Int {
+        max(minimumMinutes, minutesPerDay.max() ?? 0)
+    }
 }
 
 // MARK: - Screen-time reveal (onboarding)

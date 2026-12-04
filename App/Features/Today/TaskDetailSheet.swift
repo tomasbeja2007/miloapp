@@ -53,7 +53,7 @@ struct TaskDetailSheet: View {
 
             Button {
                 close()
-                router.openFocus(taskID: task.id)
+                router.openFocus(taskID: task.id, minutes: task.durationMinutes)
             } label: {
                 Label("Start focus", systemImage: "play.fill")
             }
@@ -91,7 +91,22 @@ struct TaskDetailSheet: View {
     private func close() {
         applyRepeat()
         MiloStore.save()
+        // Title or duration may have changed: the reminder text follows.
+        NotificationService.shared.syncTaskReminders()
         dismiss()
+    }
+
+    private var timeBinding: Binding<Date> {
+        Binding(get: { task.scheduledTime ?? Date() },
+                set: { TaskRepository.setScheduledTime(task, $0, calendar: calendar.calendar) })
+    }
+
+    /// Picking a section that doesn't match the set time clears the time (they never disagree).
+    private func setTimeOfDay(_ part: TimeOfDay) {
+        task.timeOfDay = part
+        if let time = task.scheduledTime, TimeSlots.section(for: time, calendar: calendar.calendar) != part {
+            TaskRepository.setScheduledTime(task, nil, calendar: calendar.calendar)
+        }
     }
 
     // MARK: Sections
@@ -160,10 +175,37 @@ struct TaskDetailSheet: View {
             }
             OptionRow(title: "Time of day", systemImage: "sun.max", color: .butter) {
                 Menu {
-                    Picker("Time of day", selection: Binding(get: { task.timeOfDay }, set: { task.timeOfDay = $0 })) {
+                    Picker("Time of day", selection: Binding(get: { task.timeOfDay }, set: { setTimeOfDay($0) })) {
                         ForEach(TimeOfDay.allCases) { Label($0.title, systemImage: $0.systemImage).tag($0) }
                     }
                 } label: { ValueCapsule(text: Text(task.timeOfDay.title)) }
+            }
+            OptionRow(title: "Time", systemImage: "alarm", color: .peach,
+                      subtitle: task.isLinked && task.scheduledTime == nil ? "Recommended for goal tasks" : nil) {
+                if task.scheduledTime != nil {
+                    HStack(spacing: 4) {
+                        DatePicker("Time", selection: timeBinding, displayedComponents: .hourAndMinute)
+                            .labelsHidden()
+                            .tint(Palette.primaryB)
+                        Button {
+                            TaskRepository.setScheduledTime(task, nil, calendar: calendar.calendar)
+                        } label: {
+                            Image(systemName: "xmark.circle.fill")
+                                .font(.system(size: 17, weight: .medium))
+                                .foregroundStyle(Palette.inkTertiary)
+                                .frame(width: 32, height: 44)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(Text("Clear time"))
+                    }
+                } else {
+                    Button {
+                        let time = TimeSlots.defaultTime(for: task.timeOfDay, on: task.day, now: Date(), calendar: calendar.calendar)
+                        TaskRepository.setScheduledTime(task, time, calendar: calendar.calendar)
+                        Task { await NotificationService.shared.requestAuthorizationIfNeeded() }
+                    } label: { ValueCapsule(text: Text("Add a time")) }
+                    .buttonStyle(.plain)
+                }
             }
             OptionRow(title: "Duration", systemImage: "clock", color: .mint) {
                 Menu {

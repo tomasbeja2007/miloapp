@@ -211,8 +211,14 @@ struct QuickAddSheet: View {
                 Haptics.warning()
                 return
             }
-            context.insert(WeeklyPriority(title: title, emoji: EmojiGuess.emoji(for: title), color: .lavender, weekStart: week, sortIndex: existing.count))
+            let priority = WeeklyPriority(title: title, emoji: EmojiGuess.emoji(for: title), color: .lavender, weekStart: week, sortIndex: existing.count)
+            context.insert(priority)
             MiloStore.save()
+            // One thing at a time: close and ask "What can you do today?" (shown once this sheet is gone).
+            router.pendingGoalSteps = GoalStepsStart(priority: priority)
+            Haptics.success()
+            dismiss()
+            return
         case .goal:
             let month = calendar.monthStart(containing: day)
             let key = month.storageString
@@ -220,8 +226,15 @@ struct QuickAddSheet: View {
             if existing.count >= Rollups.softMonthlyGoalLimit {
                 limitMessage = "That's a lot for one month. Maybe pick the ones that matter most?"
             }
-            context.insert(MonthlyGoal(title: title, why: "", emoji: EmojiGuess.emoji(for: title), color: .butter, month: month, sortIndex: existing.count))
+            let goal = MonthlyGoal(title: title, why: "", emoji: EmojiGuess.emoji(for: title), color: .butter, month: month, sortIndex: existing.count)
+            context.insert(goal)
             MiloStore.save()
+            if existing.count < Rollups.softMonthlyGoalLimit {
+                router.pendingGoalSteps = GoalStepsStart(goal: goal)
+                Haptics.success()
+                dismiss()
+                return
+            }
         }
         withAnimation(Motion.celebrate) {
             addedTitle = title

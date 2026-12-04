@@ -58,6 +58,7 @@ struct TodayView: View {
     @State private var showMonthPicker = false
     @State private var editingTask: TaskItem?
     @State private var carryOver: [TaskItem] = []
+    @State private var slipped: [TaskItem] = []
     @State private var confetti = 0
     @State private var toast: LocalizedStringKey?
     @State private var streak = 0
@@ -75,14 +76,21 @@ struct TodayView: View {
                     WeekStrip(selected: $selectedDay, today: today, calendar: calendar, daysWithTasks: daysWithTasks)
                         .padding(.horizontal, -6)
                     if selectedDay == today {
-                        TodayCards()
+                        TodayTop()
                             .padding(.horizontal, -Space.margin)
                     }
-                    if !carryOver.isEmpty, selectedDay == today {
+                    // One prompt about yesterday at a time: goal tasks first, then everything else.
+                    if selectedDay == today, let task = slipped.first {
+                        MissedDayCard(title: task.title, move: { rescue(task, shrink: false) },
+                                      shrink: { rescue(task, shrink: true) }, drop: { dropSlipped(task) })
+                            .id(task.id)
+                            .transition(.move(edge: .top).combined(with: .opacity))
+                    } else if !carryOver.isEmpty, selectedDay == today {
                         CarryOverCard(count: carryOver.count, bring: bringCarryOver, letGo: letGoCarryOver)
                             .transition(.move(edge: .top).combined(with: .opacity))
                     }
-                    DayTaskList(day: selectedDay, calendar: calendar, onEdit: { editingTask = $0 }, onGroupFinished: groupFinished)
+                    DayTaskList(day: selectedDay, calendar: calendar, showsSummary: selectedDay != today,
+                                onEdit: { editingTask = $0 }, onGroupFinished: groupFinished)
                         .id(selectedDay)
                 }
                 .padding(.horizontal, Space.margin)
@@ -185,6 +193,42 @@ struct TodayView: View {
         let candidates = TaskRepository.carryOverCandidates(today: today, calendar: calendar.calendar, in: context)
         let last = DayKey(storageString: settings.lastCarryOverPrompt)
         carryOver = CarryOver.shouldPrompt(candidateCount: candidates.count, lastPromptDay: last, today: today) ? candidates : []
+        slipped = TaskRepository.slippedLinkedTasks(today: today, calendar: calendar.calendar, in: context)
+    }
+
+    // MARK: Saving a missed day
+
+    /// Move (same time slot) or shrink to 10 minutes. Either holds yesterday for the streak today,
+    /// and keeps it for good once the task is done. Rescuing a day unlocks Comeback.
+    private func rescue(_ task: TaskItem, shrink: Bool) {
+        let yesterday = task.day
+        withAnimation(Motion.screen) {
+            if shrink { task.durationMinutes = LinkedTaskDefaults.smallStepMinutes }
+            TaskRepository.move(task, to: today)
+            slipped.removeAll { $0.id == task.id }
+        }
+        settings.streakHolds[yesterday.storageString] = task.id.uuidString
+        if !settings.rescuedADay { settings.rescuedADay = true }
+        MilestoneService.shared.evaluate()
+        streak = StatsService.quick(context: context, calendar: calendar).streak
+        Haptics.success()
+        showToast("On today's list. Finish it to keep your streak.")
+    }
+
+    private func dropSlipped(_ task: TaskItem) {
+        withAnimation(Motion.screen) {
+            task.carryOverDismissed = true
+            slipped.removeAll { $0.id == task.id }
+        }
+        MiloStore.save()
+    }
+
+    private func showToast(_ text: LocalizedStringKey) {
+        withAnimation(Motion.celebrate) { toast = text }
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(2.6))
+            withAnimation(Motion.screen) { toast = nil }
+        }
     }
 
     private func loadDots() {
@@ -233,6 +277,8 @@ struct TodayView: View {
 struct DayTaskList: View {
     let day: DayKey
     let calendar: MiloCalendar
+    /// On today Milo's line already says "All done" / "What's one thing?", so the list doesn't repeat it.
+    var showsSummary: Bool = true
     var onEdit: (TaskItem) -> Void
     var onGroupFinished: (TimeOfDay, Bool) -> Void
 
@@ -243,9 +289,11 @@ struct DayTaskList: View {
     @State private var collapsed: Set<TimeOfDay> = []
     @State private var rescheduling: TaskItem?
 
-    init(day: DayKey, calendar: MiloCalendar, onEdit: @escaping (TaskItem) -> Void, onGroupFinished: @escaping (TimeOfDay, Bool) -> Void) {
+    init(day: DayKey, calendar: MiloCalendar, showsSummary: Bool = true,
+         onEdit: @escaping (TaskItem) -> Void, onGroupFinished: @escaping (TimeOfDay, Bool) -> Void) {
         self.day = day
         self.calendar = calendar
+        self.showsSummary = showsSummary
         self.onEdit = onEdit
         self.onGroupFinished = onGroupFinished
         let key = day.storageString
@@ -256,7 +304,9 @@ struct DayTaskList: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.l) {
-            if tasks.isEmpty {
+            if !showsSummary {
+                EmptyView()
+            } else if tasks.isEmpty {
                 EmptyState(milo: .curious, title: "A clear day.",
                            message: "What's one thing that would make it count?",
                            actionTitle: "Add one thing") { router.quickAdd(day: day) }
@@ -312,6 +362,8 @@ struct DayTaskList: View {
     private func row(_ task: TaskItem, part: TimeOfDay) -> some View {
         TaskRow(title: task.title, symbol: task.emoji, color: task.color, durationMinutes: task.durationMinutes, isDone: task.isDone,
                 subtasks: task.sortedSubtasks.map { SubtaskRowModel(id: $0.id, title: $0.title, isDone: $0.isDone) },
+                caption: task.priority?.title,
+                scheduledTime: task.scheduledTime,
                 onToggle: { toggle(task, part: part) },
                 onToggleSubtask: { id in
                     if let sub = task.subtasks.first(where: { $0.id == id }) {
@@ -319,9 +371,12 @@ struct DayTaskList: View {
                         MiloStore.save()
                     }
                 },
-                onTap: { onEdit(task) })
+                onTap: { onEdit(task) },
+                onPlay: (task.isDone || task.durationMinutes == nil) ? nil : {
+                    router.openFocus(taskID: task.id, minutes: task.durationMinutes)
+                })
         .contextMenu {
-            Button { router.openFocus(taskID: task.id) } label: { Label("Start focus on this", systemImage: "timer") }
+            Button { router.openFocus(taskID: task.id, minutes: task.durationMinutes) } label: { Label("Start focus on this", systemImage: "timer") }
             Button { rescheduling = task } label: { Label("Reschedule…", systemImage: "calendar") }
             Button {
                 withAnimation(Motion.screen) { TaskRepository.move(task, to: day.adding(days: 1, calendar: calendar.calendar)) }
@@ -367,7 +422,13 @@ struct DayTaskList: View {
                 task.sortIndex = Date().timeIntervalSince1970 + (done ? 1_000_000_000 : 0)
             }
             MiloStore.save()
-            if groupDone { onGroupFinished(part, allDone) }
+            NotificationService.shared.syncTaskReminders()
+            if groupDone {
+                onGroupFinished(part, allDone)
+            } else if done {
+                // Any single check can unlock a gem (e.g. First Step), not just finishing a group.
+                MilestoneService.shared.evaluate()
+            }
         }
     }
 }

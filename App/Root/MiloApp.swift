@@ -49,6 +49,7 @@ struct MiloApp: App {
         engine.restore()
         router.consumePendingRequests()
         TaskSync.refreshWidgets()
+        NotificationService.shared.syncTaskReminders()
         Task { await entitlements.refresh() }
     }
 }

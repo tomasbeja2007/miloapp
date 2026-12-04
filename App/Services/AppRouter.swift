@@ -15,18 +15,31 @@ final class AppRouter {
     var showQuickAdd = false
     /// Day + part of day to pre-fill quick add (from a group's dashed add row).
     var quickAddPreset: QuickAddPreset?
-    /// A task to pre-link on the focus setup screen.
-    var focusTaskID: UUID?
+    /// A task (and duration) to pre-fill on the focus setup screen. A fresh id each time so repeats still apply.
+    var focusRequest: FocusRequest?
     var showWeeklyReview = false
     var showMonthlyReview = false
+    /// The goal/priority follow-up ("What's one step this week?" → "What can you do today?").
+    var goalSteps: GoalStepsStart?
+    /// Queued while another sheet is still closing; shown from its onDismiss.
+    var pendingGoalSteps: GoalStepsStart?
+
+    func presentPendingGoalSteps() {
+        guard let pending = pendingGoalSteps else { return }
+        pendingGoalSteps = nil
+        goalSteps = pending
+    }
 
     func quickAdd(day: DayKey? = nil, timeOfDay: TimeOfDay? = nil) {
         quickAddPreset = QuickAddPreset(day: day, timeOfDay: timeOfDay)
         showQuickAdd = true
     }
 
-    func openFocus(taskID: UUID? = nil) {
-        focusTaskID = taskID
+    /// Opens Focus, optionally with a task (and minutes) pre-filled, ready for Hold to Start.
+    func openFocus(taskID: UUID? = nil, minutes: Int? = nil) {
+        if taskID != nil || minutes != nil {
+            focusRequest = FocusRequest(taskID: taskID, minutes: minutes)
+        }
         tab = .focus
     }
 
@@ -54,6 +67,12 @@ final class AppRouter {
             AppGroup.store.updateState { $0.pendingFocusRequest = nil }
         }
     }
+}
+
+struct FocusRequest: Equatable {
+    var id = UUID()
+    var taskID: UUID?
+    var minutes: Int?
 }
 
 struct QuickAddPreset: Equatable {

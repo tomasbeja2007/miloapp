@@ -22,6 +22,8 @@ final class TaskItem {
     var sortIndex: Double = 0
     var createdAt: Date = Date()
     var carryOverDismissed: Bool = false
+    /// When the user plans to do it (date + clock time on `day`). Optional; recommended for linked tasks.
+    var scheduledTime: Date?
 
     @Relationship(deleteRule: .cascade, inverse: \Subtask.task)
     var subtasks: [Subtask] = []
@@ -59,6 +61,8 @@ final class TaskItem {
 
     var sortedSubtasks: [Subtask] { subtasks.sorted { $0.sortIndex < $1.sortIndex } }
     var isRecurringInstance: Bool { series != nil }
+    /// Linked to a weekly priority (and so, maybe, a monthly goal).
+    var isLinked: Bool { priority != nil }
 }
 
 @Model
@@ -131,6 +135,8 @@ final class WeeklyPriority {
     var manualDone: Bool = false
     var sortIndex: Int = 0
     var createdAt: Date = Date()
+    /// Optional weekly time target ("5h this week"), filled by focus minutes on linked tasks.
+    var weeklyTargetMinutes: Int?
     var goal: MonthlyGoal?
 
     @Relationship(deleteRule: .nullify, inverse: \TaskItem.priority)
@@ -241,6 +247,9 @@ final class FocusSession {
     var modeEmoji: String = ""
     var linkedTaskTitle: String?
     var linkedTaskID: UUID?
+    /// Snapshotted at start from the linked task, so time still counts if the task is later deleted.
+    var linkedPriorityID: UUID?
+    var linkedGoalID: UUID?
     var extendedMinutes: Int = 0
     var pauses: Int = 0
     var focusedSeconds: Double = 0
@@ -293,6 +302,27 @@ final class BlockSchedule {
     var shared: SharedState.Block {
         SharedState.Block(id: id, name: name, emoji: emoji, window: window, hardMode: hardMode, enabled: enabled)
     }
+}
+
+/// The weekly review's "What got in the way?" answer, about the week starting `weekStartRaw`.
+@Model
+final class WeekReflection {
+    var id: UUID = UUID()
+    var weekStartRaw: String = ""
+    /// `ReviewBlocker` raw values.
+    var blockersRaw: [String] = []
+    var note: String = ""
+    var createdAt: Date = Date()
+
+    init(weekStart: DayKey, blockers: [ReviewBlocker], note: String) {
+        self.id = UUID()
+        self.weekStartRaw = weekStart.storageString
+        self.blockersRaw = blockers.map(\.rawValue)
+        self.note = note
+        self.createdAt = Date()
+    }
+
+    var blockers: [ReviewBlocker] { blockersRaw.compactMap(ReviewBlocker.init(rawValue:)) }
 }
 
 @Model

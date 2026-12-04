@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 import UserNotifications
 import MiloCore
 
@@ -12,12 +13,20 @@ final class NotificationService {
         static let weekly = "milo.weekly"
         static let trialEnding = "milo.trialEnding"
         static let blockPrefix = "milo.block."
+        static let taskPrefix = "milo.task."
     }
 
     enum Category {
         static let blockReminder = "MILO_BLOCK_REMINDER"
         static let sessionEnd = "MILO_SESSION_END"
         static let planDay = "MILO_PLAN_DAY"
+        static let taskStart = "MILO_TASK_START"
+    }
+
+    /// userInfo keys on task reminders (nonisolated: read by the notification delegate off the main actor).
+    nonisolated enum Info {
+        static let taskID = "taskID"
+        static let minutes = "minutes"
     }
 
     enum Action {
@@ -38,6 +47,7 @@ final class NotificationService {
             UNNotificationCategory(identifier: Category.blockReminder, actions: [startNow], intentIdentifiers: []),
             UNNotificationCategory(identifier: Category.sessionEnd, actions: [another], intentIdentifiers: []),
             UNNotificationCategory(identifier: Category.planDay, actions: [plan], intentIdentifiers: []),
+            UNNotificationCategory(identifier: Category.taskStart, actions: [startNow], intentIdentifiers: []),
         ])
     }
 
@@ -123,6 +133,78 @@ final class NotificationService {
         }
     }
 
+    // MARK: Task reminders ("Time for Budget · 50 min")
+
+    private struct TaskReminder: Sendable {
+        var identifier: String
+        var title: String
+        var body: String
+        var fireDate: Date
+        var taskID: String
+        var minutes: Int
+    }
+
+    /// Keeps every reminder edit in order so a stale one can't land after a newer sync.
+    private var taskReminderSync: Task<Void, Never>?
+    /// Leaves room under iOS's 64 pending notifications for blocks and the daily nudges.
+    private static let maxTaskReminders = 20
+
+    /// Rebuilds all task reminders from the store: one source of truth instead of patching each edit.
+    /// Call after any task change (done, edited, moved, deleted) and on launch.
+    func syncTaskReminders(now: Date = Date()) {
+        let context = MiloStore.context
+        let open = (try? context.fetch(FetchDescriptor<TaskItem>(predicate: #Predicate { $0.isDone == false }))) ?? []
+        let wanted: [TaskReminder] = open
+            .compactMap { task -> (TaskItem, Date)? in
+                guard let time = task.scheduledTime, time > now else { return nil }
+                return (task, time)
+            }
+            .sorted { $0.1 < $1.1 }
+            .prefix(Self.maxTaskReminders)
+            .map { pair in
+                let (task, time) = pair
+                let minutes = task.durationMinutes ?? LinkedTaskDefaults.defaultDuration
+                return TaskReminder(identifier: ID.taskPrefix + task.id.uuidString,
+                                    title: String(localized: "Time for \(task.title) · \(minutes) min"),
+                                    body: String(localized: "Milo has it ready. Tap to start."),
+                                    fireDate: time, taskID: task.id.uuidString, minutes: minutes)
+            }
+        let previous = taskReminderSync
+        taskReminderSync = Task {
+            await previous?.value
+            await self.apply(wanted)
+        }
+    }
+
+    private func apply(_ wanted: [TaskReminder]) async {
+        let pending = await center.pendingNotificationRequests()
+        let keep = Set(wanted.map(\.identifier))
+        let stale = pending.map(\.identifier).filter { $0.hasPrefix(ID.taskPrefix) && !keep.contains($0) }
+        if !stale.isEmpty { center.removePendingNotificationRequests(withIdentifiers: stale) }
+        let cal = Calendar.current
+        for r in wanted {
+            let content = UNMutableNotificationContent()
+            content.title = r.title
+            content.body = r.body
+            content.sound = .default
+            content.categoryIdentifier = Category.taskStart
+            content.interruptionLevel = .timeSensitive
+            content.userInfo = [Info.taskID: r.taskID, Info.minutes: r.minutes]
+            let comps = cal.dateComponents([.year, .month, .day, .hour, .minute], from: r.fireDate)
+            let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
+            // Same identifier replaces the old request, so edits reschedule in place.
+            try? await center.add(UNNotificationRequest(identifier: r.identifier, content: content, trigger: trigger))
+        }
+    }
+
+    /// Asks for permission the first time a time is set on a task (never at launch).
+    func requestAuthorizationIfNeeded() async {
+        if await authorizationStatus() == .notDetermined {
+            _ = await requestAuthorization()
+        }
+        syncTaskReminders()
+    }
+
     /// Day 5 of a 7-day trial: a gentle heads-up before billing.
     func scheduleTrialEnding(trialStart: Date) {
         let fire = trialStart.addingTimeInterval(4 * 24 * 3600)
@@ -153,9 +235,15 @@ nonisolated final class NotificationDelegate: NSObject, UNUserNotificationCenter
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
         let action = response.actionIdentifier
-        let category = response.notification.request.content.categoryIdentifier
+        let content = response.notification.request.content
+        let category = content.categoryIdentifier
+        // Pull Sendable values out of userInfo before hopping to the main actor.
+        let taskID = (content.userInfo[NotificationService.Info.taskID] as? String).flatMap(UUID.init(uuidString:))
+        let minutes = content.userInfo[NotificationService.Info.minutes] as? Int
         await MainActor.run {
             switch (category, action) {
+            case (NotificationService.Category.taskStart, _):
+                AppRouter.shared.openFocus(taskID: taskID, minutes: minutes)
             case (_, NotificationService.Action.startNow), (_, NotificationService.Action.anotherRound):
                 AppRouter.shared.openFocus()
             case (NotificationService.Category.blockReminder, _), (NotificationService.Category.sessionEnd, _):

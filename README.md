@@ -1,7 +1,7 @@
 # Milo: your productivity buddy
 
 A calm, warm iOS 26 planner + focus app with real Screen Time blocking, guided by **Milo**, an original
-pearly pebble-creature whose sprout grows with your streak.
+round, mochi-soft pearl who glows a little more with your streak.
 
 ![Day](design-prototype/screenshots/1-day.png)
 

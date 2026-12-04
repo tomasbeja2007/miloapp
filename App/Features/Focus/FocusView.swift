@@ -71,7 +71,7 @@ struct FocusView: View {
         .sheet(isPresented: $creatingBlock) { BlockEditor(block: nil) }
         .sheet(isPresented: $showAuthPrimer) { ScreenTimePrimerSheet() }
         .onAppear(perform: setup)
-        .onChange(of: router.focusTaskID) { _, id in if let id { linkedTaskID = id } }
+        .onChange(of: router.focusRequest) { _, request in apply(request) }
         .onChange(of: modes.count) { _, _ in
             // Built-in modes arrive on the next @Query update after seeding on first launch.
             if selectedModeID == nil, let first = modes.first(where: { $0.name == String(localized: "Quick Sprint") }) ?? modes.first {
@@ -172,7 +172,7 @@ struct FocusView: View {
             OptionRow(title: "Focusing on", systemImage: "checkmark.square", color: .lavender) {
                 Menu {
                     Button("Nothing specific") { linkedTaskID = nil }
-                    ForEach(todaysTasks) { t in Button(t.emoji + " " + t.title) { linkedTaskID = t.id } }
+                    ForEach(todaysTasks) { t in Button(t.emoji + " " + t.title) { link(t) } }
                 } label: {
                     ValueCapsule(text: linkedTaskTitle.map { Text(verbatim: $0) } ?? Text("Optional"))
                 }
@@ -221,7 +221,32 @@ struct FocusView: View {
             selectedModeID = first.id
         }
         selection = selectedMode.flatMap { $0.usesDistractingSelection ? nil : ScreenTime.decode($0.selectionData) } ?? screenTime.distracting
-        if let id = router.focusTaskID { linkedTaskID = id }
+        apply(router.focusRequest)
+    }
+
+    /// Pre-fills from a ▶ button, a task's "Start focus" or a reminder: ready for Hold to Start.
+    private func apply(_ request: FocusRequest?) {
+        guard let request else { return }
+        if let id = request.taskID { linkedTaskID = id }
+        let fallback: Int? = request.taskID.flatMap(duration(ofTask:))
+        if let m = request.minutes ?? fallback {
+            withAnimation(Motion.chip) { minutes = min(FocusRules.dialRange.upperBound, max(FocusRules.dialRange.lowerBound, m)) }
+        }
+        router.focusRequest = nil
+    }
+
+    private func duration(ofTask id: UUID) -> Int? {
+        if let t = todaysTasks.first(where: { $0.id == id }) { return t.durationMinutes }
+        let descriptor = FetchDescriptor<TaskItem>(predicate: #Predicate { $0.id == id })
+        return (try? context.fetch(descriptor))?.first?.durationMinutes
+    }
+
+    /// Picking a task also picks its duration, when it has one.
+    private func link(_ task: TaskItem) {
+        linkedTaskID = task.id
+        if let m = task.durationMinutes {
+            withAnimation(Motion.chip) { minutes = min(FocusRules.dialRange.upperBound, max(FocusRules.dialRange.lowerBound, m)) }
+        }
     }
 
     private func select(_ mode: FocusMode) {
@@ -261,7 +286,7 @@ struct FocusView: View {
         settings.focusMinutes = minutes
         Haptics.impact(1, style: .heavy)
         engine.start(config)
-        router.focusTaskID = nil
+        router.focusRequest = nil
     }
 }
 

@@ -29,6 +29,13 @@ uncertainty: ordered by likelihood, each with `file:line → likely fix`.
 8. **Method references as closures**: `App/Features/Today/TodayView.swift:85`, `App/Features/Focus/FocusView.swift:73`,
    `App/Features/Today/QuickAddSheet.swift`. If Swift 6 objects to `onAppear(perform: setup)` / `.onSubmit(add)` → wrap in `{ setup() }`.
 
+### Goal loop update (written blind; check on first build)
+- `App/Components/PlannerComponents.swift` `MiloToggleBody`: uses `@Environment(\.labelsVisibility)` (iOS 18+). If it doesn't resolve, pass `showsLabel: false` from call sites instead.
+- `App/Features/Milo/MiloTabView.swift` chart: `BarMark(x:yStart:yEnd:)` with `.chartYScale(domain:)`. If bars stack, check both marks use `yStart`/`yEnd`.
+- `App/Services/NotificationService.swift`: `NotificationService.Info` is `nonisolated enum` so the delegate can read it off the main actor. If the compiler still complains, read the userInfo keys as string literals there.
+- SwiftData migration: new optional attributes (`TaskItem.scheduledTime`, `WeeklyPriority.weeklyTargetMinutes`, `FocusSession.linkedPriorityID/linkedGoalID`) and a new `WeekReflection` model rely on automatic lightweight migration. If the store fails to open, `MiloStore.make` falls back to a fresh local store — check existing data survives on a device that ran the previous build.
+- `App/Features/Plan/ReviewFlows.swift`: `ForEach($drafts) { $d in … }` binding-ForEach; if the type checker struggles, split `draftRow` into its own `View` struct.
+
 ## Project / tooling
 9. **XcodeGen version**: `project.yml` → `MiloReport` uses `type: extensionkit-extension`. That needs a recent XcodeGen (≥ 2.38 recommended).
    If your XcodeGen doesn't know the type, `brew upgrade xcodegen`.

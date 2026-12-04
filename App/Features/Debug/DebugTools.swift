@@ -14,6 +14,7 @@ enum SeedData {
         try? context.delete(model: FocusSession.self)
         try? context.delete(model: BlockSchedule.self)
         try? context.delete(model: MilestoneUnlock.self)
+        try? context.delete(model: WeekReflection.self)
         try? context.delete(model: FocusMode.self)
         try? context.save()
     }

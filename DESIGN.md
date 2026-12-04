@@ -133,9 +133,10 @@ Warm, brief, second person, few exclamation marks, never guilt, no productivity-
 "Study Time starts in 10 minutes. Wrap up what you're on."
 
 ## 9. Milo
-Original pearly pebble-creature with an iridescent opal sheen (mint low-left, lavender right, peach bottom, sky top-right),
-kind dark eyes with two catchlights, rosy cheeks, tiny stubby arms resting at his sides, and a sprout whose leaves grow with
-the streak (0: seed · 1: one leaf · 2: two leaves (3+ days) · 3: three leaves (7+) · 4: blossom (30+)).
+v2: a round, mochi-soft pearl (a little wider than tall) — pearl white over a warm cream base with only a faint opal tint
+(mint low-left, lavender right), dot eyes with catchlights, rosy cheeks, two little round side nubs. No sprout: the streak shows
+as soft gold rays on big Milos (≥80pt, calm moods only) (0: none · 1: two rays (1–2 days) · 2: three rays (3+) · 3: rays both
+sides (7+) · 4: gold glow, rim and sparkles (30+)).
 Moods: idle, happy, cheering, proud, sleepy, meditating, curious, wave, supportive. Source: `design-assets/milo.mjs`;
 SwiftUI port: `Shared/Design/MiloView.swift`.
 

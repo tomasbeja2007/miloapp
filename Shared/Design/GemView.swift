@@ -60,7 +60,7 @@ nonisolated extension MilestoneID {
     /// How you earn it.
     var detail: LocalizedStringResource {
         switch self {
-        case .firstStep: return "Finish your first focus session."
+        case .firstStep: return "Check off your first task or finish your first focus session."
         case .steady: return "Show up seven days in a row."
         case .deepDiver: return "Stay with one session for 90 minutes."
         case .weekWon: return "Finish every priority in a week."
@@ -71,7 +71,7 @@ nonisolated extension MilestoneID {
         case .goalGetter: return "Complete a monthly goal."
         case .ironWill: return "Finish five Hard Mode sessions."
         case .cleanSweep: return "Check off every task in a day."
-        case .comeback: return "Come back after a few days away."
+        case .comeback: return "Come back after a few days away, or rescue a day that slipped."
         }
     }
 

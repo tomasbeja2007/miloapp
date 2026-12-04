@@ -103,6 +103,12 @@ final class FocusSessionEngine {
                                   modeEmoji: config.modeEmoji, hardMode: new.hardMode)
         record.linkedTaskID = config.linkedTaskID
         record.linkedTaskTitle = config.linkedTaskTitle
+        // Snapshot the goal chain so the time still counts toward the priority/goal if the task is deleted later.
+        if let taskID = config.linkedTaskID,
+           let task = try? MiloStore.context.fetch(FetchDescriptor<TaskItem>(predicate: #Predicate { $0.id == taskID })).first {
+            record.linkedPriorityID = task.priority?.id
+            record.linkedGoalID = task.priority?.goal?.id
+        }
         record.blockedCount = config.selection.map(SelectionVault.count) ?? 0
         MiloStore.context.insert(record)
         try? MiloStore.context.save()

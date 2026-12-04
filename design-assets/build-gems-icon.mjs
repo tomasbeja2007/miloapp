@@ -12,7 +12,7 @@ for (const d of ['svg/gems', 'svg/icon', 'png/gems', 'png/icon']) mkdirSync(dir 
 for (const g of GEMS) writeFileSync(`${dir}svg/gems/gem-${g.id}.svg`, gemSVG(g, { size: 240 }));
 
 // --- App icon (1024) ---------------------------------------------------------
-const miloInner = (mood, uid) => miloSVG({ mood, leaves: 3, size: 1024, uid, shadow: true })
+const miloInner = (mood, uid) => miloSVG({ mood, stage: 0, size: 1024, uid, shadow: true })
   .replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
 const icon = (variant) => {
   const bg = {
@@ -46,9 +46,9 @@ await shot(icon('tinted'), `${dir}png/icon/AppIcon-tinted.png`, 1024, 1024, fals
 // Gems
 for (const g of GEMS) await shot(gemSVG(g, { size: 240 }), `${dir}png/gems/gem-${g.id}.png`, 240, 240);
 // Milo exports for shield icon + notification attachment + widget
-await shot(miloSVG({ mood: 'sleepy', leaves: 2, size: 360, uid: 'sh', shadow: false }), `${dir}png/milo-shield.png`, 360, 360);
-await shot(miloSVG({ mood: 'happy', leaves: 2, size: 360, uid: 'nt' }), `${dir}png/milo-notification.png`, 360, 360);
-await shot(miloSVG({ mood: 'cheering', leaves: 3, size: 360, uid: 'ch' }), `${dir}png/milo-cheering.png`, 360, 360);
+await shot(miloSVG({ mood: 'sleepy', stage: 0, size: 360, uid: 'sh', shadow: false }), `${dir}png/milo-shield.png`, 360, 360);
+await shot(miloSVG({ mood: 'happy', stage: 0, size: 360, uid: 'nt' }), `${dir}png/milo-notification.png`, 360, 360);
+await shot(miloSVG({ mood: 'cheering', stage: 0, size: 360, uid: 'ch' }), `${dir}png/milo-cheering.png`, 360, 360);
 
 // Review sheet
 const cells = GEMS.map((g) => `<div style="display:flex;flex-direction:column;align-items:center;gap:0;padding:14px;background:rgba(255,255,255,.55);border-radius:26px;border:1px solid #fff">

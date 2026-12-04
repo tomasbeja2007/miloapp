@@ -38,8 +38,11 @@ struct MainTabView: View {
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
-        .sheet(isPresented: $router.showQuickAdd) {
+        .sheet(isPresented: $router.showQuickAdd, onDismiss: { router.presentPendingGoalSteps() }) {
             QuickAddSheet()
+        }
+        .sheet(item: $router.goalSteps) { start in
+            GoalStepsFlow(start: start)
         }
         .sheet(isPresented: $router.showWeeklyReview) {
             WeeklyReviewFlow()

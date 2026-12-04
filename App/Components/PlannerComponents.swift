@@ -66,9 +66,14 @@ struct TaskRow: View {
     var durationMinutes: Int?
     var isDone: Bool
     var subtasks: [SubtaskRowModel] = []
+    /// The weekly priority it feeds ("Finance"), shown under the title.
+    var caption: String? = nil
+    var scheduledTime: Date? = nil
     var onToggle: () -> Void
     var onToggleSubtask: (UUID) -> Void = { _ in }
     var onTap: () -> Void = {}
+    /// Shows a ▶ button that starts focus on this task (nil = no button).
+    var onPlay: (() -> Void)? = nil
 
     @State private var expanded = false
     @State private var pulse = false
@@ -87,7 +92,22 @@ struct TaskRow: View {
                         .strikethrough(isDone, color: Palette.inkTertiary)
                         .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
+                    if let caption {
+                        HStack(spacing: 3) {
+                            Image(systemName: "sparkles").font(.system(size: 10, weight: .medium))
+                            Text(verbatim: caption).lineLimit(1)
+                        }
+                        .font(MiloType.caption)
+                        .foregroundStyle(Palette.inkSecondary)
+                        .accessibilityElement(children: .combine)
+                    }
                     HStack(spacing: Space.xs) {
+                        if let scheduledTime {
+                            Text(scheduledTime, format: .dateTime.hour().minute())
+                                .font(MiloType.caption)
+                                .monospacedDigit()
+                                .foregroundStyle(Palette.inkSecondary)
+                        }
                         if let durationMinutes {
                             Text(DurationText.short(minutes: durationMinutes))
                                 .font(MiloType.caption)
@@ -118,6 +138,21 @@ struct TaskRow: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
                 .onTapGesture(perform: onTap)
+
+                if let onPlay {
+                    Button(action: onPlay) {
+                        Image(systemName: "play.fill")
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(Palette.ink)
+                            .frame(width: 34, height: 34)
+                            .background(GlassSurface(radius: 17))
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.trailing, Space.xxs)
+                    .accessibilityLabel(Text("Start focus on \(title)"))
+                }
 
                 Button {
                     pulse.toggle()
@@ -397,12 +432,25 @@ struct OptionGroup<Content: View>: View {
 /// Milo-style toggle: softened lime when on, ink knob.
 struct MiloToggleStyle: ToggleStyle {
     func makeBody(configuration: Configuration) -> some View {
+        MiloToggleBody(configuration: configuration)
+    }
+}
+
+/// Separate view so the style can read `.labelsHidden()` (custom styles otherwise always draw the label,
+/// which showed it twice next to an OptionRow title). VoiceOver keeps the label either way.
+private struct MiloToggleBody: View {
+    let configuration: ToggleStyleConfiguration
+    @Environment(\.labelsVisibility) private var labelsVisibility
+
+    var body: some View {
         Button {
             withAnimation(Motion.chip) { configuration.isOn.toggle() }
             Haptics.selection()
         } label: {
             HStack {
-                configuration.label
+                if labelsVisibility != .hidden {
+                    configuration.label
+                }
                 ZStack(alignment: configuration.isOn ? .trailing : .leading) {
                     Capsule().fill(configuration.isOn ? Palette.on : Palette.hairline)
                         .frame(width: 51, height: 31)

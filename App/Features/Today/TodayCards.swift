@@ -9,8 +9,11 @@ struct TodayCards: View {
     @Environment(ScreenTime.self) private var screenTime
     @Query private var priorities: [WeeklyPriority]
     @Query private var blocks: [BlockSchedule]
+    /// Milo's line takes the setup nudges' place when there's something to say.
+    var showsNudges: Bool
 
-    init() {
+    init(showsNudges: Bool = true) {
+        self.showsNudges = showsNudges
         let week = AppSettings.shared.calendar.weekStart(containing: Date()).storageString
         _priorities = Query(filter: #Predicate<WeeklyPriority> { $0.weekStartRaw == week }, sort: \WeeklyPriority.sortIndex)
         _blocks = Query(sort: \BlockSchedule.sortIndex)
@@ -35,7 +38,7 @@ struct TodayCards: View {
                 HStack(spacing: Space.s) {
                     if let card = blockCard(now: tl.date) { card }
                     if !priorities.isEmpty { prioritiesCard }
-                    ForEach(nudges, id: \.self) { nudge in
+                    ForEach(showsNudges ? nudges : [], id: \.self) { nudge in
                         nudgeCard(nudge)
                     }
                 }

@@ -6,6 +6,8 @@ import MiloCore
 struct PriorityEditor: View {
     let priority: WeeklyPriority?
     let weekStart: DayKey
+    /// Called once for a brand-new priority (Plan offers "What can you do today?" next).
+    var onCreated: ((WeeklyPriority) -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
     @Environment(AppSettings.self) private var settings
@@ -16,11 +18,13 @@ struct PriorityEditor: View {
     @State private var color: ColorKey = .lavender
     @State private var goalID: UUID?
     @State private var done = false
+    @State private var targetMinutes: Int?
     @State private var confirmDelete = false
 
-    init(priority: WeeklyPriority?, weekStart: DayKey) {
+    init(priority: WeeklyPriority?, weekStart: DayKey, onCreated: ((WeeklyPriority) -> Void)? = nil) {
         self.priority = priority
         self.weekStart = weekStart
+        self.onCreated = onCreated
         let month = AppSettings.shared.calendar.owningMonth(ofWeekStarting: weekStart).storageString
         _goals = Query(filter: #Predicate<MonthlyGoal> { $0.monthRaw == month }, sort: \MonthlyGoal.sortIndex)
     }
@@ -44,6 +48,16 @@ struct PriorityEditor: View {
                             ForEach(goals) { g in Button(g.emoji + " " + g.title) { goalID = g.id } }
                         } label: {
                             ValueCapsule(text: goals.first { $0.id == goalID }.map { Text(verbatim: $0.title) } ?? Text("None"))
+                        }
+                    }
+                    OptionRow(title: "Weekly time", systemImage: "timer", color: .sky, subtitle: "Optional. Filled by focus sessions") {
+                        Menu {
+                            Button("No target") { targetMinutes = nil }
+                            ForEach(WeeklyTarget.options, id: \.self) { m in
+                                Button(DurationText.short(minutes: m)) { targetMinutes = m }
+                            }
+                        } label: {
+                            ValueCapsule(text: targetMinutes.map { Text(verbatim: DurationText.short(minutes: $0)) } ?? Text("None"))
                         }
                     }
                     OptionRow(title: "Done", systemImage: "checkmark", color: .mint, subtitle: "Mark it done yourself") {
@@ -88,6 +102,7 @@ struct PriorityEditor: View {
             color = priority.color
             goalID = priority.goal?.id
             done = priority.manualDone
+            targetMinutes = priority.weeklyTargetMinutes
         }
         .confirmationDialog("Delete this priority?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive) {
@@ -115,9 +130,11 @@ struct PriorityEditor: View {
         target.emoji = emoji
         target.color = color
         target.manualDone = done
+        target.weeklyTargetMinutes = targetMinutes
         target.goal = goals.first { $0.id == goalID }
         MiloStore.save()
         MilestoneService.shared.evaluate()
+        if priority == nil { onCreated?(target) }
         dismiss()
     }
 }
@@ -126,6 +143,8 @@ struct PriorityEditor: View {
 struct GoalEditor: View {
     let goal: MonthlyGoal?
     let month: DayKey
+    /// Called once for a brand-new goal (Plan offers "What's one step this week?" next).
+    var onCreated: ((MonthlyGoal) -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
 
@@ -220,6 +239,7 @@ struct GoalEditor: View {
         target.manualDone = done
         MiloStore.save()
         MilestoneService.shared.evaluate()
+        if goal == nil { onCreated?(target) }
         dismiss()
     }
 }

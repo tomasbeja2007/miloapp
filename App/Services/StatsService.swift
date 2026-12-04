@@ -26,9 +26,9 @@ enum StatsService {
         (try? context.fetch(FetchDescriptor<FocusSession>(sortBy: [SortDescriptor(\.startedAt)]))) ?? []
     }
 
-    /// Days with a ≥5-minute session or at least one task done.
-    static func activeDays(context: ModelContext, calendar: MiloCalendar) -> Set<DayKey> {
-        var days = Set<DayKey>()
+    /// Days with a ≥5-minute session or at least one task done, plus days saved from the missed-day sheet.
+    static func activeDays(context: ModelContext, calendar: MiloCalendar, now: Date = Date()) -> Set<DayKey> {
+        var days = heldDays(context: context, calendar: calendar, today: calendar.day(now))
         for s in sessions(context: context) where s.focusedSeconds >= Double(minimumSessionMinutesForStreak * 60) {
             days.insert(calendar.day(s.startedAt))
         }
@@ -80,8 +80,8 @@ enum StatsService {
         let goalDone = goals.contains(where: \.isComplete)
 
         // Clean Sweep: a day with ≥3 tasks, all done.
-        let done = (try? context.fetch(FetchDescriptor<TaskItem>())) ?? []
-        let byDay = Dictionary(grouping: done, by: \.dayRaw)
+        let allTasks = (try? context.fetch(FetchDescriptor<TaskItem>())) ?? []
+        let byDay = Dictionary(grouping: allTasks, by: \.dayRaw)
         let sweep = byDay.values.contains { $0.count >= 3 && $0.allSatisfy(\.isDone) }
 
         return MilestoneStats(
@@ -96,7 +96,99 @@ enum StatsService {
             hadWeekWithAllPrioritiesDone: weekWon,
             hadMonthlyGoalDone: goalDone,
             hadCleanSweepDay: sweep,
-            hadComeback: Streaks.isComeback(activeDays: active, today: today, calendar: calendar.calendar))
+            hadComeback: Streaks.hadComeback(activeDays: active, calendar: calendar.calendar) || AppSettings.shared.rescuedADay,
+            completedTasks: allTasks.filter(\.isDone).count)
+    }
+}
+
+extension StatsService {
+    /// Rescued days that currently count (see StreakHolds).
+    static func heldDays(context: ModelContext, calendar: MiloCalendar, today: DayKey) -> Set<DayKey> {
+        let holds = AppSettings.shared.streakHolds
+        guard !holds.isEmpty else { return [] }
+        var resolved: [DayKey: Bool] = [:]
+        for (dayRaw, taskRaw) in holds {
+            guard let day = DayKey(storageString: dayRaw) else { continue }
+            var done = false
+            if let id = UUID(uuidString: taskRaw) {
+                let descriptor = FetchDescriptor<TaskItem>(predicate: #Predicate { $0.id == id })
+                done = (try? context.fetch(descriptor).first?.isDone) ?? false
+            }
+            resolved[day] = done
+        }
+        return StreakHolds.heldDays(holds: resolved, today: today, calendar: calendar.calendar)
+    }
+
+    // MARK: Time spent on priorities and goals
+
+    /// Whether a session counts toward a priority: snapshotted link first, then (older sessions) its task.
+    static func session(_ s: FocusSession, counts priority: WeeklyPriority, taskIDs: Set<UUID>) -> Bool {
+        if let pid = s.linkedPriorityID { return pid == priority.id }
+        guard let tid = s.linkedTaskID else { return false }
+        return taskIDs.contains(tid)
+    }
+
+    private static func sessions(context: ModelContext, from start: DayKey, through end: DayKey, calendar: MiloCalendar) -> [FocusSession] {
+        sessions(context: context).filter {
+            let d = calendar.day($0.startedAt)
+            return d >= start && d <= end && $0.focusedSeconds > 0
+        }
+    }
+
+    /// Focus minutes logged on a priority during its own week.
+    static func focusMinutes(for priority: WeeklyPriority, context: ModelContext, calendar: MiloCalendar) -> Int {
+        guard let start = DayKey(storageString: priority.weekStartRaw) else { return 0 }
+        let end = start.adding(days: 6, calendar: calendar.calendar)
+        return focusMinutes(for: [priority], sessions: sessions(context: context, from: start, through: end, calendar: calendar))
+    }
+
+    /// Focus minutes per priority for a set of priorities (one fetch).
+    static func focusMinutes(byPriority priorities: [WeeklyPriority], context: ModelContext, calendar: MiloCalendar) -> [UUID: Int] {
+        focusMinutes(byPriority: priorities, sessions: sessions(context: context), calendar: calendar)
+    }
+
+    /// Same, from sessions a view already has (an @Query keeps it live).
+    static func focusMinutes(byPriority priorities: [WeeklyPriority], sessions all: [FocusSession], calendar: MiloCalendar) -> [UUID: Int] {
+        let starts = priorities.compactMap { DayKey(storageString: $0.weekStartRaw) }
+        guard let first = starts.min(), let last = starts.max() else { return [:] }
+        let end = last.adding(days: 6, calendar: calendar.calendar)
+        let pool = all.filter {
+            let d = calendar.day($0.startedAt)
+            return d >= first && d <= end && $0.focusedSeconds > 0
+        }
+        var result: [UUID: Int] = [:]
+        for p in priorities {
+            guard let start = DayKey(storageString: p.weekStartRaw) else { continue }
+            let end = start.adding(days: 6, calendar: calendar.calendar)
+            let inWeek = pool.filter { let d = calendar.day($0.startedAt); return d >= start && d <= end }
+            result[p.id] = focusMinutes(for: [p], sessions: inWeek)
+        }
+        return result
+    }
+
+    /// Focus minutes this goal's month across its priorities (and sessions snapshotted to the goal).
+    static func focusMinutes(for goal: MonthlyGoal, context: ModelContext, calendar: MiloCalendar) -> Int {
+        guard let month = DayKey(storageString: goal.monthRaw) else { return 0 }
+        let end = DayKey(year: month.year, month: month.month, day: calendar.daysInMonth(containing: month))
+        let pool = sessions(context: context, from: month, through: end, calendar: calendar)
+        let direct = pool.filter { $0.linkedGoalID == goal.id }
+        let viaPriorities = pool.filter { $0.linkedGoalID == nil }
+        let seconds = direct.map(\.focusedSeconds).reduce(0, +)
+            + Double(focusMinutes(for: goal.priorities, sessions: viaPriorities) * 60)
+        return Int((seconds / 60).rounded())
+    }
+
+    private static func focusMinutes(for priorities: [WeeklyPriority], sessions: [FocusSession]) -> Int {
+        var counted = Set<UUID>()
+        var seconds = 0.0
+        for p in priorities {
+            let taskIDs = Set(p.tasks.map(\.id))
+            for s in sessions where !counted.contains(s.id) && session(s, counts: p, taskIDs: taskIDs) {
+                counted.insert(s.id)
+                seconds += s.focusedSeconds
+            }
+        }
+        return Int((seconds / 60).rounded())
     }
 }
 

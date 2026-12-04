@@ -26,26 +26,44 @@ enum ReviewScheduler {
     }
 }
 
-/// "New week. What would make it a good one?" — last week's wins → pick/carry priorities → link to goals.
+/// "New week. What would make it a good one?" — look back in time spent → what got in the way (only if
+/// something fell short) → pick this week's priorities, with Milo's gentler suggestion when last week was heavy.
 struct WeeklyReviewFlow: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
     @Environment(AppSettings.self) private var settings
 
+    /// A priority being planned for this week (carried over or new).
+    private struct Draft: Identifiable {
+        var id = UUID()
+        var title: String
+        var emoji: String
+        var color: ColorKey
+        var goalID: UUID?
+        var target: Int?
+        /// Last week's priority this carries over.
+        var sourceID: UUID?
+        /// The target last week, when Milo suggests a smaller one.
+        var previousTarget: Int?
+        var suggestionAnswered = false
+        /// "Avoided it": add a 10-minute first step on Today.
+        var addFirstStep = false
+    }
+
     @State private var step = 0
-    @State private var carry: Set<UUID> = []
-    @State private var newTitles: [String] = []
+    @State private var loaded = false
+    @State private var lastWeekPriorities: [WeeklyPriority] = []
+    @State private var minutesByPriority: [UUID: Int] = [:]
+    @State private var lastWeekStats: StatsService.Week?
+    @State private var blockers: Set<ReviewBlocker> = []
+    @State private var showNote = false
+    @State private var note = ""
+    @State private var drafts: [Draft] = []
     @State private var draft = ""
-    @State private var links: [String: UUID] = [:]
 
     private var calendar: MiloCalendar { settings.calendar }
     private var thisWeek: DayKey { calendar.weekStart(containing: Date()) }
     private var lastWeek: DayKey { thisWeek.adding(days: -7, calendar: calendar.calendar) }
-
-    private var lastWeekPriorities: [WeeklyPriority] {
-        let key = lastWeek.storageString
-        return (try? context.fetch(FetchDescriptor<WeeklyPriority>(predicate: #Predicate { $0.weekStartRaw == key }, sortBy: [SortDescriptor(\.sortIndex)]))) ?? []
-    }
 
     private var thisWeekPriorities: [WeeklyPriority] {
         let key = thisWeek.storageString
@@ -59,6 +77,16 @@ struct WeeklyReviewFlow: View {
 
     private var capacity: Int { Rollups.maxWeeklyPriorities - thisWeekPriorities.count }
 
+    private var weeks: [WeeklyReviewRules.PriorityWeek] {
+        lastWeekPriorities.map { p in
+            WeeklyReviewRules.PriorityWeek(minutes: minutesByPriority[p.id] ?? 0, target: p.weeklyTargetMinutes,
+                                           tasksTotal: p.progress.linkedTotal, tasksDone: p.progress.linkedDone,
+                                           manualDone: p.manualDone)
+        }
+    }
+
+    private var suggestion: ReviewSuggestion { WeeklyReviewRules.suggestion(priorities: weeks, blockers: blockers) }
+
     var body: some View {
         VStack(alignment: .leading, spacing: Space.l) {
             HStack {
@@ -66,16 +94,20 @@ struct WeeklyReviewFlow: View {
                 Spacer()
                 StepDots(count: 3, current: step)
             }
-            MiloView(mood: step == 0 ? .proud : .curious, size: 84)
-            Group {
-                switch step {
-                case 0: wins
-                case 1: pick
-                default: link
+            MiloView(mood: step == 0 ? .proud : (step == 1 ? .supportive : .curious), size: 84)
+            ScrollView {
+                Group {
+                    switch step {
+                    case 0: lookBack
+                    case 1: inTheWay
+                    default: pick
+                    }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity))
             }
-            .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity))
-            Spacer(minLength: 0)
+            .scrollIndicators(.hidden)
+            .scrollDismissesKeyboard(.interactively)
             Button(step == 2 ? "Start the week" : "Continue") { advance() }
                 .buttonStyle(InkPillButtonStyle())
         }
@@ -83,115 +115,281 @@ struct WeeklyReviewFlow: View {
         .background(OrbGlowBackground())
         .miloSheet([.large])
         .interactiveDismissDisabled(false)
+        .onAppear(perform: load)
     }
 
-    private var wins: some View {
-        let stats = StatsService.week(context: context, calendar: calendar, now: lastWeek.adding(days: 3, calendar: calendar.calendar).date(in: calendar.calendar))
-        let done = lastWeekPriorities.filter { $0.progress.isComplete }
-        return VStack(alignment: .leading, spacing: Space.m) {
-            Text("New week. What would make it a good one?")
+    // MARK: Step 1 — look back
+
+    private var lookBack: some View {
+        VStack(alignment: .leading, spacing: Space.m) {
+            Text("New week. First, a look back.")
                 .font(MiloType.displayL)
                 .foregroundStyle(Palette.ink)
-            Text("First, last week's wins.").font(MiloType.callout).foregroundStyle(Palette.inkSecondary)
+            Text("No grades. Just where the time went.").font(MiloType.callout).foregroundStyle(Palette.inkSecondary)
             HStack(spacing: Space.s) {
-                StatTile(value: String(format: "%.1fh", Double(stats.focusMinutesThisWeek) / 60), label: "focus")
-                StatTile(value: "\(stats.tasksDoneThisWeek)", label: "done")
-                StatTile(value: "\(done.count)", label: "priorities")
+                StatTile(value: String(format: "%.1fh", Double(lastWeekStats?.focusMinutesThisWeek ?? 0) / 60), label: "focus")
+                StatTile(value: "\(lastWeekStats?.tasksDoneThisWeek ?? 0)", label: "done")
+                StatTile(value: "\(lastWeekPriorities.filter { $0.progress.isComplete }.count)", label: "priorities")
             }
-            ForEach(done) { p in
-                Label(p.title, systemImage: "checkmark.circle.fill")
-                    .font(MiloType.body)
-                    .foregroundStyle(Palette.success)
+            if !lastWeekPriorities.isEmpty {
+                VStack(spacing: 0) {
+                    ForEach(Array(lastWeekPriorities.enumerated()), id: \.element.id) { index, p in
+                        if index > 0 { Rectangle().fill(Palette.hairline).frame(height: 1).padding(.leading, 56) }
+                        lookBackRow(p)
+                    }
+                }
+                .glassBackground()
             }
         }
     }
 
-    private var pick: some View {
-        let unfinished = lastWeekPriorities.filter { !$0.progress.isComplete }
-        return VStack(alignment: .leading, spacing: Space.m) {
-            Text("Pick three. Five at most.")
+    private func lookBackRow(_ p: WeeklyPriority) -> some View {
+        let minutes = minutesByPriority[p.id] ?? 0
+        let progress = p.progress
+        return HStack(spacing: Space.s) {
+            TaskSymbolView(symbol: p.emoji, color: p.color, size: 36)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(p.title).font(MiloType.body).foregroundStyle(Palette.ink)
+                lookBackLine(minutes: minutes, target: p.weeklyTargetMinutes, progress: progress)
+                    .font(MiloType.caption)
+                    .foregroundStyle(Palette.inkSecondary)
+                    .monospacedDigit()
+            }
+            Spacer()
+            RoundCheck(isDone: progress.isComplete, size: 22)
+        }
+        .padding(.horizontal, Space.m)
+        .padding(.vertical, Space.s)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func lookBackLine(minutes: Int, target: Int?, progress: PriorityProgress) -> Text {
+        let time: Text = target.map { Text("\(DurationText.short(minutes: minutes)) of \(DurationText.short(minutes: $0))") }
+            ?? Text("\(DurationText.short(minutes: minutes)) focused")
+        guard progress.linkedTotal > 0 else { return time }
+        return Text("\(time) · \(progress.linkedDone)/\(progress.linkedTotal) tasks done")
+    }
+
+    // MARK: Step 2 — what got in the way?
+
+    private var inTheWay: some View {
+        VStack(alignment: .leading, spacing: Space.m) {
+            Text("What got in the way?")
                 .font(MiloType.displayL)
                 .foregroundStyle(Palette.ink)
-            if !unfinished.isEmpty {
-                Text("Carry over from last week").microStyle().foregroundStyle(Palette.inkSecondary)
-                FlowLayout {
-                    ForEach(unfinished) { p in
-                        Chip(title: Text(verbatim: "\(p.emoji) \(p.title)"), systemImage: carry.contains(p.id) ? "checkmark" : nil,
-                             isSelected: carry.contains(p.id)) {
-                            if carry.contains(p.id) { carry.remove(p.id) } else if carry.count + newTitles.count < capacity { carry.insert(p.id) }
-                        }
+            Text("It happens to everyone. Pick any that fit.").font(MiloType.callout).foregroundStyle(Palette.inkSecondary)
+            FlowLayout {
+                ForEach(ReviewBlocker.allCases) { b in
+                    Chip(title: Text(b.title), systemImage: blockers.contains(b) ? "checkmark" : nil, isSelected: blockers.contains(b)) {
+                        withAnimation(Motion.chip) { blockers.formSymmetricDifference([b]) }
                     }
                 }
+                Chip(title: Text("Something else"), systemImage: showNote ? "checkmark" : nil, isSelected: showNote) {
+                    withAnimation(Motion.chip) { showNote.toggle() }
+                }
             }
-            ForEach(newTitles, id: \.self) { t in
-                Label(t, systemImage: "sparkles").font(MiloType.body).foregroundStyle(Palette.ink)
-            }
-            if carry.count + newTitles.count < capacity {
-                TextField("Something new…", text: $draft)
+            if showNote {
+                TextField("In your words…", text: $note, axis: .vertical)
                     .font(MiloType.body)
-                    .submitLabel(.done)
-                    .onSubmit {
-                        let t = draft.trimmingCharacters(in: .whitespacesAndNewlines)
-                        if !t.isEmpty { withAnimation(Motion.screen) { newTitles.append(t) } }
-                        draft = ""
-                    }
+                    .lineLimit(1...4)
                     .padding(Space.m)
                     .glassBackground(radius: Radius.row)
             }
         }
     }
 
-    private var link: some View {
+    // MARK: Step 3 — pick this week's priorities
+
+    private var pick: some View {
+        let unfinished = lastWeekPriorities.filter { !$0.progress.isComplete }
         let goals = monthGoals
-        let titles = lastWeekPriorities.filter { carry.contains($0.id) }.map(\.title) + newTitles
         return VStack(alignment: .leading, spacing: Space.m) {
-            Text("Link them to this month?")
+            Text("Pick three. Five at most.")
                 .font(MiloType.displayL)
                 .foregroundStyle(Palette.ink)
-            if goals.isEmpty || titles.isEmpty {
-                Text(titles.isEmpty ? "Nothing new to link. That's fine too." : "No monthly goals yet. You can add them on the Plan tab.")
-                    .font(MiloType.callout)
-                    .foregroundStyle(Palette.inkSecondary)
-            } else {
-                OptionGroup {
-                    ForEach(titles, id: \.self) { t in
-                        OptionRow(title: LocalizedStringKey(t), systemImage: "sparkles", color: .lavender) {
-                            Menu {
-                                Button("None") { links[t] = nil }
-                                ForEach(goals) { g in Button(g.emoji + " " + g.title) { links[t] = g.id } }
-                            } label: {
-                                ValueCapsule(text: goals.first { $0.id == links[t] }.map { Text(verbatim: $0.title) } ?? Text("None"))
-                            }
+            if let line = suggestionLine {
+                Text(line).font(MiloType.callout).foregroundStyle(Palette.inkSecondary)
+            }
+            if !unfinished.isEmpty {
+                Text("Carry over from last week").microStyle().foregroundStyle(Palette.inkSecondary)
+                FlowLayout {
+                    ForEach(unfinished) { p in
+                        let carried = drafts.contains { $0.sourceID == p.id }
+                        Chip(title: Text(verbatim: "\(p.emoji) \(p.title)"), systemImage: carried ? "checkmark" : nil, isSelected: carried) {
+                            toggleCarry(p)
                         }
                     }
                 }
             }
+            ForEach($drafts) { $d in
+                draftRow($d, goals: goals)
+            }
+            if drafts.count < capacity {
+                TextField("Something new…", text: $draft)
+                    .font(MiloType.body)
+                    .submitLabel(.done)
+                    .onSubmit(addNew)
+                    .padding(Space.m)
+                    .glassBackground(radius: Radius.row)
+            }
+        }
+    }
+
+    private var suggestionLine: LocalizedStringKey? {
+        switch suggestion {
+        case .smallerTargets: return "Last week was a lot. A smaller target can make this one feel doable."
+        case .smallerFirstStep: return "Hard to start? A 10-minute first step on Today often does it."
+        case .none: return nil
+        }
+    }
+
+    private func draftRow(_ d: Binding<Draft>, goals: [MonthlyGoal]) -> some View {
+        let value = d.wrappedValue
+        return VStack(alignment: .leading, spacing: Space.s) {
+            HStack(spacing: Space.s) {
+                TaskSymbolView(symbol: value.emoji, color: value.color, size: 36)
+                Text(verbatim: value.title).font(MiloType.body).foregroundStyle(Palette.ink)
+                Spacer(minLength: 0)
+            }
+            HStack(spacing: Space.xs) {
+                if !goals.isEmpty {
+                    Menu {
+                        Button("No goal") { d.wrappedValue.goalID = nil }
+                        ForEach(goals) { g in Button(g.emoji + " " + g.title) { d.wrappedValue.goalID = g.id } }
+                    } label: {
+                        ValueCapsule(text: goals.first { $0.id == value.goalID }.map { Text(verbatim: "\($0.emoji) \($0.title)") } ?? Text("Link a goal"))
+                    }
+                }
+                Menu {
+                    Button("No target") { d.wrappedValue.target = nil }
+                    ForEach(WeeklyTarget.options, id: \.self) { m in
+                        Button(DurationText.short(minutes: m)) { d.wrappedValue.target = m }
+                    }
+                } label: {
+                    ValueCapsule(text: value.target.map { Text("\(DurationText.short(minutes: $0)) a week") } ?? Text("Time target"))
+                }
+            }
+            if suggestion == .smallerTargets, let previous = value.previousTarget, !value.suggestionAnswered {
+                let smaller = WeeklyTarget.smaller(than: previous)
+                HStack(spacing: Space.xs) {
+                    Text("Try \(DurationText.short(minutes: smaller)) instead of \(DurationText.short(minutes: previous))?")
+                        .font(MiloType.caption)
+                        .foregroundStyle(Palette.ink)
+                    Spacer(minLength: 0)
+                    Chip(title: Text("Sure")) {
+                        withAnimation(Motion.chip) {
+                            d.wrappedValue.target = smaller
+                            d.wrappedValue.suggestionAnswered = true
+                        }
+                    }
+                    Chip(title: Text("Keep it")) {
+                        withAnimation(Motion.chip) { d.wrappedValue.suggestionAnswered = true }
+                    }
+                }
+            }
+            if suggestion == .smallerFirstStep, value.sourceID != nil {
+                Chip(title: Text("Add a 10-min first step today"), systemImage: value.addFirstStep ? "checkmark" : "plus",
+                     isSelected: value.addFirstStep) {
+                    withAnimation(Motion.chip) { d.wrappedValue.addFirstStep.toggle() }
+                }
+            }
+        }
+        .padding(Space.m)
+        .glassBackground(radius: Radius.row)
+    }
+
+    // MARK: Actions
+
+    private func load() {
+        guard !loaded else { return }
+        loaded = true
+        let key = lastWeek.storageString
+        lastWeekPriorities = (try? context.fetch(FetchDescriptor<WeeklyPriority>(predicate: #Predicate { $0.weekStartRaw == key },
+                                                                                   sortBy: [SortDescriptor(\.sortIndex)]))) ?? []
+        minutesByPriority = StatsService.focusMinutes(byPriority: lastWeekPriorities, context: context, calendar: calendar)
+        let midLastWeek = lastWeek.adding(days: 3, calendar: calendar.calendar).date(in: calendar.calendar)
+        lastWeekStats = StatsService.week(context: context, calendar: calendar, now: midLastWeek)
+        // First week: nothing to look back on, so go straight to picking.
+        if !WeeklyReviewRules.hasLookBack(priorities: weeks, focusMinutes: lastWeekStats?.focusMinutesThisWeek ?? 0) {
+            step = 2
+        }
+    }
+
+    private func toggleCarry(_ p: WeeklyPriority) {
+        withAnimation(Motion.screen) {
+            if let index = drafts.firstIndex(where: { $0.sourceID == p.id }) {
+                drafts.remove(at: index)
+            } else if drafts.count < capacity {
+                drafts.append(Draft(title: p.title, emoji: p.emoji, color: p.color, goalID: p.goal?.id,
+                                    target: p.weeklyTargetMinutes, sourceID: p.id, previousTarget: p.weeklyTargetMinutes))
+            }
+        }
+    }
+
+    private func addNew() {
+        let t = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        draft = ""
+        guard !t.isEmpty, drafts.count < capacity else { return }
+        let guess = EmojiGuess.match(t)
+        withAnimation(Motion.screen) {
+            drafts.append(Draft(title: t, emoji: guess?.0 ?? "✨", color: guess?.1 ?? .lavender))
         }
     }
 
     private func advance() {
-        if step < 2 {
-            withAnimation(Motion.screen) { step += 1 }
-            return
+        switch step {
+        case 0:
+            let next = WeeklyReviewRules.shouldAskWhatGotInTheWay(weeks) ? 1 : 2
+            withAnimation(Motion.screen) { step = next }
+        case 1:
+            saveReflection()
+            withAnimation(Motion.screen) { step = 2 }
+        default:
+            finish()
         }
+    }
+
+    private func saveReflection() {
+        let text = showNote ? note.trimmingCharacters(in: .whitespacesAndNewlines) : ""
+        guard !blockers.isEmpty || !text.isEmpty else { return }
+        let ordered = ReviewBlocker.allCases.filter { blockers.contains($0) }
+        context.insert(WeekReflection(weekStart: lastWeek, blockers: ordered, note: text))
+        try? context.save()
+    }
+
+    private func finish() {
+        addNew()
         var index = thisWeekPriorities.count
         let goals = monthGoals
-        for p in lastWeekPriorities where carry.contains(p.id) {
-            let copy = WeeklyPriority(title: p.title, emoji: p.emoji, color: p.color, weekStart: thisWeek, sortIndex: index)
-            copy.goal = goals.first { $0.id == links[p.title] } ?? p.goal
-            context.insert(copy)
-            index += 1
-        }
-        for t in newTitles where index < Rollups.maxWeeklyPriorities {
-            let p = WeeklyPriority(title: t, emoji: EmojiGuess.emoji(for: t), color: .lavender, weekStart: thisWeek, sortIndex: index)
-            p.goal = goals.first { $0.id == links[t] }
+        let today = calendar.day(Date())
+        for d in drafts where index < Rollups.maxWeeklyPriorities {
+            let p = WeeklyPriority(title: d.title, emoji: d.emoji, color: d.color, weekStart: thisWeek, sortIndex: index)
+            p.goal = goals.first { $0.id == d.goalID }
+                ?? lastWeekPriorities.first { $0.id == d.sourceID && $0.goal?.id == d.goalID }?.goal
+            p.weeklyTargetMinutes = d.target
             context.insert(p)
+            if d.addFirstStep {
+                let title = String(localized: "First step: \(d.title)")
+                TaskRepository.add(title: title, emoji: d.emoji, color: d.color, day: today,
+                                   durationMinutes: LinkedTaskDefaults.smallStepMinutes, priority: p, in: context)
+            }
             index += 1
         }
         settings.lastWeeklyReview = thisWeek.storageString
         MiloStore.save()
         Haptics.success()
         dismiss()
+    }
+}
+
+extension ReviewBlocker {
+    var title: LocalizedStringKey {
+        switch self {
+        case .tooMuchPlanned: return "Too much planned"
+        case .unexpected: return "Unexpected stuff"
+        case .lowEnergy: return "Low energy"
+        case .avoided: return "Avoided it"
+        }
     }
 }
 

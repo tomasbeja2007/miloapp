@@ -1,16 +1,40 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ a week": {
+      "extractionState": "manual"
+    },
     "%@ block until %@.": {
       "extractionState": "manual"
     },
+    "%@ focused": {
+      "extractionState": "manual"
+    },
+    "%@ focused this month": {
+      "extractionState": "manual"
+    },
     "%@ for the first year, then %@. Auto-renews until cancelled.": {
+      "extractionState": "manual"
+    },
+    "%@ is still open. Just 10 minutes?": {
+      "extractionState": "manual"
+    },
+    "%@ is up next. Start now?": {
+      "extractionState": "manual"
+    },
+    "%@ logged": {
+      "extractionState": "manual"
+    },
+    "%@ of %@": {
       "extractionState": "manual"
     },
     "%@ starts in 10 minutes. Wrap up what you're on.": {
       "extractionState": "manual"
     },
     "%@ the first year, then %@": {
+      "extractionState": "manual"
+    },
+    "%@ · %lld/%@ tasks done": {
       "extractionState": "manual"
     },
     "%@ – %@ · what would make it good": {
@@ -160,6 +184,9 @@
     "Add 5 minutes": {
       "extractionState": "manual"
     },
+    "Add a 10-min first step today": {
+      "extractionState": "manual"
+    },
     "Add a goal": {
       "extractionState": "manual"
     },
@@ -172,6 +199,9 @@
     "Add a task": {
       "extractionState": "manual"
     },
+    "Add a time": {
+      "extractionState": "manual"
+    },
     "Add as": {
       "extractionState": "manual"
     },
@@ -182,6 +212,12 @@
       "extractionState": "manual"
     },
     "Add to %@": {
+      "extractionState": "manual"
+    },
+    "Add to Today": {
+      "extractionState": "manual"
+    },
+    "Add to tomorrow": {
       "extractionState": "manual"
     },
     "Add to your afternoon": {
@@ -209,6 +245,9 @@
       "extractionState": "manual"
     },
     "All done. Lovely.": {
+      "extractionState": "manual"
+    },
+    "All done. Nice.": {
       "extractionState": "manual"
     },
     "Allow nudges": {
@@ -272,6 +311,9 @@
       "extractionState": "manual"
     },
     "Available": {
+      "extractionState": "manual"
+    },
+    "Avoided it": {
       "extractionState": "manual"
     },
     "Back": {
@@ -349,6 +391,9 @@
     "Check off every task in a day.": {
       "extractionState": "manual"
     },
+    "Check off your first task or finish your first focus session.": {
+      "extractionState": "manual"
+    },
     "Choose": {
       "extractionState": "manual"
     },
@@ -364,6 +409,9 @@
     "Clean Sweep": {
       "extractionState": "manual"
     },
+    "Clear time": {
+      "extractionState": "manual"
+    },
     "Close": {
       "extractionState": "manual"
     },
@@ -373,7 +421,7 @@
     "Collapses the group": {
       "extractionState": "manual"
     },
-    "Come back after a few days away.": {
+    "Come back after a few days away, or rescue a day that slipped.": {
       "extractionState": "manual"
     },
     "Comeback": {
@@ -392,6 +440,9 @@
       "extractionState": "manual"
     },
     "Connect Screen Time": {
+      "extractionState": "manual"
+    },
+    "Connect Screen Time to see where today went. It stays on your phone.": {
       "extractionState": "manual"
     },
     "Connected": {
@@ -499,6 +550,9 @@
     "Drink water": {
       "extractionState": "manual"
     },
+    "Drop it": {
+      "extractionState": "manual"
+    },
     "Duration": {
       "extractionState": "manual"
     },
@@ -574,13 +628,10 @@
     "Finish five Hard Mode sessions.": {
       "extractionState": "manual"
     },
-    "Finish your first focus session.": {
-      "extractionState": "manual"
-    },
     "First Step": {
       "extractionState": "manual"
     },
-    "First, last week's wins.": {
+    "First step: %@": {
       "extractionState": "manual"
     },
     "Five Hard Mode sessions, seen through.": {
@@ -661,6 +712,9 @@
     "Hard Mode is on.": {
       "extractionState": "manual"
     },
+    "Hard to start? A 10-minute first step on Today often does it.": {
+      "extractionState": "manual"
+    },
     "Headline · body · caption": {
       "extractionState": "manual"
     },
@@ -715,10 +769,16 @@
     "If you hand just one hour a day back to focus:": {
       "extractionState": "manual"
     },
+    "In your words…": {
+      "extractionState": "manual"
+    },
     "Ink pill": {
       "extractionState": "manual"
     },
     "Iron Will": {
+      "extractionState": "manual"
+    },
+    "It happens to everyone. Pick any that fit.": {
       "extractionState": "manual"
     },
     "It's fine to stop. Hold for 30 seconds to end the session and lift the blocks. You get one of these a week.": {
@@ -736,6 +796,9 @@
     "Keep going": {
       "extractionState": "manual"
     },
+    "Keep it": {
+      "extractionState": "manual"
+    },
     "Last month": {
       "extractionState": "manual"
     },
@@ -743,6 +806,9 @@
       "extractionState": "manual"
     },
     "Last week": {
+      "extractionState": "manual"
+    },
+    "Last week was a lot. A smaller target can make this one feel doable.": {
       "extractionState": "manual"
     },
     "Lavender": {
@@ -781,7 +847,7 @@
     "Lime": {
       "extractionState": "manual"
     },
-    "Link them to this month?": {
+    "Link a goal": {
       "extractionState": "manual"
     },
     "Link to weekly priority": {
@@ -808,10 +874,16 @@
     "Lovely": {
       "extractionState": "manual"
     },
+    "Low energy": {
+      "extractionState": "manual"
+    },
     "Lunch away from screens": {
       "extractionState": "manual"
     },
     "Make a copy": {
+      "extractionState": "manual"
+    },
+    "Make it 10 min": {
       "extractionState": "manual"
     },
     "Make the bed": {
@@ -856,7 +928,13 @@
     "Milo Pro · Monthly": {
       "extractionState": "manual"
     },
+    "Milo has it ready. Tap to start.": {
+      "extractionState": "manual"
+    },
     "Milo tells you what's left today.": {
+      "extractionState": "manual"
+    },
+    "Milo will nudge you then, with the timer ready.": {
       "extractionState": "manual"
     },
     "Milo · ready when you are": {
@@ -907,6 +985,9 @@
     "Most popular": {
       "extractionState": "manual"
     },
+    "Move to today": {
+      "extractionState": "manual"
+    },
     "Move to tomorrow": {
       "extractionState": "manual"
     },
@@ -949,7 +1030,7 @@
     "New week": {
       "extractionState": "manual"
     },
-    "New week. What would make it a good one?": {
+    "New week. First, a look back.": {
       "extractionState": "manual"
     },
     "Next block": {
@@ -985,10 +1066,13 @@
     "No duration": {
       "extractionState": "manual"
     },
-    "No judgement. Phones are designed to be hard to put down.": {
+    "No goal": {
       "extractionState": "manual"
     },
-    "No monthly goals yet. You can add them on the Plan tab.": {
+    "No grades. Just where the time went.": {
+      "extractionState": "manual"
+    },
+    "No judgement. Phones are designed to be hard to put down.": {
       "extractionState": "manual"
     },
     "No payment due now": {
@@ -1004,6 +1088,12 @@
       "extractionState": "manual"
     },
     "No surprises: you can manage or cancel anytime in Settings.": {
+      "extractionState": "manual"
+    },
+    "No target": {
+      "extractionState": "manual"
+    },
+    "No time": {
       "extractionState": "manual"
     },
     "No trial": {
@@ -1027,9 +1117,6 @@
     "Notes": {
       "extractionState": "manual"
     },
-    "Nothing new to link. That's fine too.": {
-      "extractionState": "manual"
-    },
     "Nothing specific": {
       "extractionState": "manual"
     },
@@ -1048,6 +1135,9 @@
     "On": {
       "extractionState": "manual"
     },
+    "On today's list. Finish it to keep your streak.": {
+      "extractionState": "manual"
+    },
     "Once": {
       "extractionState": "manual"
     },
@@ -1055,6 +1145,12 @@
       "extractionState": "manual"
     },
     "One per week, for Hard Mode": {
+      "extractionState": "manual"
+    },
+    "One piece of “%@”.": {
+      "extractionState": "manual"
+    },
+    "One small step…": {
       "extractionState": "manual"
     },
     "One tap into focus, plus your next block.": {
@@ -1073,6 +1169,9 @@
       "extractionState": "manual"
     },
     "Optional": {
+      "extractionState": "manual"
+    },
+    "Optional. Filled by focus sessions": {
       "extractionState": "manual"
     },
     "Options": {
@@ -1169,6 +1268,9 @@
       "extractionState": "manual"
     },
     "Ready when you are": {
+      "extractionState": "manual"
+    },
+    "Recommended for goal tasks": {
       "extractionState": "manual"
     },
     "Reconnect": {
@@ -1306,6 +1408,9 @@
     "Small caps": {
       "extractionState": "manual"
     },
+    "Something else": {
+      "extractionState": "manual"
+    },
     "Something new…": {
       "extractionState": "manual"
     },
@@ -1321,6 +1426,9 @@
     "Sounds": {
       "extractionState": "manual"
     },
+    "Start 10 min": {
+      "extractionState": "manual"
+    },
     "Start Focus": {
       "extractionState": "manual"
     },
@@ -1334,6 +1442,9 @@
       "extractionState": "manual"
     },
     "Start focus": {
+      "extractionState": "manual"
+    },
+    "Start focus on %@": {
       "extractionState": "manual"
     },
     "Start focus on this": {
@@ -1388,6 +1499,9 @@
       "extractionState": "manual"
     },
     "Sunday": {
+      "extractionState": "manual"
+    },
+    "Sure": {
       "extractionState": "manual"
     },
     "System": {
@@ -1453,7 +1567,16 @@
     "Three things, maybe five.": {
       "extractionState": "manual"
     },
+    "Time": {
+      "extractionState": "manual"
+    },
+    "Time for %@ · %lld min": {
+      "extractionState": "manual"
+    },
     "Time of day": {
+      "extractionState": "manual"
+    },
+    "Time target": {
       "extractionState": "manual"
     },
     "Tip: link tasks to this priority from a task's menu. Progress fills in as you check them off.": {
@@ -1468,13 +1591,25 @@
     "Tomorrow": {
       "extractionState": "manual"
     },
+    "Too much planned": {
+      "extractionState": "manual"
+    },
     "Touch Grass": {
+      "extractionState": "manual"
+    },
+    "Toward “%@”. Small is good.": {
       "extractionState": "manual"
     },
     "Trial ends %@": {
       "extractionState": "manual"
     },
+    "Try %@ instead of %@?": {
+      "extractionState": "manual"
+    },
     "Try “tomorrow”, “tonight”, “mon”, “25m”, “1h” or “every day”.": {
+      "extractionState": "manual"
+    },
+    "Unexpected stuff": {
       "extractionState": "manual"
     },
     "Unlocked": {
@@ -1540,13 +1675,25 @@
     "Weekly review": {
       "extractionState": "manual"
     },
+    "Weekly time": {
+      "extractionState": "manual"
+    },
     "Welcome back. No catching up needed.": {
       "extractionState": "manual"
     },
     "What best describes you?": {
       "extractionState": "manual"
     },
+    "What can you do today?": {
+      "extractionState": "manual"
+    },
+    "What can you do tomorrow?": {
+      "extractionState": "manual"
+    },
     "What do you want help with?": {
+      "extractionState": "manual"
+    },
+    "What got in the way?": {
       "extractionState": "manual"
     },
     "What matters this week?": {
@@ -1564,7 +1711,16 @@
     "What's on today": {
       "extractionState": "manual"
     },
+    "What's one step this week?": {
+      "extractionState": "manual"
+    },
+    "What's one thing for today?": {
+      "extractionState": "manual"
+    },
     "What's one thing that would make it count?": {
+      "extractionState": "manual"
+    },
+    "When will you do it?": {
       "extractionState": "manual"
     },
     "Which apps pull you away the most?": {
@@ -1586,6 +1742,9 @@
       "extractionState": "manual"
     },
     "Workout": {
+      "extractionState": "manual"
+    },
+    "Yesterday's %@ slipped. Move it to today, or make it smaller?": {
       "extractionState": "manual"
     },
     "You can't end early": {

@@ -9,18 +9,18 @@ const dir = new URL('.', import.meta.url).pathname;
 mkdirSync(dir + 'svg/milo', { recursive: true });
 mkdirSync(dir + 'png', { recursive: true });
 
-for (const mood of MOODS) writeFileSync(`${dir}svg/milo/milo-${mood}.svg`, miloSVG({ mood, leaves: 2, size: 200, uid: mood }));
-for (let l = 0; l <= 4; l++) writeFileSync(`${dir}svg/milo/milo-sprout-${l}.svg`, miloSVG({ mood: 'happy', leaves: l, size: 200, uid: 's' + l }));
+for (const mood of MOODS) writeFileSync(`${dir}svg/milo/milo-${mood}.svg`, miloSVG({ mood, stage: 0, size: 200, uid: mood }));
+for (let l = 0; l <= 4; l++) writeFileSync(`${dir}svg/milo/milo-streak-${l}.svg`, miloSVG({ mood: 'happy', stage: l, size: 200, uid: 's' + l }));
 
 const cell = (svg, label, bg, fg) => `<div style="background:${bg};border-radius:28px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:6px">${svg}<span style="font:600 12px -apple-system,Inter,sans-serif;color:${fg}">${label}</span></div>`;
-const row = (bg, fg) => MOODS.map((m) => cell(miloSVG({ mood: m, leaves: 2, size: 150, uid: m + bg.slice(1, 4) }), m, bg, fg)).join('');
+const row = (bg, fg) => MOODS.map((m) => cell(miloSVG({ mood: m, stage: 0, size: 150, uid: m + bg.slice(1, 4) }), m, bg, fg)).join('');
 const small = (bg) => MOODS.map((m) => `<div style="background:${bg};padding:6px;border-radius:12px">${miloSVG({ mood: m, size: 48, uid: 'x' + m + bg.slice(1, 4) })}</div>`).join('');
-const sprouts = [0, 1, 2, 3, 4].map((l) => cell(miloSVG({ mood: 'happy', leaves: l, size: 120, uid: 'sp' + l }), `streak stage ${l}`, '#F5F6F2', '#26302A')).join('');
-const html = `<html><body style="margin:0;padding:24px;background:#E9ECE6;font-family:sans-serif">
-<div style="display:grid;grid-template-columns:repeat(9,1fr);gap:10px">${row('#F5F6F2', '#26302A')}</div>
-<div style="display:grid;grid-template-columns:repeat(9,1fr);gap:10px;margin-top:10px">${row('#14211A', '#fff')}</div>
-<div style="display:flex;gap:10px;margin-top:14px">${small('#F5F6F2')}</div>
-<div style="display:flex;gap:10px;margin-top:8px">${small('#0E1311')}</div>
+const sprouts = [0, 1, 2, 3, 4].map((l) => cell(miloSVG({ mood: 'happy', stage: l, size: 120, uid: 'sp' + l }), `streak stage ${l}`, '#F7F5F0', '#26302A')).join('');
+const html = `<html><body style="margin:0;padding:24px;background:#F2F0EB;font-family:sans-serif">
+<div style="display:grid;grid-template-columns:repeat(9,1fr);gap:10px">${row('#F7F5F0', '#26302A')}</div>
+<div style="display:grid;grid-template-columns:repeat(9,1fr);gap:10px;margin-top:10px">${row('#1C1B19', '#fff')}</div>
+<div style="display:flex;gap:10px;margin-top:14px">${small('#F7F5F0')}</div>
+<div style="display:flex;gap:10px;margin-top:8px">${small('#1C1B19')}</div>
 <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px;width:900px">${sprouts}</div>
 </body></html>`;
 writeFileSync(dir + 'svg/milo/sheet.html', html);

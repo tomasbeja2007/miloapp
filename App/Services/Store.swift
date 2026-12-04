@@ -7,7 +7,7 @@ import MiloCore
 enum MiloStore {
     static let schema = Schema([
         TaskItem.self, Subtask.self, TaskSeries.self, WeeklyPriority.self, MonthlyGoal.self,
-        FocusMode.self, FocusSession.self, BlockSchedule.self, MilestoneUnlock.self,
+        FocusMode.self, FocusSession.self, BlockSchedule.self, MilestoneUnlock.self, WeekReflection.self,
     ])
 
     static let shared: ModelContainer = make()
@@ -81,9 +81,11 @@ enum TaskRepository {
     @discardableResult
     static func add(title: String, emoji: String = "✨", color: ColorKey = .lavender, day: DayKey, timeOfDay: TimeOfDay = .anytime,
                     durationMinutes: Int? = nil, recurrence: RecurrenceRule = .none, notes: String = "",
-                    priority: WeeklyPriority? = nil, in context: ModelContext = MiloStore.context) -> TaskItem {
+                    priority: WeeklyPriority? = nil, scheduledTime: Date? = nil,
+                    in context: ModelContext = MiloStore.context) -> TaskItem {
         let task = TaskItem(title: title, emoji: emoji, color: color, day: day, timeOfDay: timeOfDay, durationMinutes: durationMinutes, notes: notes)
         task.priority = priority
+        task.scheduledTime = scheduledTime
         context.insert(task)
         if recurrence.isRepeating {
             let series = TaskSeries(title: title, emoji: emoji, color: color, durationMinutes: durationMinutes, timeOfDay: timeOfDay, rule: recurrence, anchor: day)
@@ -92,7 +94,20 @@ enum TaskRepository {
         }
         try? context.save()
         TaskSync.refreshWidgets()
+        if scheduledTime != nil { NotificationService.shared.syncTaskReminders() }
         return task
+    }
+
+    /// Sets (or clears) when the task happens. A timed task always sits in its matching section.
+    static func setScheduledTime(_ task: TaskItem, _ time: Date?, calendar: Calendar) {
+        if let time {
+            task.scheduledTime = TimeSlots.move(time, to: task.day, calendar: calendar)
+            task.timeOfDay = TimeSlots.section(for: time, calendar: calendar)
+        } else {
+            task.scheduledTime = nil
+        }
+        MiloStore.save()
+        NotificationService.shared.syncTaskReminders()
     }
 
     static func setDone(_ task: TaskItem, _ done: Bool) {
@@ -103,6 +118,7 @@ enum TaskRepository {
             task.sortIndex = Date().timeIntervalSince1970 + 1_000_000_000
         }
         MiloStore.save()
+        NotificationService.shared.syncTaskReminders()
     }
 
     static func duplicate(_ task: TaskItem, in context: ModelContext = MiloStore.context) {
@@ -126,13 +142,19 @@ enum TaskRepository {
         }
         task.day = day
         task.carryOverDismissed = false
+        // Keep the same clock time on the new day.
+        if let time = task.scheduledTime {
+            task.scheduledTime = TimeSlots.move(time, to: day, calendar: AppSettings.shared.calendar.calendar)
+        }
         MiloStore.save()
+        NotificationService.shared.syncTaskReminders()
     }
 
     static func delete(_ task: TaskItem, in context: ModelContext = MiloStore.context) {
         if let series = task.series { series.skippedDays.append(task.dayRaw) }
         context.delete(task)
         MiloStore.save()
+        NotificationService.shared.syncTaskReminders()
     }
 
     /// Stops a series from today onwards and removes future unfinished instances.
@@ -140,11 +162,20 @@ enum TaskRepository {
         series.endRaw = day.adding(days: -1, calendar: calendar).storageString
         for t in series.instances where t.dayRaw >= day.storageString && !t.isDone { context.delete(t) }
         MiloStore.save()
+        NotificationService.shared.syncTaskReminders()
+    }
+
+    /// Yesterday's unfinished linked tasks (goal work) for the missed-day sheet.
+    static func slippedLinkedTasks(today: DayKey, calendar: Calendar, in context: ModelContext = MiloStore.context) -> [TaskItem] {
+        let yesterday = today.adding(days: -1, calendar: calendar)
+        return tasks(on: yesterday, in: context)
+            .filter { $0.isLinked && !$0.isDone && !$0.isRecurringInstance && !$0.carryOverDismissed }
     }
 
     static func carryOverCandidates(today: DayKey, calendar: Calendar, in context: ModelContext = MiloStore.context) -> [TaskItem] {
         let yesterday = today.adding(days: -1, calendar: calendar)
-        let list = tasks(on: yesterday, in: context)
+        // Linked tasks are offered by the missed-day sheet instead, so nothing is asked twice.
+        let list = tasks(on: yesterday, in: context).filter { !$0.isLinked }
         let ids = Set(CarryOver.candidates(list.map {
             CarryOverCandidate(id: $0.id, day: $0.day, isDone: $0.isDone, isRecurringInstance: $0.isRecurringInstance, wasDismissed: $0.carryOverDismissed)
         }, today: today, calendar: calendar))
@@ -169,6 +200,7 @@ enum TaskSync {
         try? context.save()
         store.updateState { $0.pendingCompletions.removeAll() }
         refreshWidgets()
+        NotificationService.shared.syncTaskReminders()
     }
 
     /// Writes today's snapshot for widgets/intents and updates the shared "next task" title.

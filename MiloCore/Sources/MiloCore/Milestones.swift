@@ -40,6 +40,8 @@ public enum MilestoneID: String, CaseIterable, Codable, Sendable, Identifiable {
 /// Facts the evaluator needs. The app computes these from SwiftData.
 public struct MilestoneStats: Sendable, Equatable {
     public var completedSessions: Int
+    /// Tasks ever checked off (First Step unlocks on a task or a session, whichever comes first).
+    public var completedTasks: Int
     public var currentStreak: Int
     public var longestStreak: Int
     public var longestSessionMinutes: Int
@@ -55,8 +57,9 @@ public struct MilestoneStats: Sendable, Equatable {
     public init(completedSessions: Int = 0, currentStreak: Int = 0, longestStreak: Int = 0, longestSessionMinutes: Int = 0,
                 totalFocusMinutes: Int = 0, hardModeSessions: Int = 0, hadSessionBefore9: Bool = false, hadSessionAfter22: Bool = false,
                 hadWeekWithAllPrioritiesDone: Bool = false, hadMonthlyGoalDone: Bool = false, hadCleanSweepDay: Bool = false,
-                hadComeback: Bool = false) {
+                hadComeback: Bool = false, completedTasks: Int = 0) {
         self.completedSessions = completedSessions
+        self.completedTasks = completedTasks
         self.currentStreak = currentStreak
         self.longestStreak = longestStreak
         self.longestSessionMinutes = longestSessionMinutes
@@ -83,7 +86,7 @@ public enum MilestoneEvaluator {
     public static func progress(for id: MilestoneID, stats s: MilestoneStats) -> MilestoneProgress {
         let current: Int
         switch id {
-        case .firstStep: current = min(1, s.completedSessions)
+        case .firstStep: current = min(1, s.completedSessions + s.completedTasks)
         case .steady: current = max(s.currentStreak, s.longestStreak)
         case .deepDiver: current = s.longestSessionMinutes
         case .weekWon: current = s.hadWeekWithAllPrioritiesDone ? 1 : 0

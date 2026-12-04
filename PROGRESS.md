@@ -104,3 +104,13 @@ Resume rule: find the first unchecked box and continue. Tick boxes as you go. Co
 - [x] Final strict compile review (subagent) + fixes
 - [x] FIRST_BUILD.md, KNOWN_RISKS.md, README.md
 - [x] Final report
+
+## Goal loop update
+- [x] Phase 1: focus chart scale, toggle labels, First Step / Comeback gems, Screen Time card
+- [x] Phase 2: goal → "one step this week" → "what today?" follow-up; priority → "what today?"; priority caption on Today
+- [x] Phase 3: "When will you do it?", ▶ on rows, task reminders + deep link, Focusing-on fills duration
+- [x] Phase 4: sessions linked to priority/goal, weekly time targets, goal focus time
+- [x] Phase 5: weekly review (look back in time, what got in the way, adjusted targets)
+- [x] Phase 6: Milo's line on Today, missed-day rescue + streak hold + Comeback
+- [x] Milo v2 mascot (SwiftUI renderer, SVG source, icon, notification + shield art)
+- [ ] First Xcode build of this update (not possible in the Linux container)

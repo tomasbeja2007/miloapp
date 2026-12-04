@@ -35,9 +35,14 @@ struct PlanView: View {
             .scrollIndicators(.hidden)
         }
         .sheet(item: $editingPriority) { PriorityEditor(priority: $0, weekStart: weekStart) }
-        .sheet(isPresented: $addingPriority) { PriorityEditor(priority: nil, weekStart: weekStart) }
+        .sheet(isPresented: $addingPriority, onDismiss: { router.presentPendingGoalSteps() }) {
+            PriorityEditor(priority: nil, weekStart: weekStart, onCreated: { router.pendingGoalSteps = GoalStepsStart(priority: $0) })
+        }
         .sheet(item: $editingGoal) { GoalEditor(goal: $0, month: calendar.owningMonth(ofWeekStarting: weekStart)) }
-        .sheet(isPresented: $addingGoal) { GoalEditor(goal: nil, month: calendar.owningMonth(ofWeekStarting: weekStart)) }
+        .sheet(isPresented: $addingGoal, onDismiss: { router.presentPendingGoalSteps() }) {
+            GoalEditor(goal: nil, month: calendar.owningMonth(ofWeekStarting: weekStart),
+                       onCreated: { router.pendingGoalSteps = GoalStepsStart(goal: $0) })
+        }
     }
 
     private var header: some View {
@@ -111,6 +116,8 @@ struct WeekPrioritiesSection: View {
     var onEdit: (WeeklyPriority) -> Void
     var onAdd: () -> Void
     @Query private var priorities: [WeeklyPriority]
+    /// Keeps the "2h 10m of 5h" lines live as sessions finish.
+    @Query private var sessions: [FocusSession]
     @State private var pulse = 0
 
     init(weekStart: DayKey, calendar: MiloCalendar, onEdit: @escaping (WeeklyPriority) -> Void, onAdd: @escaping () -> Void) {
@@ -130,10 +137,11 @@ struct WeekPrioritiesSection: View {
                            actionTitle: "Add a priority", action: onAdd)
                     .glassBackground()
             } else {
+                let minutes = StatsService.focusMinutes(byPriority: priorities, sessions: sessions, calendar: calendar)
                 VStack(spacing: 0) {
                     ForEach(Array(priorities.enumerated()), id: \.element.id) { index, p in
                         if index > 0 { Rectangle().fill(Palette.hairline).frame(height: 1).padding(.leading, 64) }
-                        row(p)
+                        row(p, minutes: minutes[p.id] ?? 0)
                     }
                     if Rollups.canAddPriority(currentCount: priorities.count) {
                         Rectangle().fill(Palette.hairline).frame(height: 1).padding(.leading, 64)
@@ -157,8 +165,13 @@ struct WeekPrioritiesSection: View {
         .miloFeedback(.success, trigger: pulse)
     }
 
-    private func row(_ p: WeeklyPriority) -> some View {
+    /// With a weekly target the bar shows time ("2h 10m of 5h"); without one it shows tasks, plus any minutes logged.
+    /// The check always means done.
+    private func row(_ p: WeeklyPriority, minutes: Int) -> some View {
         let progress = p.progress
+        let target = p.weeklyTargetMinutes.flatMap { $0 > 0 ? $0 : nil }
+        let barValue = target.map { WeeklyTarget.fraction(minutes: minutes, target: $0) } ?? progress.fraction
+        let barDone = target.map { minutes >= $0 } ?? progress.isComplete
         return HStack(spacing: Space.s) {
             TaskSymbolView(symbol: p.emoji, color: p.color, size: 40)
             VStack(alignment: .leading, spacing: 8) {
@@ -169,11 +182,12 @@ struct WeekPrioritiesSection: View {
                         .strikethrough(p.manualDone, color: Palette.inkTertiary)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer()
-                    Text(verbatim: progress.linkedTotal > 0 ? "\(progress.linkedDone)/\(progress.linkedTotal)" : "")
+                    priorityMeta(progress: progress, minutes: minutes, target: target)
                         .font(MiloType.caption)
                         .foregroundStyle(Palette.inkSecondary)
+                        .monospacedDigit()
                 }
-                ProgressBar(value: progress.fraction, tint: progress.isComplete ? Palette.success : Palette.progress)
+                ProgressBar(value: barValue, tint: (barDone || progress.isComplete) ? Palette.success : Palette.progress)
             }
             Button {
                 withAnimation(Motion.check) { p.manualDone.toggle() }
@@ -196,6 +210,20 @@ struct WeekPrioritiesSection: View {
     }
 }
 
+extension WeekPrioritiesSection {
+    fileprivate func priorityMeta(progress: PriorityProgress, minutes: Int, target: Int?) -> Text {
+        let spent = DurationText.short(minutes: minutes)
+        if let target {
+            return Text("\(spent) of \(DurationText.short(minutes: target))")
+        }
+        let tasks = progress.linkedTotal > 0 ? "\(progress.linkedDone)/\(progress.linkedTotal)" : ""
+        if minutes > 0 {
+            return tasks.isEmpty ? Text("\(spent) logged") : Text(verbatim: "\(tasks) · \(spent)")
+        }
+        return Text(verbatim: tasks)
+    }
+}
+
 // MARK: - Month goals
 
 struct MonthGoalsSection: View {
@@ -204,6 +232,8 @@ struct MonthGoalsSection: View {
     var onEdit: (MonthlyGoal) -> Void
     var onAdd: () -> Void
     @Query private var goals: [MonthlyGoal]
+    @Query private var sessions: [FocusSession]
+    @Environment(\.modelContext) private var context
 
     init(month: DayKey, calendar: MiloCalendar, onEdit: @escaping (MonthlyGoal) -> Void, onAdd: @escaping () -> Void) {
         self.month = month
@@ -244,6 +274,11 @@ struct MonthGoalsSection: View {
         }
     }
 
+    private func focusMinutes(_ goal: MonthlyGoal) -> Int {
+        _ = sessions.count // re-read when sessions change
+        return StatsService.focusMinutes(for: goal, context: context, calendar: calendar)
+    }
+
     private func card(_ goal: MonthlyGoal) -> some View {
         let weeks = calendar.weekStarts(inMonthOf: month)
         let fed = Set(goal.priorities.map(\.weekStartRaw))
@@ -254,6 +289,14 @@ struct MonthGoalsSection: View {
                     Text(goal.title).font(MiloType.body).foregroundStyle(Palette.ink)
                     if !goal.why.isEmpty {
                         Text("Why: \(goal.why)").font(MiloType.caption).foregroundStyle(Palette.inkSecondary)
+                    }
+                    let focused = focusMinutes(goal)
+                    if focused > 0 {
+                        Label { Text("\(DurationText.short(minutes: focused)) focused this month") } icon: {
+                            Image(systemName: "timer").font(.system(size: 10, weight: .medium))
+                        }
+                        .font(MiloType.caption)
+                        .foregroundStyle(Palette.inkSecondary)
                     }
                 }
                 Spacer()

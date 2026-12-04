@@ -33,6 +33,8 @@ final class AppSettings {
         static let dismissedNudges = "milo.today.dismissedNudges"
         static let debugBypassPaywall = "milo.debug.bypassPaywall"
         static let lastSeenMilestoneCheck = "milo.milestones.lastCheck"
+        static let streakHolds = "milo.streak.holds"
+        static let rescuedADay = "milo.streak.rescuedADay"
     }
 
     enum Appearance: String, CaseIterable, Identifiable {
@@ -79,6 +81,11 @@ final class AppSettings {
     var downsellShown: Bool { didSet { defaults.set(downsellShown, forKey: Keys.downsellShown) } }
     var dismissedNudges: [String] { didSet { defaults.set(dismissedNudges, forKey: Keys.dismissedNudges) } }
     var debugBypassPaywall: Bool { didSet { defaults.set(debugBypassPaywall, forKey: Keys.debugBypassPaywall) } }
+    /// Missed-day rescues: yesterday's day key ("yyyy-MM-dd") → the task (UUID string) moved or shrunk to save it.
+    /// The day counts for the streak while it's being rescued, and for good once that task is done.
+    var streakHolds: [String: String] { didSet { defaults.set(streakHolds, forKey: Keys.streakHolds) } }
+    /// Set the first time the user rescues a slipped day (unlocks Comeback).
+    var rescuedADay: Bool { didSet { defaults.set(rescuedADay, forKey: Keys.rescuedADay) } }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -105,6 +112,8 @@ final class AppSettings {
         downsellShown = defaults.bool(forKey: Keys.downsellShown)
         dismissedNudges = defaults.stringArray(forKey: Keys.dismissedNudges) ?? []
         debugBypassPaywall = defaults.bool(forKey: Keys.debugBypassPaywall)
+        streakHolds = defaults.dictionary(forKey: Keys.streakHolds) as? [String: String] ?? [:]
+        rescuedADay = defaults.bool(forKey: Keys.rescuedADay)
     }
 
     /// Calendar honouring the "Week starts on" preference.

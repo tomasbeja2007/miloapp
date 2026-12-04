@@ -41,3 +41,23 @@
 - Intents that run with the app in the background (e.g. “+5 min”) hydrate the running session from the App Group before acting.
 - At launch, a calm Milo hold screen shows while StoreKit confirms entitlements (≤ 3 s), so subscribers never see the paywall flash.
 - Identifiers and the release checklist are in `docs/Milo-Identifiers-and-Checklist.pdf` (source: `docs/identifiers.html`).
+
+## Goal loop (goals → priorities → today → focus → review)
+- Reused the existing SwiftData relationships (Goal → Priority → `TaskItem.priority`) instead of adding a `priorityID`; new fields are optional, so the store migrates automatically (lightweight).
+- Phase 1: `MiloToggleStyle` now honours `.labelsHidden()` (fixes the duplicate label everywhere it's used, not just Focus). First Step unlocks on a task or a session; Comeback checks the whole history, not only "today"; gems re-check after any single task check.
+- Focus chart: fixed 0…max(60 min, busiest day) scale with a hairline track per day.
+- Screen Time card: simulator hint only under `#if targetEnvironment(simulator)`; on device → report, Reconnect, or a Connect button.
+- Goal follow-up runs only after adding a single goal (Goal editor / Quick Add), not for the month check-in (2–3 goals at once). Skip ends the flow; "No time" still adds the task. After 9 pm it offers tomorrow first.
+- Quick Add closes after adding a goal or priority so the follow-up can show (one thing at a time).
+- A timed task always sits in its matching section; picking a different section clears the time. Moving a task keeps its clock time.
+- Default time = start of the current section, or the next half hour (kept simple; the picker is right there).
+- Task reminders are rebuilt from the store after any change (one function, `syncTaskReminders`) and on launch, capped at 20 so blocks/daily nudges keep room under iOS's 64. Permission is asked the first time a time is set.
+- "Focusing on" keeps its menu of today's tasks and now also sets the dial to the task's duration.
+- Sessions snapshot `linkedPriorityID`/`linkedGoalID` at start so time still counts if the task is deleted; older sessions match through the task.
+- Priority bar = time when it has a weekly target, tasks otherwise; the check always means done. Goal rings stay task-based; goal cards add "Xh focused this month".
+- Weekly review: "What got in the way?" only when a priority had a target, got under half, *and* its tasks weren't done (time only counts through the timer, so no guilt for work done off-timer). The answer feeds the suggestion: too much planned / low energy → smaller targets ("Try 3h instead of 5h?"), avoided → 10-min first step on Today, unexpected → no change. Goal links moved into the pick step.
+- Milo's line on Today replaces only the setup nudges; the block and priorities cards stay. The list's own "all done"/empty banners hide on today so nothing repeats.
+- Missed day: an inline card (same slot as the carry-over card, one prompt about yesterday at a time) instead of a sheet. Linked tasks are left out of the carry-over card. Move/shrink *holds* yesterday for the streak on the rescue day and keeps it once the task is done (`AppSettings.streakHolds`); rescuing a day unlocks Comeback (gem copy updated).
+
+## Milo v2
+- New mochi-round Milo from the user's reference, toned whiter (pearl over warm cream, faint opal tint) as a midpoint with the original. Sprout replaced by gold streak rays/glow, shown only on Milos ≥80pt in calm moods. `design-assets/milo.mjs` is the source; app icon, notification art and shield image regenerated from it.

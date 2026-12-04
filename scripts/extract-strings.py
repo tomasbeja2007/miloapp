@@ -36,6 +36,8 @@ PATTERNS = [
     r'\?\s*"(?:[^"\\]|\\.)*"\s*:\s*"((?:[^"\\]|\\.)*)"',
     r'(?:toast|limitMessage)\s*=\s*(?:allDone\s*\?\s*)?"((?:[^"\\]|\\.)*)"',
     r'lines:\s*\[([^\]]*)\]',
+    r'(?:field|showToast)\(\s*"((?:[^"\\]|\\.)*)"',
+    r'\?\s*"((?:[^"\\]|\\.)*)"\s*:\s*nil',
 ]
 
 NUMERIC_HINTS = re.compile(r"(count|minutes|Minutes|hours|days|streak|value|remaining|selectedCount|done|current|target|\.day\b|Int\(|index|week)", re.I)
