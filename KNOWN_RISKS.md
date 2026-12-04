@@ -35,6 +35,8 @@ uncertainty: ordered by likelihood, each with `file:line → likely fix`.
 - `App/Services/NotificationService.swift`: `NotificationService.Info` is `nonisolated enum` so the delegate can read it off the main actor. If the compiler still complains, read the userInfo keys as string literals there.
 - SwiftData migration: new optional attributes (`TaskItem.scheduledTime`, `WeeklyPriority.weeklyTargetMinutes`, `FocusSession.linkedPriorityID/linkedGoalID`) and a new `WeekReflection` model rely on automatic lightweight migration. If the store fails to open, `MiloStore.make` falls back to a fresh local store — check existing data survives on a device that ran the previous build.
 - `App/Features/Plan/ReviewFlows.swift`: `ForEach($drafts) { $d in … }` binding-ForEach; if the type checker struggles, split `draftRow` into its own `View` struct.
+- `App/Services/NotificationService.swift:191`: task reminders use `.timeSensitive`, but `App/Milo.entitlements` has no `com.apple.developer.usernotifications.time-sensitive`; iOS silently delivers them as `.active`. Add the entitlement if they should break through Focus modes.
+- `App/Features/Plan/ReviewFlows.swift:170`: catalog key corrected by hand to `%@ · %lld/%lld tasks done` (`scripts/extract-strings.py` had typed `linkedTotal` as `%@`). If the script is re-run and the key reverts, fix the script's type guess.
 
 ## Project / tooling
 9. **XcodeGen version**: `project.yml` → `MiloReport` uses `type: extensionkit-extension`. That needs a recent XcodeGen (≥ 2.38 recommended).

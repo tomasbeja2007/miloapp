@@ -40,7 +40,7 @@ PATTERNS = [
     r'\?\s*"((?:[^"\\]|\\.)*)"\s*:\s*nil',
 ]
 
-NUMERIC_HINTS = re.compile(r"(count|minutes|Minutes|hours|days|streak|value|remaining|selectedCount|done|current|target|\.day\b|Int\(|index|week)", re.I)
+NUMERIC_HINTS = re.compile(r"(count|minutes|Minutes|hours|days|streak|value|remaining|selectedCount|done|current|target|total|\.day\b|Int\(|index|week)", re.I)
 SKIP = re.compile(r"^(sf:|milo|com\.|group\.|https?:|[A-Za-z0-9_.]+$)")
 
 

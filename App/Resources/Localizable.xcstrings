@@ -34,7 +34,7 @@
     "%@ the first year, then %@": {
       "extractionState": "manual"
     },
-    "%@ · %lld/%@ tasks done": {
+    "%@ · %lld/%lld tasks done": {
       "extractionState": "manual"
     },
     "%@ – %@ · what would make it good": {
@@ -83,9 +83,6 @@
       "extractionState": "manual"
     },
     "%lld · %lld–%lld": {
-      "extractionState": "manual"
-    },
-    "%lld/%@": {
       "extractionState": "manual"
     },
     "%lld/%lld": {
